@@ -6,7 +6,7 @@ Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*
 
 ## 1. Cieľ a rozsah projektu
 
-* **Hosting a doména:** Statický web na **GitHub Pages** + vlastná doména (HTTPS).
+* **Hosting a doména:** Statický web na **GitHub Pages** (`https://marosjanovic-prog.github.io/mj-knives_web/`, repozitár [`marosjanovic-prog/mj-knives_web`](https://github.com/marosjanovic-prog/mj-knives_web)) + plánované pripojenie vlastnej domény (HTTPS).
 * **Jazykové mutácie:** Slovenčina (`sk`) a angličtina (`en`) s automatickou detekciou podľa krajiny (SK/CZ → `sk`, ostatné krajiny → `en`; časová zóna + jazyk prehliadača + overenie IP cez `api.country.is`) a prepínačom v hlavičke (manuálna voľba uložená v `localStorage`, možnosť prebiť aj cez `?lang=sk` / `?lang=en`).
 * **Sekcie webu (horné menu: *O mne* — *Aktuálne nože* — *Vyrobené nože* — *Kontakt*):**
   1. **O mne** (*About*) — príbeh, dielňa, remeselný prístup, okrúhly portrétny medailón autora (`assets/maros-janovic.webp`) a detail čepele so značkou `mj`.
@@ -28,7 +28,8 @@ Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*
   * Dvojjazyčné rozhranie **SK / EN** (*Nože Janovič* / *Janovic knives*) s automatickou detekciou jazyka podľa krajiny (SK/CZ → `sk`, ostatné krajiny → `en`) a manuálnym prepínačom v hlavičke.
   * Hero sekcia s čistým **5-obrázkovým panoramatickým caruselom** (`#103`, `#096`, `#088`, `#078`, `#090` — bez popisov a bez prekliku, plynulý crossfade, indikátory, podpora swipe), sekcia *Aktuálne nože* (voľný kus `#106` s cenou `160 €`, automatické skrytie ceny po prepnutí na `"sold"`, dopytový kontaktný formulár napojený na **Web3Forms** s `mailto:` fallbackom), na úvodnej stránke náhľad **9 najnovších nožov (3×3)** s preklikom *„Zobraziť všetky“* do novej karty na samostatnú stránku **`galeria.html`** (kompletný archív všetkých 103 nožov s filtrami, vyhľadávaním, detailom a celoobrazovkovým lightboxom), sekcia *O mne* s okrúhlym portrétnym medailónom (`assets/maros-janovic.webp`) a *Kontakt* (e-mail, dopytový formulár, FB, IG, bez odkazov na `knife.cz`).
 * [x] **Fáza 4 — Pomocný skript na správu a lokálne testovanie webu:** Hotové. Lokálny webový správca `scripts/add_knife.py` (+ rozhranie `scripts/admin_ui.html` a Windows spúšťače `test-webu.bat` a `sprava-nozov.bat`) s drag & drop nahrávaním fotiek do WebP (`full` + `thumb` bez EXIF), výberom poradia a titulnej fotky, zadávaním ceny (`price_eur`, zobrazuje sa na webe iba pri stave `available`), úpravou existujúcich nožov, 1-klik prepínaním stavu `available` ↔ `sold`, automatickým SK→EN prekladom (Google Gemini API alebo bezplatný prekladač + lokálny nožiarsky slovník) a automatickou validáciou.
-* [ ] **Fáza 5 — SEO základ, GitHub Pages a pripojenie vlastnej domény:** `canonical` + absolútne Open Graph meta tagy, `JSON-LD` (autor/značka + `sameAs` FB/IG), `robots.txt` + `sitemap.xml`, Git repozitár, GitHub Pages, DNS záznamy (`A` + `CNAME`), HTTPS, registrácia v Google Search Console. *(Pozn.: pred spustením naživo overiť finálny text sekcie O mne a stav noža `#106`.)*
+* [x] **Fáza 5a — Git repozitár a publikovanie na GitHub Pages:** Hotové. Lokálny Git repozitár inicializovaný v `C:\mj-knives_web` (Git 2.56.1 + Git Credential Manager, vetva `main`), prepojený na verejný repozitár [`marosjanovic-prog/mj-knives_web`](https://github.com/marosjanovic-prog/mj-knives_web) (**1 384 verzovaných súborov, ~137,5 MiB**; overené vylúčenie `images/posts/`, `data/raw_posts.json`, `data/.noze.backup.json`, `scripts/scrape_knife_cz.py` a `scripts/.env.local` cez `.gitignore`). Web je publikovaný naživo cez **GitHub Pages** s HTTPS na adrese **`https://marosjanovic-prog.github.io/mj-knives_web/`**.
+* [ ] **Fáza 5b — SEO základ a pripojenie vlastnej domény:** `canonical` + absolútne Open Graph meta tagy, `JSON-LD` (autor/značka + `sameAs` FB/IG), `robots.txt` + `sitemap.xml`, DNS záznamy (`A` + `CNAME`) pre vlastnú doménu, HTTPS, registrácia v Google Search Console, prípadne 1-klik spúšťač `publikovat-web.bat`. *(Pozn.: pred spustením na vlastnej doméne overiť finálny text sekcie O mne, skúšobné doručenie formulára Web3Forms a stav noža `#106`.)*
 
 ---
 
@@ -185,8 +186,9 @@ python scripts/finalize_knives.py --organize-images
 
 ---
 
-## 6. Lokálny náhľad webu a ďalšie fázy
+## 6. Lokálny náhľad webu, publikovanie na GitHub Pages a ďalšie kroky
 
+### Lokálny náhľad
 Pre rýchle lokálne otestovanie webu aj správcu obsahu stačí dvojkliknúť na **`test-webu.bat`** (odporúčané — automaticky spustí lokálny server s vypnutou cache a otvorí obe karty v prehliadači).
 
 Ak chceš spustiť iba čisto statický náhľad webu bez správcu (prehliadače blokujú `fetch('data/noze.json')` cez `file://`):
@@ -195,9 +197,22 @@ python -m http.server 8088 --bind 127.0.0.1
 ```
 Následne otvor v prehliadači adresu `http://127.0.0.1:8088/`.
 
-### Pokračovanie v ďalšej konverzácii (Fáza 5)
-* **Fáza 5 — SEO základ a publikovanie:** doplniť `canonical`, absolútne `og:image` / `og:url`, `JSON-LD` (`Person` / `Brand` + prepojenie na FB/IG), `robots.txt` a `sitemap.xml` (vrátane `index.html` aj `galeria.html`) pre finálnu doménu; inicializovať Git repozitár v `C:\mj-knives_web` (skontrolovať, že `.gitignore` drží mimo Gitu `scripts/scrape_knife_cz.py`, `images/posts/`, `data/raw_posts.json` aj `scripts/.env.local`), publikovať na **GitHub Pages**, pripojiť vlastnú doménu s HTTPS a zaregistrovať ju v Google Search Console.
-* **Pred spustením naživo skontrolovať:**
+### Publikovanie a aktualizácia živého webu (GitHub Pages)
+* **GitHub repozitár:** `https://github.com/marosjanovic-prog/mj-knives_web` (vetva `main`, nasadenie z `/ (root)`).
+* **Živý web (HTTPS):** `https://marosjanovic-prog.github.io/mj-knives_web/`
+* **Aktualizácia po pridaní/úprave noža:** po uložení zmien v `sprava-nozov.bat` / `test-webu.bat` stačí odoslať zmeny na GitHub (Git aj prihlásenie cez Git Credential Manager sú už v systéme nastavené):
+```powershell
+cd C:\mj-knives_web
+git status
+git add .
+git commit -m "Aktualizacia katalogu nozov"
+git push
+```
+Zmeny sa automaticky prejavia na živom webe približne do 1–2 minút.
+
+### Pokračovanie v ďalšej konverzácii (Fáza 5b)
+* **SEO základ a vlastná doména:** doplniť `canonical`, absolútne `og:image` / `og:url`, `JSON-LD` (`Person` / `Brand` + prepojenie na FB/IG), `robots.txt` a `sitemap.xml` (vrátane `index.html` aj `galeria.html`) pre finálnu doménu; pripojiť vlastnú doménu na GitHub Pages (DNS `A` + `CNAME` + HTTPS) a zaregistrovať ju v Google Search Console; voliteľne vytvoriť 1-klik spúšťač `publikovat-web.bat`.
+* **Pred ostrým spustením na vlastnej doméne skontrolovať:**
   1. Finálny text sekcie *O mne* v `js/i18n.js`.
-  2. Skúšobné odoslanie dopytu cez formulár (*Web3Forms* kľúč je už nastavený v `js/app.js`).
+  2. Skúšobné odoslanie dopytu cez formulár (*Web3Forms* kľúč je už nastavený v `js/app.js`) priamo na živom webe.
   3. Aktuálny stav a cenu noža `#106` v `data/noze.json` (`available`, `160 €`).
