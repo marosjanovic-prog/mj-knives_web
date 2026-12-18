@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store
+Thumbs.db
+
+# Jednorazový archívny import z knife.cz (Fáza 1) — neprenášať na GitHub!
+# Na web/GitHub idú iba finálne spracované súbory images/knives/ a data/noze.json.
+scripts/scrape_knife_cz.py
+images/posts/
+data/raw_posts.json
+
+# Lokálne súbory správcu nožov (API kľúč, záloha, dočasné nahrávanie)
+scripts/.env.local
+scripts/.tmp_uploads/
+data/.noze.backup.json
+
+

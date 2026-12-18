@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Správca nožov — Nože Janovič / mj knives</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <style>
+    :root {
+      --bg: #0e0e0d;
+      --bg-elevated: #141412;
+      --surface: #181816;
+      --surface-2: #1f1e1b;
+      --surface-hover: #262521;
+      --border: rgba(240, 236, 226, 0.11);
+      --border-strong: rgba(240, 236, 226, 0.22);
+      --border-accent: rgba(214, 160, 104, 0.5);
+
+      --text: #f0ece2;
+      --text-muted: #b8b2a6;
+      --text-dim: #8b857a;
+
+      --accent: #d6a068;
+      --accent-hover: #e4b37f;
+      --accent-ink: #111110;
+
+      --ok: #8bc37a;
+      --ok-bg: rgba(139, 195, 122, 0.13);
+      --ok-border: rgba(139, 195, 122, 0.35);
+
+      --warn: #e0b063;
+      --warn-bg: rgba(224, 176, 99, 0.14);
+
+      --danger: #df6b62;
+      --danger-bg: rgba(223, 107, 98, 0.14);
+      --danger-border: rgba(223, 107, 98, 0.4);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Consolas", ui-monospace, monospace;
+      --header-h: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color-scheme: dark;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(240, 236, 226, 0.2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(240, 236, 226, 0.35); }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(14, 14, 13, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .pill.err {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .pill-btn {
+      cursor: pointer;
+      transition: background 150ms, border-color 150ms, color 150ms;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 150ms, border-color 150ms, transform 100ms, opacity 150ms;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: rgba(240, 236, 226, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-accent-outline {
+      background: rgba(214, 160, 104, 0.12);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .btn-accent-outline:hover:not(:disabled) {
+      background: rgba(214, 160, 104, 0.22);
+      border-color: var(--accent);
+      color: #f3c99b;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(223, 107, 98, 0.24);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* ---------- Main 2-column layout ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    @media (max-width: 1020px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- Sidebar (Catalog) ---------- */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--header-h));
+      position: sticky;
+      top: var(--header-h);
+    }
+
+    @media (max-width: 1020px) {
+      .sidebar {
+        position: static;
+        height: auto;
+        max-height: 420px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .sidebar-controls {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .filter-tab {
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms;
+    }
+
+    .filter-tab.is-active {
+      background: rgba(214, 160, 104, 0.16);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .knife-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .knife-item {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 140ms, border-color 140ms;
+    }
+
+    .knife-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .knife-item.is-selected {
+      background: rgba(214, 160, 104, 0.11);
+      border-color: var(--border-accent);
+    }
+
+    .knife-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: #090908;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .knife-info {
+      min-width: 0;
+    }
+
+    .knife-title {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .knife-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .knife-sub {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-toggle {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(240, 236, 226, 0.05);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 140ms;
+      white-space: nowrap;
+    }
+
+    .status-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .status-toggle.is-available {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .status-toggle.is-available:hover {
+      background: rgba(139, 195, 122, 0.24);
+    }
+
+    /* ---------- Editor Panel ---------- */
+    .editor-wrap {
+      padding: 20px 26px 100px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .editor-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(214, 160, 104, 0.16);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+    }
+
+    .mode-badge.edit {
+      background: rgba(240, 236, 226, 0.08);
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Form grid & fields ---------- */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-5, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .req { color: var(--accent); }
+
+    .lang-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(240, 236, 226, 0.08);
+      color: var(--text-muted);
+    }
+
+    .lang-tag.en {
+      background: rgba(214, 160, 104, 0.14);
+      color: var(--accent);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      transition: border-color 140ms, background 140ms;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #121210;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .bi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .bi-row { grid-template-columns: 1fr; }
+    }
+
+    details.more-specs {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    details.more-specs summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 0 10px;
+      user-select: none;
+    }
+
+    details.more-specs summary:hover { color: var(--accent); }
+
+    /* ---------- Translation bar ---------- */
+    .translate-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .translate-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      background: rgba(214, 160, 104, 0.1);
+      border: 1px solid rgba(214, 160, 104, 0.3);
+      color: var(--text);
+    }
+
+    .translate-note.warn {
+      background: var(--warn-bg);
+      border-color: rgba(224, 176, 99, 0.4);
+      color: #f3d297;
+    }
+
+    /* ---------- Photos & Dropzone ---------- */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 16px;
+      text-align: center;
+      background: rgba(240, 236, 226, 0.02);
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms;
+      margin-bottom: 14px;
+    }
+
+    .dropzone:hover, .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: rgba(214, 160, 104, 0.08);
+    }
+
+    .dropzone-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: grab;
+      transition: border-color 140ms, transform 140ms, opacity 140ms;
+    }
+
+    .photo-card:active { cursor: grabbing; }
+    .photo-card.is-cover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(214, 160, 104, 0.35);
+    }
+
+    .photo-card.is-dragging { opacity: 0.4; }
+    .photo-card.is-drag-target { border-color: var(--accent-hover); transform: scale(1.02); }
+
+    .photo-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #080807;
+      overflow: hidden;
+    }
+
+    .photo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(14, 14, 13, 0.85);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .photo-badge.cover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .photo-new-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(139, 195, 122, 0.9);
+      color: #0e140c;
+    }
+
+    .photo-meta {
+      padding: 6px 8px 4px;
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 6px 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-btn {
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .photo-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .photo-btn.star {
+      color: var(--accent);
+      border-color: rgba(214, 160, 104, 0.35);
+    }
+
+    .photo-btn.del:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* ---------- Sticky Save Footer ---------- */
+    .save-bar {
+      position: fixed;
+      bottom: 0;
+      left: 360px;
+      right: 0;
+      z-index: 30;
+      background: rgba(18, 18, 16, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-strong);
+      padding: 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1020px) {
+      .save-bar { left: 0; }
+    }
+
+    .form-error {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #f6b3ae;
+      font-size: 13px;
+    }
+
+    /* ---------- Toast & Modals ---------- */
+    .toast-wrap {
+      position: fixed;
+      top: calc(var(--header-h) + 12px);
+      right: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      font-size: 13px;
+      animation: slideIn 180ms ease;
+    }
+
+    .toast.ok { border-color: var(--ok-border); color: #cde8c4; }
+    .toast.err { border-color: var(--danger-border); color: #f7bab5; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .modal-box p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.8);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/mj-logo.png" alt="mj">
+      <div>
+        <div class="brand-title">Správca nožov</div>
+        <div class="brand-sub">Nože Janovič / Janovic knives</div>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <span id="stat-pill" class="pill">Načítavam…</span>
+      <span id="validation-pill" class="pill">Kontrola…</span>
+      <button type="button" id="gemini-btn" class="pill pill-btn" title="Nastaviť Google Gemini API kľúč pre AI preklad">
+        Prekladač…
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="/web/" target="_blank" class="btn">Náhľad webu ↗</a>
+      <button type="button" id="new-knife-btn" class="btn btn-primary">+ Nový nôž</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ĽAVÝ PANEL: KATALÓG -->
+    <aside class="sidebar">
+      <div class="sidebar-controls">
+        <input type="search" id="catalog-search" class="search-input" placeholder="Hľadať (#106, názov, oceľ, drevo…)">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab is-active" data-filter="all">Všetky</button>
+          <button type="button" class="filter-tab" data-filter="available">Voľné</button>
+          <button type="button" class="filter-tab" data-filter="sold">Predané</button>
+        </div>
+      </div>
+      <div id="knife-list" class="knife-list">
+        <div class="empty-state">Načítavam zoznam nožov…</div>
+      </div>
+    </aside>
+
+    <!-- PRAVÝ PANEL: EDITOR -->
+    <main class="editor-wrap">
+      <div class="editor-header">
+        <h1 class="editor-title">
+          <span id="editor-heading">Nový nôž</span>
+          <span id="mode-badge" class="mode-badge">Nový</span>
+        </h1>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="open-on-web-link" href="/web/" target="_blank" class="btn btn-sm" hidden>Zobraziť nôž na webe ↗</a>
+        </div>
+      </div>
+
+      <div id="form-error" class="form-error" hidden></div>
+
+      <form id="knife-form" autocomplete="off">
+        <!-- 1. ZÁKLADNÉ ÚDAJE -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">1. Základné údaje</h2>
+            <span class="card-hint">Číslo a ID sa navrhnú automaticky · cena sa na webe zobrazuje iba pri stave Voľný</span>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="f-number">Číslo <span class="req">*</span></label>
+              <input type="number" id="f-number" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label for="f-id">ID priečinka <span class="req">*</span></label>
+              <input type="text" id="f-id" placeholder="107" required>
+            </div>
+            <div class="field">
+              <label for="f-category">Kategória <span class="req">*</span></label>
+              <select id="f-category" required></select>
+            </div>
+            <div class="field">
+              <label for="f-status">Stav <span class="req">*</span></label>
+              <select id="f-status" required>
+                <option value="available">Voľný (available)</option>
+                <option value="sold">Predaný (sold)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-price">Cena (€) <span id="price-status-tag" class="lang-tag">iba pre Voľný</span></label>
+              <input type="text" id="f-price" inputmode="decimal" placeholder="napr. 160">
+            </div>
+            <div class="field">
+              <label for="f-date">Dátum <span class="req">*</span></label>
+              <input type="date" id="f-date" required>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. FOTKY -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">2. Fotky noža <span class="req">*</span></h2>
+            <span id="photo-count-hint" class="card-hint">Prvá fotka (01) je titulná · automaticky konvertované do WebP bez EXIF</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Nahrať fotky noža">
+            <div class="dropzone-title">Pretiahni fotky sem alebo klikni pre výber</div>
+            <div class="dropzone-sub">Podporuje JPG, PNG, WebP (viac súborov naraz · max 1600 px + 600 px náhľad)</div>
+            <input type="file" id="file-input" accept="image/*" multiple hidden>
+          </div>
+
+          <div id="upload-status" class="card-hint" style="margin-bottom:10px;" hidden></div>
+          <div id="photo-grid" class="photo-grid"></div>
+        </section>
+
+        <!-- 3. TECHNICKÉ PARAMETRE -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">3. Technické parametre</h2>
+            <span class="card-hint">Prázdne polia sa uložia ako null a web ich čisto vynechá</span>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="f-steel">Oceľ</label>
+              <input type="text" id="f-steel" list="dl-steels" placeholder="napr. Elmax, Sleipner, N690">
+            </div>
+            <div class="field">
+              <label for="f-hrc">Tvrdosť (HRC)</label>
+              <input type="text" id="f-hrc" list="dl-hrc" placeholder="napr. 60-61">
+            </div>
+            <div class="field">
+              <label for="f-thickness">Hrúbka čepele (mm)</label>
+              <input type="text" id="f-thickness" inputmode="decimal" placeholder="napr. 4,2">
+            </div>
+            <div class="field">
+              <label for="f-overall">Celková dĺžka (cm)</label>
+              <input type="text" id="f-overall" inputmode="decimal" placeholder="napr. 25,5">
+            </div>
+            <div class="field">
+              <label for="f-blade-len">Dĺžka čepele (cm)</label>
+              <input type="text" id="f-blade-len" inputmode="decimal" placeholder="napr. 12,5">
+            </div>
+            <div class="field">
+              <label for="f-weight">Hmotnosť (g)</label>
+              <input type="text" id="f-weight" inputmode="numeric" placeholder="napr. 185">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SK / EN TEXTY A MATERIÁLY -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">4. Texty a materiály (SK → EN)</h2>
+              <div class="card-hint">Vyplň slovenské polia vľavo a klikni na Preložiť SK → EN. Výsledok môžeš pred uložením upraviť.</div>
+            </div>
+            <div class="translate-bar">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="overwrite-en">
+                Prepísať aj vyplnené EN
+              </label>
+              <button type="button" id="translate-btn" class="btn btn-accent-outline">
+                ✨ Preložiť SK → EN
+              </button>
+            </div>
+          </div>
+
+          <div id="translate-note" class="translate-note" hidden></div>
+
+          <div class="bi-row" style="margin-top:12px;">
+            <div class="field">
+              <label for="f-name-sk">Názov noža (voliteľný) <span class="lang-tag">SK</span></label>
+              <input type="text" id="f-name-sk" placeholder="napr. Lesný kuchyňák">
+            </div>
+            <div class="field">
+              <label for="f-name-en">Knife name <span class="lang-tag en">EN</span></label>
+              <input type="text" id="f-name-en" placeholder="e.g. Camp Kitchen Knife">
+            </div>
+          </div>
+
+          <div class="bi-row">
+            <div class="field">
+              <label for="f-desc-sk">Popis noža <span class="req">*</span> <span class="lang-tag">SK</span></label>
+              <textarea id="f-desc-sk" placeholder="Krátky popis noža, jeho určenia, výbrusu a materiálov…" required></textarea>
+            </div>
+            <div class="field">
+              <label for="f-desc-en">Description <span class="req">*</span> <span class="lang-tag en">EN</span></label>
+              <textarea id="f-desc-en" placeholder="English description (vyplní sa cez Preložiť SK → EN alebo ručne)…" required></textarea>
+            </div>
+          </div>
+
+          <div class="bi-row">
+            <div class="field">
+              <label for="f-handle-sk">Materiál rúčky <span class="lang-tag">SK</span></label>
+              <input type="text" id="f-handle-sk" list="dl-handle" data-bi-auto="handle" placeholder="napr. Stabilizovaný špaltovaný buk, nerez">
+            </div>
+            <div class="field">
+              <label for="f-handle-en">Handle <span class="lang-tag en">EN</span></label>
+              <input type="text" id="f-handle-en" placeholder="e.g. Stabilized spalted beech, stainless steel">
+            </div>
+          </div>
+
+          <div class="bi-row">
+            <div class="field">
+              <label for="f-grind-sk">Výbrus <span class="lang-tag">SK</span></label>
+              <input type="text" id="f-grind-sk" list="dl-grind" data-bi-auto="grind" placeholder="napr. Plochý výbrus s fazetkou">
+            </div>
+            <div class="field">
+              <label for="f-grind-en">Grind <span class="lang-tag en">EN</span></label>
+              <input type="text" id="f-grind-en" placeholder="e.g. Flat grind with micro-bevel">
+            </div>
+          </div>
+
+          <div class="bi-row">
+            <div class="field">
+              <label for="f-sheath-sk">Púzdro <span class="lang-tag">SK</span></label>
+              <input type="text" id="f-sheath-sk" list="dl-sheath" data-bi-auto="sheath" placeholder="napr. Hovädzia koža">
+            </div>
+            <div class="field">
+              <label for="f-sheath-en">Sheath <span class="lang-tag en">EN</span></label>
+              <input type="text" id="f-sheath-en" placeholder="e.g. Cowhide leather sheath">
+            </div>
+          </div>
+
+          <details id="more-specs-details" class="more-specs">
+            <summary>Ďalšie voliteľné parametre (konštrukcia, povrch čepele, kovanie / spoje)</summary>
+            <div class="bi-row">
+              <div class="field">
+                <label for="f-construction-sk">Konštrukcia <span class="lang-tag">SK</span></label>
+                <input type="text" id="f-construction-sk" list="dl-construction" data-bi-auto="construction" placeholder="napr. Fulltang / Na tŕň">
+              </div>
+              <div class="field">
+                <label for="f-construction-en">Construction <span class="lang-tag en">EN</span></label>
+                <input type="text" id="f-construction-en" placeholder="e.g. Full tang / Hidden tang">
+              </div>
+            </div>
+            <div class="bi-row">
+              <div class="field">
+                <label for="f-finish-sk">Povrchová úprava čepele <span class="lang-tag">SK</span></label>
+                <input type="text" id="f-finish-sk" list="dl-blade_finish" data-bi-auto="blade_finish" placeholder="napr. Satén / Stonewash / Leptanie">
+              </div>
+              <div class="field">
+                <label for="f-finish-en">Blade finish <span class="lang-tag en">EN</span></label>
+                <input type="text" id="f-finish-en" placeholder="e.g. Satin finish / Stonewash">
+              </div>
+            </div>
+            <div class="bi-row">
+              <div class="field">
+                <label for="f-hardware-sk">Kovanie / spoje <span class="lang-tag">SK</span></label>
+                <input type="text" id="f-hardware-sk" list="dl-hardware" data-bi-auto="hardware" placeholder="napr. Mosadzné piny, nerezová záštita">
+              </div>
+              <div class="field">
+                <label for="f-hardware-en">Hardware / fittings <span class="lang-tag en">EN</span></label>
+                <input type="text" id="f-hardware-en" placeholder="e.g. Brass pins, stainless steel guard">
+              </div>
+            </div>
+          </details>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- SPODNÁ AKČNÁ LIŠTA -->
+  <div class="save-bar">
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button type="button" id="delete-btn" class="btn btn-danger" hidden>Odstrániť nôž</button>
+      <span id="dirty-indicator" class="card-hint" hidden>● Neuložené zmeny</span>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button type="button" id="reset-btn" class="btn">Zrušiť / Nový</button>
+      <button type="button" id="save-btn" class="btn btn-primary">Uložiť nový nôž</button>
+    </div>
+  </div>
+
+  <!-- DATALISTS pre našeptávač -->
+  <datalist id="dl-steels"></datalist>
+  <datalist id="dl-hrc"></datalist>
+  <datalist id="dl-handle"></datalist>
+  <datalist id="dl-grind"></datalist>
+  <datalist id="dl-sheath"></datalist>
+  <datalist id="dl-construction"></datalist>
+  <datalist id="dl-blade_finish"></datalist>
+  <datalist id="dl-hardware"></datalist>
+
+  <!-- MODAL: GEMINI API KĽÚČ -->
+  <div id="gemini-modal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <h3>Nastavenie prekladača (Google Gemini)</h3>
+      <p>
+        Pre najpresnejší preklad slovenskej nožiarskej terminológie do angličtiny môžeš zadať bezplatný
+        <strong>Gemini API kľúč</strong> (z <em>aistudio.google.com</em>). Kľúč sa uloží len lokálne do
+        <code>scripts/.env.local</code> (je v <code>.gitignore</code> a nikdy nejde na GitHub).
+      </p>
+      <p id="gemini-status-text" style="color: var(--accent); font-weight: 600;"></p>
+      <div class="field">
+        <label for="gemini-key-input">Gemini API kľúč (nechaj prázdne na vypnutie)</label>
+        <input type="password" id="gemini-key-input" placeholder="AIzaSy…">
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="gemini-clear-btn" class="btn btn-danger btn-sm">Odstrániť kľúč</button>
+        <button type="button" id="gemini-cancel-btn" class="btn">Zavrieť</button>
+        <button type="button" id="gemini-save-btn" class="btn btn-primary">Uložiť kľúč</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PRE NÁHĽAD FOTKY -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Náhľad fotky">
+  </div>
+
+  <!-- TOASTY -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const state = {
+        meta: null,
+        knives: [],
+        suggestions: {},
+        translator: {},
+        nextNumber: 1,
+        nextId: "001",
+        today: "",
+        filterStatus: "all",
+        searchQuery: "",
+        mode: "new",          // "new" | "edit"
+        editingId: null,      // pôvodné id pri úprave
+        idManuallyEdited: false,
+        photos: [],           // { type: 'existing'|'temp', full, thumb, temp_id, thumb_url, full_url, width, height, full_kb, original_name }
+        dirty: false,
+        cacheBust: Date.now(),
+        dragIndex: null,
+        uploadingCount: 0,
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const BI_FIELDS = [
+        { key: "name", sk: "#f-name-sk", en: "#f-name-en" },
+        { key: "description", sk: "#f-desc-sk", en: "#f-desc-en" },
+        { key: "handle", sk: "#f-handle-sk", en: "#f-handle-en" },
+        { key: "grind", sk: "#f-grind-sk", en: "#f-grind-en" },
+        { key: "sheath", sk: "#f-sheath-sk", en: "#f-sheath-en" },
+        { key: "construction", sk: "#f-construction-sk", en: "#f-construction-en" },
+        { key: "blade_finish", sk: "#f-finish-sk", en: "#f-finish-en" },
+        { key: "hardware", sk: "#f-hardware-sk", en: "#f-hardware-en" },
+      ];
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function toast(msg, kind = "ok") {
+        const el = document.createElement("div");
+        el.className = `toast ${kind}`;
+        el.textContent = msg;
+        $("#toast-wrap").appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 220ms";
+          setTimeout(() => el.remove(), 230);
+        }, 3800);
+      }
+
+      function setDirty(val) {
+        state.dirty = Boolean(val);
+        $("#dirty-indicator").hidden = !state.dirty;
+      }
+
+      function showFormError(msg) {
+        const el = $("#form-error");
+        if (!msg) {
+          el.hidden = true;
+          el.textContent = "";
+          return;
+        }
+        el.textContent = msg;
+        el.hidden = false;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function formatHash(knife) {
+        const clean = String(knife.id).replace(/^0+/, "") || String(knife.number);
+        return `#${clean}`;
+      }
+
+      /* ---------- API ---------- */
+
+      async function apiJson(url, options = {}) {
+        const resp = await fetch(url, {
+          headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+          ...options,
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          throw new Error(data.error || `HTTP chyba ${resp.status}`);
+        }
+        return data;
+      }
+
+      async function loadState(keepEditor = false) {
+        const data = await apiJson("/api/state");
+        state.meta = data.meta;
+        state.knives = data.knives || [];
+        state.suggestions = data.suggestions || {};
+        state.translator = data.translator || {};
+        state.nextNumber = data.next_number;
+        state.nextId = data.next_id;
+        state.today = data.today;
+
+        renderTopbar(data.validation);
+        renderCategoriesSelect();
+        renderDatalists();
+        renderCatalog();
+
+        if (!keepEditor) {
+          startNewKnife(true);
+        } else if (state.mode === "edit" && state.editingId) {
+          const updated = state.knives.find((k) => k.id === state.editingId);
+          if (updated) {
+            loadKnifeIntoEditor(updated, true);
+          } else {
+            startNewKnife(true);
+          }
+        }
+      }
+
+      function renderTopbar(validation) {
+        const total = state.knives.length;
+        const avail = state.knives.filter((k) => k.status === "available").length;
+        $("#stat-pill").textContent = `${total} nožov · ${avail} voľn${avail === 1 ? "ý" : avail >= 2 && avail <= 4 ? "é" : "ých"}`;
+
+        const vPill = $("#validation-pill");
+        if (validation && validation.ok) {
+          vPill.className = "pill ok";
+          vPill.textContent = "✓ Validácia OK";
+          vPill.title = "data/noze.json spĺňa schému bez chýb";
+        } else {
+          const count = (validation && validation.errors && validation.errors.length) || 1;
+          vPill.className = "pill err";
+          vPill.textContent = `⚠ Chyby schémy (${count})`;
+          vPill.title = (validation && validation.errors || []).join("\n");
+        }
+
+        const gBtn = $("#gemini-btn");
+        if (state.translator.gemini_configured) {
+          gBtn.className = "pill pill-btn ok";
+          gBtn.textContent = `✨ Gemini aktívny`;
+        } else {
+          gBtn.className = "pill pill-btn";
+          gBtn.textContent = `⚙ Prekladač: Bezplatný`;
+        }
+      }
+
+      function renderCategoriesSelect() {
+        const sel = $("#f-category");
+        const prev = sel.value;
+        const cats = (state.meta && state.meta.categories) || {};
+        const entries = Object.entries(cats);
+        sel.innerHTML = entries
+          .map(([code, labels]) => `<option value="${escapeHtml(code)}">${escapeHtml(labels.sk || code)} (${escapeHtml(code)})</option>`)
+          .join("");
+        if (prev && cats[prev]) {
+          sel.value = prev;
+        }
+      }
+
+      function renderDatalists() {
+        const fill = (id, values) => {
+          const dl = $(id);
+          if (!dl) return;
+          dl.innerHTML = (values || []).map((v) => `<option value="${escapeHtml(v)}"></option>`).join("");
+        };
+        fill("#dl-steels", state.suggestions.steels);
+        fill("#dl-hrc", state.suggestions.hardness_hrc);
+        ["handle", "grind", "sheath", "construction", "blade_finish", "hardware"].forEach((k) => {
+          fill(`#dl-${k}`, (state.suggestions[k] || []).map((p) => p.sk));
+        });
+      }
+
+      /* ---------- Catalog sidebar ---------- */
+
+      function renderCatalog() {
+        const q = normalizeText(state.searchQuery.trim());
+        const list = state.knives
+          .filter((k) => {
+            if (state.filterStatus !== "all" && k.status !== state.filterStatus) return false;
+            if (!q) return true;
+            const hay = normalizeText([
+              k.id,
+              k.number,
+              formatHash(k),
+              k.name && k.name.sk,
+              k.name && k.name.en,
+              k.specs && k.specs.steel,
+              k.specs && k.specs.handle && k.specs.handle.sk,
+              k.category,
+              k.date,
+            ].filter(Boolean).join(" "));
+            return hay.includes(q);
+          })
+          .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
+
+        const wrap = $("#knife-list");
+        if (list.length === 0) {
+          wrap.innerHTML = `<div class="empty-state">Žiadny nôž nezodpovedá filtru.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = list.map((k) => {
+          const selected = state.mode === "edit" && state.editingId === k.id;
+          const thumb = k.images && k.images[0] ? `/${k.images[0].thumb}?v=${state.cacheBust}` : "";
+          const nameSk = (k.name && k.name.sk) || "";
+          const steel = (k.specs && k.specs.steel) || "—";
+          const photosCount = (k.images && k.images.length) || 0;
+          const isAvail = k.status === "available";
+          const pricePart = isAvail && k.price_eur != null ? ` · ${k.price_eur} €` : "";
+          return `
+            <div class="knife-item ${selected ? "is-selected" : ""}" data-knife-id="${escapeHtml(k.id)}">
+              <img class="knife-thumb" src="${escapeHtml(thumb)}" alt="" loading="lazy">
+              <div class="knife-info">
+                <div class="knife-title">
+                  <span class="knife-num">${escapeHtml(formatHash(k))}</span>${escapeHtml(nameSk || "Bez názvu")}
+                </div>
+                <div class="knife-sub">${escapeHtml(steel)}${escapeHtml(pricePart)} · ${photosCount} fot. · ${escapeHtml(k.date || "")}</div>
+              </div>
+              <button
+                type="button"
+                class="status-toggle ${isAvail ? "is-available" : ""}"
+                data-toggle-status="${escapeHtml(k.id)}"
+                title="Kliknutím prepneš stav Voľný ↔ Predaný"
+              >${isAvail ? "Voľný" : "Predaný"}</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      async function quickToggleStatus(kid) {
+        const knife = state.knives.find((k) => k.id === kid);
+        if (!knife) return;
+        const nextStatus = knife.status === "available" ? "sold" : "available";
+        try {
+          const res = await apiJson(`/api/knives/${encodeURIComponent(kid)}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: nextStatus }),
+          });
+          knife.status = res.knife.status;
+          if (state.mode === "edit" && state.editingId === kid) {
+            $("#f-status").value = res.knife.status;
+            syncPriceHint();
+          }
+          renderTopbar(res.validation);
+          renderCatalog();
+          toast(`${formatHash(knife)} prepnutý na: ${nextStatus === "available" ? "Voľný" : "Predaný"}`);
+        } catch (err) {
+          toast(`Chyba pri zmene stavu: ${err.message}`, "err");
+        }
+      }
+
+      /* ---------- Editor: New / Load ---------- */
+
+      function confirmDiscardIfDirty() {
+        if (!state.dirty) return true;
+        return window.confirm("Máš neuložené zmeny v rozpracovanom noži. Chceš ich zahodiť?");
+      }
+
+      function syncPriceHint() {
+        const isSold = $("#f-status").value === "sold";
+        const tag = $("#price-status-tag");
+        const input = $("#f-price");
+        if (tag) {
+          tag.textContent = isSold ? "skryté na webe" : "zobrazí sa na webe";
+          tag.className = isSold ? "lang-tag" : "lang-tag en";
+        }
+        if (input) {
+          input.style.opacity = isSold ? "0.65" : "1";
+        }
+      }
+
+      function startNewKnife(force = false) {
+        if (!force && !confirmDiscardIfDirty()) return;
+        state.mode = "new";
+        state.editingId = null;
+        state.idManuallyEdited = false;
+        state.photos = [];
+
+        $("#knife-form").reset();
+        $("#f-number").value = state.nextNumber;
+        $("#f-id").value = state.nextId;
+        $("#f-category").value = "outdoor";
+        $("#f-status").value = "available";
+        $("#f-price").value = "";
+        $("#f-date").value = state.today;
+        $("#more-specs-details").open = false;
+        syncPriceHint();
+
+        $("#editor-heading").textContent = `Nový nôž (#${state.nextNumber})`;
+        $("#mode-badge").textContent = "Nový";
+        $("#mode-badge").className = "mode-badge";
+        $("#save-btn").textContent = "Uložiť nový nôž";
+        $("#delete-btn").hidden = true;
+        $("#open-on-web-link").hidden = true;
+        $("#translate-note").hidden = true;
+        showFormError("");
+        renderPhotos();
+        renderCatalog();
+        setDirty(false);
+      }
+
+      function loadKnifeIntoEditor(knife, force = false) {
+        if (!force && !confirmDiscardIfDirty()) return;
+        state.mode = "edit";
+        state.editingId = knife.id;
+        state.idManuallyEdited = true;
+
+        $("#f-number").value = knife.number ?? "";
+        $("#f-id").value = knife.id ?? "";
+        $("#f-category").value = knife.category || "outdoor";
+        $("#f-status").value = knife.status || "sold";
+        $("#f-price").value = knife.price_eur ?? "";
+        $("#f-date").value = knife.date || state.today;
+        syncPriceHint();
+
+        const specs = knife.specs || {};
+        $("#f-steel").value = specs.steel || "";
+        $("#f-hrc").value = specs.hardness_hrc || "";
+        $("#f-thickness").value = specs.blade_thickness_mm ?? "";
+        $("#f-overall").value = specs.overall_length_cm ?? "";
+        $("#f-blade-len").value = specs.blade_length_cm ?? "";
+        $("#f-weight").value = specs.weight_g ?? "";
+
+        const setBi = (obj, skSel, enSel) => {
+          $(skSel).value = (obj && obj.sk) || "";
+          $(enSel).value = (obj && obj.en) || "";
+        };
+
+        setBi(knife.name, "#f-name-sk", "#f-name-en");
+        setBi(knife.description, "#f-desc-sk", "#f-desc-en");
+        setBi(specs.handle, "#f-handle-sk", "#f-handle-en");
+        setBi(specs.grind, "#f-grind-sk", "#f-grind-en");
+        setBi(specs.sheath, "#f-sheath-sk", "#f-sheath-en");
+        setBi(specs.construction, "#f-construction-sk", "#f-construction-en");
+        setBi(specs.blade_finish, "#f-finish-sk", "#f-finish-en");
+        setBi(specs.hardware, "#f-hardware-sk", "#f-hardware-en");
+
+        const hasExtra = Boolean(specs.construction || specs.blade_finish || specs.hardware);
+        $("#more-specs-details").open = hasExtra;
+
+        state.photos = (knife.images || []).map((img, i) => ({
+          type: "existing",
+          full: img.full,
+          thumb: img.thumb,
+          thumb_url: `/${img.thumb}?v=${state.cacheBust}`,
+          full_url: `/${img.full}?v=${state.cacheBust}`,
+          label: `Existujúca #${i + 1}`,
+        }));
+
+        const titleSuffix = (knife.name && knife.name.sk) ? ` — ${knife.name.sk}` : "";
+        $("#editor-heading").textContent = `Úprava ${formatHash(knife)}${titleSuffix}`;
+        $("#mode-badge").textContent = "Úprava";
+        $("#mode-badge").className = "mode-badge edit";
+        $("#save-btn").textContent = "Uložiť zmeny";
+        $("#delete-btn").hidden = false;
+
+        const webLink = $("#open-on-web-link");
+        webLink.href = `/web/#knife-${encodeURIComponent(knife.id)}`;
+        webLink.hidden = false;
+
+        $("#translate-note").hidden = true;
+        showFormError("");
+        renderPhotos();
+        renderCatalog();
+        setDirty(false);
+      }
+
+      /* ---------- Photos upload & ordering ---------- */
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/") || /\.(jpe?g|png|webp|bmp|tiff?|heic)$/i.test(f.name));
+        if (files.length === 0) {
+          toast("Vyber prosím obrázkové súbory (JPG, PNG, WebP).", "err");
+          return;
+        }
+
+        const statusEl = $("#upload-status");
+        state.uploadingCount += files.length;
+        statusEl.hidden = false;
+
+        let done = 0;
+        let failed = 0;
+        for (const file of files) {
+          statusEl.textContent = `Konvertujem do WebP (${done + 1}/${files.length}): ${file.name}…`;
+          try {
+            const resp = await fetch("/api/upload-temp", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/octet-stream",
+                "X-Filename": encodeURIComponent(file.name),
+              },
+              body: file,
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+            state.photos.push({
+              type: "temp",
+              temp_id: data.temp_id,
+              thumb_url: data.thumb_url,
+              full_url: data.full_url,
+              width: data.width,
+              height: data.height,
+              full_kb: data.full_kb,
+              original_name: data.original_name,
+            });
+            done++;
+            setDirty(true);
+            renderPhotos();
+          } catch (err) {
+            failed++;
+            toast(`Chyba fotky '${file.name}': ${err.message}`, "err");
+          } finally {
+            state.uploadingCount = Math.max(0, state.uploadingCount - 1);
+          }
+        }
+
+        statusEl.hidden = true;
+        if (done > 0) {
+          toast(`Pridaných ${done} fotiek (skonvertované do WebP bez EXIF).`);
+        }
+        if (failed > 0 && done === 0) {
+          showFormError("Nepodarilo sa nahrať vybrané fotky.");
+        }
+      }
+
+      function renderPhotos() {
+        const grid = $("#photo-grid");
+        const count = state.photos.length;
+        $("#photo-count-hint").textContent = count > 0
+          ? `${count} fot. · prvá fotka (01) je titulná · poradie zmeníš potiahnutím alebo tlačidlami`
+          : "Prvá fotka (01) je titulná · automaticky konvertované do WebP bez EXIF";
+
+        if (count === 0) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Zatiaľ žiadne fotky. Pretiahni ich do poľa vyššie.</div>`;
+          return;
+        }
+
+        grid.innerHTML = state.photos.map((p, idx) => {
+          const isCover = idx === 0;
+          const numStr = String(idx + 1).padStart(2, "0");
+          const metaText = p.type === "temp"
+            ? `${p.width}×${p.height} · ${p.full_kb} kB`
+            : (p.label || `Fotka ${numStr}`);
+
+          return `
+            <div class="photo-card ${isCover ? "is-cover" : ""}" draggable="true" data-photo-idx="${idx}">
+              <div class="photo-img-wrap" data-preview-idx="${idx}" title="Klikni pre veľký náhľad">
+                <img src="${escapeHtml(p.thumb_url)}" alt="Fotka ${numStr}">
+                <span class="photo-badge ${isCover ? "cover" : ""}">${isCover ? "★ TITULNÁ (01)" : numStr}</span>
+                ${p.type === "temp" ? '<span class="photo-new-tag">NOVÁ</span>' : ""}
+              </div>
+              <div class="photo-meta" title="${escapeHtml(p.original_name || metaText)}">${escapeHtml(metaText)}</div>
+              <div class="photo-actions">
+                <div style="display:flex; gap:3px;">
+                  <button type="button" class="photo-btn" data-move-left="${idx}" ${idx === 0 ? "disabled" : ""} title="Posunúť doľava">←</button>
+                  <button type="button" class="photo-btn" data-move-right="${idx}" ${idx === count - 1 ? "disabled" : ""} title="Posunúť doprava">→</button>
+                  ${!isCover ? `<button type="button" class="photo-btn star" data-make-cover="${idx}" title="Nastaviť ako hlavnú titulnú fotku">★</button>` : ""}
+                </div>
+                <button type="button" class="photo-btn del" data-remove-photo="${idx}" title="Odstrániť fotku">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        bindPhotoCardEvents();
+      }
+
+      function bindPhotoCardEvents() {
+        $$(".photo-card").forEach((card) => {
+          const idx = Number(card.dataset.photoIdx);
+          card.addEventListener("dragstart", (e) => {
+            state.dragIndex = idx;
+            card.classList.add("is-dragging");
+            e.dataTransfer.effectAllowed = "move";
+          });
+          card.addEventListener("dragend", () => {
+            state.dragIndex = null;
+            card.classList.remove("is-dragging");
+            $$(".photo-card.is-drag-target").forEach((c) => c.classList.remove("is-drag-target"));
+          });
+          card.addEventListener("dragover", (e) => {
+            if (state.dragIndex === null || state.dragIndex === idx) return;
+            e.preventDefault();
+            card.classList.add("is-drag-target");
+          });
+          card.addEventListener("dragleave", () => {
+            card.classList.remove("is-drag-target");
+          });
+          card.addEventListener("drop", (e) => {
+            if (state.dragIndex === null || state.dragIndex === idx) return;
+            e.preventDefault();
+            const moved = state.photos.splice(state.dragIndex, 1)[0];
+            state.photos.splice(idx, 0, moved);
+            state.dragIndex = null;
+            setDirty(true);
+            renderPhotos();
+          });
+        });
+      }
+
+      /* ---------- Auto-translation SK -> EN ---------- */
+
+      async function runTranslation() {
+        const overwrite = $("#overwrite-en").checked;
+        const fieldsToTranslate = {};
+
+        for (const f of BI_FIELDS) {
+          const skVal = $(f.sk).value.trim();
+          const enVal = $(f.en).value.trim();
+          if (skVal && (overwrite || !enVal)) {
+            fieldsToTranslate[f.key] = skVal;
+          }
+        }
+
+        if (Object.keys(fieldsToTranslate).length === 0) {
+          toast("Nie sú žiadne prázdne EN polia na preklad (ak ich chceš prepísať, zaškrtni 'Prepísať aj vyplnené EN').", "err");
+          return;
+        }
+
+        const btn = $("#translate-btn");
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Prekladám…";
+        $("#translate-note").hidden = true;
+
+        try {
+          const res = await apiJson("/api/translate", {
+            method: "POST",
+            body: JSON.stringify({
+              fields: fieldsToTranslate,
+              context: {
+                number: $("#f-number").value,
+                category: $("#f-category").value,
+                steel: $("#f-steel").value.trim(),
+              },
+            }),
+          });
+
+          const tr = res.translations || {};
+          let updatedCount = 0;
+          for (const f of BI_FIELDS) {
+            if (tr[f.key]) {
+              $(f.en).value = tr[f.key];
+              updatedCount++;
+            }
+          }
+
+          if (updatedCount > 0) setDirty(true);
+
+          const note = $("#translate-note");
+          const providerNames = {
+            gemini: `Google Gemini (${res.model || "flash"})`,
+            glossary: "Lokálny nožiarsky slovník z databázy",
+            "free+glossary": "Bezplatný prekladač + nožiarsky slovník z databázy",
+            free: "Bezplatný prekladač",
+          };
+          const label = providerNames[res.provider] || res.provider;
+          if (res.warning) {
+            note.className = "translate-note warn";
+            note.textContent = `${res.warning} (Preložených polí: ${updatedCount} — skontroluj a prípadne uprav pred uložením.)`;
+          } else {
+            note.className = "translate-note";
+            note.textContent = `Preložené cez ${label} (${updatedCount} polí). Pred uložením môžeš anglické texty doladiť.`;
+          }
+          note.hidden = false;
+          toast(`Preložených ${updatedCount} polí do EN.`);
+        } catch (err) {
+          toast(`Preklad zlyhal: ${err.message}`, "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      }
+
+      /* ---------- Save & Delete ---------- */
+
+      function collectPayload() {
+        const bi = (skSel, enSel) => {
+          const sk = $(skSel).value.trim();
+          const en = $(enSel).value.trim();
+          if (!sk && !en) return null;
+          return { sk, en };
+        };
+
+        return {
+          number: $("#f-number").value,
+          id: $("#f-id").value.trim(),
+          category: $("#f-category").value,
+          status: $("#f-status").value,
+          price_eur: $("#f-price").value.trim() || null,
+          date: $("#f-date").value,
+          name: bi("#f-name-sk", "#f-name-en"),
+          description: bi("#f-desc-sk", "#f-desc-en"),
+          specs: {
+            steel: $("#f-steel").value.trim() || null,
+            hardness_hrc: $("#f-hrc").value.trim() || null,
+            blade_thickness_mm: $("#f-thickness").value.trim() || null,
+            overall_length_cm: $("#f-overall").value.trim() || null,
+            blade_length_cm: $("#f-blade-len").value.trim() || null,
+            weight_g: $("#f-weight").value.trim() || null,
+            handle: bi("#f-handle-sk", "#f-handle-en"),
+            grind: bi("#f-grind-sk", "#f-grind-en"),
+            sheath: bi("#f-sheath-sk", "#f-sheath-en"),
+            construction: bi("#f-construction-sk", "#f-construction-en"),
+            blade_finish: bi("#f-finish-sk", "#f-finish-en"),
+            hardware: bi("#f-hardware-sk", "#f-hardware-en"),
+          },
+          photos: state.photos.map((p) => (
+            p.type === "temp"
+              ? { type: "temp", temp_id: p.temp_id }
+              : { type: "existing", full: p.full, thumb: p.thumb }
+          )),
+        };
+      }
+
+      async function saveKnife() {
+        if (state.uploadingCount > 0) {
+          toast("Počkaj prosím, kým sa dokončí konverzia fotiek.", "err");
+          return;
+        }
+
+        showFormError("");
+        const payload = collectPayload();
+
+        if (!payload.photos.length) {
+          showFormError("Pridaj prosím aspoň 1 fotku noža.");
+          return;
+        }
+
+        if (!payload.description || !payload.description.sk) {
+          showFormError("Vyplň prosím slovenský popis noža.");
+          $("#f-desc-sk").focus();
+          return;
+        }
+
+        if (!payload.description.en) {
+          showFormError("Chýba anglický popis noža (EN) — klikni na '✨ Preložiť SK → EN' alebo ho doplň ručne.");
+          $("#f-desc-en").focus();
+          return;
+        }
+
+        const btn = $("#save-btn");
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Ukladám…";
+
+        try {
+          const isEdit = state.mode === "edit" && state.editingId;
+          const url = isEdit ? `/api/knives/${encodeURIComponent(state.editingId)}` : "/api/knives";
+          const method = isEdit ? "PUT" : "POST";
+
+          const res = await apiJson(url, {
+            method,
+            body: JSON.stringify(payload),
+          });
+
+          state.cacheBust = Date.now();
+          state.editingId = res.knife.id;
+          state.mode = "edit";
+          setDirty(false);
+
+          await loadState(true);
+          toast(isEdit
+            ? `Nôž ${formatHash(res.knife)} bol úspešne aktualizovaný (validácia OK).`
+            : `Nový nôž ${formatHash(res.knife)} bol pridaný a zvalidovaný!`);
+        } catch (err) {
+          showFormError(err.message);
+          toast(`Nepodarilo sa uložiť: ${err.message}`, "err");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = state.mode === "edit" ? "Uložiť zmeny" : "Uložiť nový nôž";
+        }
+      }
+
+      async function deleteCurrentKnife() {
+        if (state.mode !== "edit" || !state.editingId) return;
+        const knife = state.knives.find((k) => k.id === state.editingId);
+        const label = knife ? formatHash(knife) : `#${state.editingId}`;
+        if (!window.confirm(`Naozaj chceš natrvalo odstrániť nôž ${label} vrátane jeho fotiek v images/knives/${state.editingId}/?`)) {
+          return;
+        }
+        try {
+          await apiJson(`/api/knives/${encodeURIComponent(state.editingId)}`, { method: "DELETE" });
+          state.cacheBust = Date.now();
+          setDirty(false);
+          await loadState(false);
+          toast(`Nôž ${label} bol odstránený.`);
+        } catch (err) {
+          toast(`Chyba pri mazaní: ${err.message}`, "err");
+        }
+      }
+
+      /* ---------- Gemini settings modal ---------- */
+
+      function openGeminiModal() {
+        const st = $("#gemini-status-text");
+        if (state.translator.gemini_configured) {
+          const srcLabel = state.translator.gemini_source === "env"
+            ? "systémová premenná GEMINI_API_KEY"
+            : "lokálny súbor scripts/.env.local";
+          st.textContent = `Aktívny kľúč: ${state.translator.gemini_masked} (${srcLabel})`;
+        } else {
+          st.textContent = "Momentálne nie je zadaný žiadny Gemini API kľúč (používa sa bezplatný prekladač + nožiarsky slovník).";
+        }
+        $("#gemini-key-input").value = "";
+        $("#gemini-modal").hidden = false;
+        $("#gemini-key-input").focus();
+      }
+
+      async function saveGeminiKey(apiKey) {
+        try {
+          const res = await apiJson("/api/settings/gemini-key", {
+            method: "POST",
+            body: JSON.stringify({ api_key: apiKey }),
+          });
+          state.translator = res;
+          $("#gemini-modal").hidden = true;
+          const stData = await apiJson("/api/state");
+          renderTopbar(stData.validation);
+          toast(res.gemini_configured ? "Gemini API kľúč bol uložený." : "Gemini API kľúč bol odstránený.");
+        } catch (err) {
+          toast(`Chyba uloženia kľúča: ${err.message}`, "err");
+        }
+      }
+
+      /* ---------- Event bindings ---------- */
+
+      function bindEvents() {
+        // Nový nôž
+        $("#new-knife-btn").addEventListener("click", () => startNewKnife(false));
+        $("#reset-btn").addEventListener("click", () => startNewKnife(false));
+        $("#save-btn").addEventListener("click", saveKnife);
+        $("#delete-btn").addEventListener("click", deleteCurrentKnife);
+        $("#translate-btn").addEventListener("click", runTranslation);
+
+        // Auto-sync čísla -> ID pri novom noži
+        $("#f-number").addEventListener("input", () => {
+          const num = parseInt($("#f-number").value, 10);
+          if (state.mode === "new" && !state.idManuallyEdited && !Number.isNaN(num) && num > 0) {
+            $("#f-id").value = num < 100 ? String(num).padStart(3, "0") : String(num);
+            $("#editor-heading").textContent = `Nový nôž (#${num})`;
+          }
+          setDirty(true);
+        });
+
+        $("#f-id").addEventListener("input", () => {
+          state.idManuallyEdited = true;
+          setDirty(true);
+        });
+
+        // Sledovanie zmien formulára + auto-doplnenie známeho EN prekladu z datalistu
+        $("#knife-form").addEventListener("input", (e) => {
+          setDirty(true);
+          const autoKey = e.target && e.target.dataset && e.target.dataset.biAuto;
+          if (autoKey && state.suggestions[autoKey]) {
+            const val = e.target.value.trim().toLowerCase();
+            const pair = state.suggestions[autoKey].find((p) => p.sk.toLowerCase() === val);
+            if (pair) {
+              const targetBi = BI_FIELDS.find((b) => b.key === autoKey);
+              if (targetBi && !$(targetBi.en).value.trim()) {
+                $(targetBi.en).value = pair.en;
+              }
+            }
+          }
+        });
+
+        $("#f-status").addEventListener("change", syncPriceHint);
+        $("#knife-form").addEventListener("change", () => setDirty(true));
+
+        // Katalóg — vyhľadávanie a filtre
+        $("#catalog-search").addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          renderCatalog();
+        });
+
+        $$(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.filterStatus = btn.dataset.filter;
+            $$(".filter-tab").forEach((b) => b.classList.toggle("is-active", b === btn));
+            renderCatalog();
+          });
+        });
+
+        // Kliknutia v zozname nožov
+        $("#knife-list").addEventListener("click", (e) => {
+          const statusBtn = e.target.closest("[data-toggle-status]");
+          if (statusBtn) {
+            e.stopPropagation();
+            quickToggleStatus(statusBtn.dataset.toggleStatus);
+            return;
+          }
+          const item = e.target.closest("[data-knife-id]");
+          if (item) {
+            const knife = state.knives.find((k) => k.id === item.dataset.knifeId);
+            if (knife) loadKnifeIntoEditor(knife, false);
+          }
+        });
+
+        // Dropzone a file input
+        const dz = $("#dropzone");
+        const fi = $("#file-input");
+        dz.addEventListener("click", () => fi.click());
+        dz.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            fi.click();
+          }
+        });
+        fi.addEventListener("change", () => {
+          if (fi.files && fi.files.length) {
+            handleFiles(fi.files);
+            fi.value = "";
+          }
+        });
+        ["dragenter", "dragover"].forEach((ev) => {
+          dz.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dz.classList.add("is-dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((ev) => {
+          dz.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dz.classList.remove("is-dragover");
+          });
+        });
+        dz.addEventListener("drop", (e) => {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            handleFiles(e.dataTransfer.files);
+          }
+        });
+
+        // Tlačidlá na kartách fotiek + lightbox
+        $("#photo-grid").addEventListener("click", (e) => {
+          const left = e.target.closest("[data-move-left]");
+          if (left) {
+            const i = Number(left.dataset.moveLeft);
+            if (i > 0) {
+              [state.photos[i - 1], state.photos[i]] = [state.photos[i], state.photos[i - 1]];
+              setDirty(true);
+              renderPhotos();
+            }
+            return;
+          }
+          const right = e.target.closest("[data-move-right]");
+          if (right) {
+            const i = Number(right.dataset.moveRight);
+            if (i < state.photos.length - 1) {
+              [state.photos[i + 1], state.photos[i]] = [state.photos[i], state.photos[i + 1]];
+              setDirty(true);
+              renderPhotos();
+            }
+            return;
+          }
+          const cover = e.target.closest("[data-make-cover]");
+          if (cover) {
+            const i = Number(cover.dataset.makeCover);
+            if (i > 0) {
+              const item = state.photos.splice(i, 1)[0];
+              state.photos.unshift(item);
+              setDirty(true);
+              renderPhotos();
+            }
+            return;
+          }
+          const del = e.target.closest("[data-remove-photo]");
+          if (del) {
+            const i = Number(del.dataset.removePhoto);
+            state.photos.splice(i, 1);
+            setDirty(true);
+            renderPhotos();
+            return;
+          }
+          const prev = e.target.closest("[data-preview-idx]");
+          if (prev) {
+            const p = state.photos[Number(prev.dataset.previewIdx)];
+            if (p) {
+              $("#lightbox-img").src = p.full_url;
+              $("#lightbox-modal").hidden = false;
+            }
+          }
+        });
+
+        // Lightbox zatvorenie
+        $("#lightbox-modal").addEventListener("click", () => {
+          $("#lightbox-modal").hidden = true;
+          $("#lightbox-img").src = "";
+        });
+
+        // Gemini modal
+        $("#gemini-btn").addEventListener("click", openGeminiModal);
+        $("#gemini-cancel-btn").addEventListener("click", () => { $("#gemini-modal").hidden = true; });
+        $("#gemini-save-btn").addEventListener("click", () => saveGeminiKey($("#gemini-key-input").value));
+        $("#gemini-clear-btn").addEventListener("click", () => saveGeminiKey(""));
+        $("#gemini-modal").addEventListener("click", (e) => {
+          if (e.target === $("#gemini-modal")) $("#gemini-modal").hidden = true;
+        });
+
+        // Klávesové skratky (Ctrl+S uloženie, Esc zavretie modalov)
+        document.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+            saveKnife();
+          } else if (e.key === "Escape") {
+            $("#lightbox-modal").hidden = true;
+            $("#gemini-modal").hidden = true;
+          }
+        });
+
+        window.addEventListener("beforeunload", (e) => {
+          if (state.dirty) {
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
+      }
+
+      bindEvents();
+      loadState(false).catch((err) => {
+        showFormError(`Nepodarilo sa načítať dáta zo servera: ${err.message}`);
+      });
+    })();
+  </script>
+</body>
+</html>

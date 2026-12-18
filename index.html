@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nože Janovič — Ručne vyrábané nože</title>
+  <meta name="description" content="Portfólio ručne vyrábaných nožov Maroša Janoviča (Nože Janovič / Janovic knives). Outdoor, bushcraft, fínky, EDC a kuchynské nože od roku 2015.">
+  <meta name="theme-color" content="#0E0E0D">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nože Janovič — Ručne vyrábané nože">
+  <meta property="og:description" content="Ručne vyrábané nože z mojej dielne od roku 2015. Každý kus je originál.">
+  <meta property="og:image" content="images/knives/103/01.webp">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">Preskočiť na obsah</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-i18n-aria="brand.name" aria-label="Nože Janovič">
+        <img src="assets/mj-logo.png" alt="mj" class="brand-mark" width="72" height="68">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Nože Janovič</span>
+          <span class="brand-sub" data-i18n="brand.tagline">Ručná výroba · od 2015</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" data-i18n-aria="a11y.mainNav" aria-label="Hlavná navigácia">
+        <a href="#about" class="nav-link" data-i18n="nav.about">O mne</a>
+        <a href="#available" class="nav-link">
+          <span data-i18n="nav.available">Aktuálne nože</span>
+          <span class="nav-badge" id="nav-available-count" hidden>0</span>
+        </a>
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Vyrobené nože</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="sk" aria-pressed="true">SK</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" data-i18n-aria="a11y.mobileNav" aria-label="Mobilná navigácia" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">O mne</a>
+        <a href="#available" class="mobile-nav-link">
+          <span data-i18n="nav.available">Aktuálne nože</span>
+          <span class="nav-badge" id="mobile-available-count" hidden>0</span>
+        </a>
+        <a href="#gallery" class="mobile-nav-link" data-i18n="nav.gallery">Vyrobené nože</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono" data-i18n="hero.eyebrow">RUČNÁ VÝROBA · SLOVENSKO · OD ROKU 2015</p>
+          <h1 class="hero-title" id="hero-title" data-i18n="hero.title">Nože Janovič</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Každý nôž vzniká ručne, kus po kuse, s dôrazom na čistý výbrus, spoľahlivú funkčnosť a poctivé materiály.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#available" class="btn btn-primary" id="hero-available-btn">
+              <span data-i18n="hero.ctaAvailable">Aktuálne nože</span>
+              <span class="btn-count mono" id="hero-available-count" hidden></span>
+            </a>
+            <a href="#gallery" class="btn btn-secondary">
+              <span data-i18n="hero.ctaGallery">Pozrieť archív</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Prehľad tvorby">
+            <div class="hero-stat">
+              <dt data-i18n="hero.statKnives">Vyrobených nožov</dt>
+              <dd class="mono" id="stat-total-knives">103</dd>
+            </div>
+            <div class="hero-stat">
+              <dt data-i18n="hero.statYears">V dielni od</dt>
+              <dd class="mono" id="stat-since-year">2015</dd>
+            </div>
+            <div class="hero-stat">
+              <dt data-i18n="hero.statSteels">Typov ocelí</dt>
+              <dd class="mono" id="stat-steel-count">6</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" data-i18n-aria="a11y.heroCarousel" aria-label="Galéria ručne vyrábaných nožov">
+            <div class="hero-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <div class="hero-slides" id="hero-slides">
+                <img src="images/knives/103/01.webp" data-i18n-alt="a11y.heroImgAlt" alt="Ručne vyrábaný nôž — Nože Janovič" class="hero-img hero-slide is-active" width="1600" height="700" fetchpriority="high">
+                <img src="images/knives/096/02.webp" data-i18n-alt="a11y.heroImgAlt" alt="Ručne vyrábaný nôž — Nože Janovič" class="hero-img hero-slide" width="1600" height="700" loading="lazy" decoding="async">
+                <img src="images/knives/088/03.webp" data-i18n-alt="a11y.heroImgAlt" alt="Ručne vyrábaný nôž — Nože Janovič" class="hero-img hero-slide" width="1600" height="700" loading="lazy" decoding="async">
+                <img src="images/knives/078/01.webp" data-i18n-alt="a11y.heroImgAlt" alt="Ručne vyrábaný nôž — Nože Janovič" class="hero-img hero-slide" width="1600" height="700" loading="lazy" decoding="async">
+                <img src="images/knives/090/02.webp" data-i18n-alt="a11y.heroImgAlt" alt="Ručne vyrábaný nôž — Nože Janovič" class="hero-img hero-slide" width="1600" height="700" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="hero-dots" id="hero-dots" role="tablist" data-i18n-aria="a11y.heroDots" aria-label="Výber fotografie">
+              <button type="button" class="hero-dot is-active" data-hero-index="0" role="tab" aria-selected="true" aria-label="1 / 5"></button>
+              <button type="button" class="hero-dot" data-hero-index="1" role="tab" aria-selected="false" aria-label="2 / 5"></button>
+              <button type="button" class="hero-dot" data-hero-index="2" role="tab" aria-selected="false" aria-label="3 / 5"></button>
+              <button type="button" class="hero-dot" data-hero-index="3" role="tab" aria-selected="false" aria-label="4 / 5"></button>
+              <button type="button" class="hero-dot" data-hero-index="4" role="tab" aria-selected="false" aria-label="5 / 5"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Available Knives -->
+    <section class="section section-available" id="available" aria-labelledby="available-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-num mono">01</span>
+            <div>
+              <h2 class="section-title" id="available-heading" data-i18n="available.title">Aktuálne nože</h2>
+              <p class="section-desc" data-i18n="available.subtitle">
+                Nože, ktoré sú momentálne voľné. Stránka neslúži ako e-shop — v prípade záujmu mi napíšte cez krátky formulár alebo e-mailom.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="available-container" class="available-container" aria-live="polite">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Made Knives (Homepage 3x3 Preview) -->
+    <section class="section section-gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-num mono">02</span>
+            <div>
+              <h2 class="section-title" id="gallery-heading" data-i18n="gallery.title">Vyrobené nože</h2>
+              <p class="section-desc" data-i18n="gallery.homeSubtitle">
+                Výber 9 najnovších nožov z mojej dielne. Kompletný archív všetkých kusov s filtrovaním si môžete otvoriť v galérii.
+              </p>
+            </div>
+          </div>
+          <p class="gallery-counter mono" id="gallery-counter" aria-live="polite"></p>
+        </div>
+
+        <!-- Gallery grid (newest 9 knives = 3x3 on desktop) -->
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="gallery-more" id="gallery-more">
+          <a href="galeria.html" target="_blank" rel="noopener noreferrer" id="open-full-gallery-btn" class="btn btn-primary">
+            <span data-i18n="gallery.showAll">Zobraziť všetky</span>
+            <span class="btn-count mono" id="open-full-gallery-count">103</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: About -->
+    <section class="section section-about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-num mono">03</span>
+            <div>
+              <h2 class="section-title" id="about-heading" data-i18n="about.title">O mne</h2>
+              <p class="section-desc" data-i18n="about.subtitle">Hobby dielňa, poctivé materiály a radosť z remesla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <div class="about-author">
+              <div class="author-medallion">
+                <img src="assets/maros-janovic.webp" data-i18n-alt="a11y.authorImgAlt" alt="Maroš Janovič — hobby nožiar" loading="lazy">
+              </div>
+              <div class="author-meta">
+                <p class="author-name">Maroš Janovič</p>
+                <p class="author-role mono" data-i18n="about.authorRole">Hobby nožiar · Slovensko</p>
+              </div>
+            </div>
+
+            <p data-i18n="about.p1">
+              Volám sa Maroš Janovič a výrobe nožov sa venujem ako hobby popri práci už od roku 2015. Úplne prvý nôž som vyrobil doma „na kolene“ iba pomocou pilníka a brúsnych papierov — a odvtedy ma toto remeslo nepustilo.
+            </p>
+            <p data-i18n="about.p2">
+              Za vyše desaťročie prešlo mojou dielňou viac ako sto nožov — prevažne outdoorových a bushcraftových, ale aj fínok, menších EDC nožov či nožov do lesnej kuchyne. Pracujem s overenými oceľami ako Elmax, N690, D2, Sleipner či RWL-34, prírodným aj stabilizovaným drevom, G10 a koženými puzdrami.
+            </p>
+            <p data-i18n="about.p3">
+              Každý nôž vzniká kus po kuse s dôrazom na čistý výbrus, dobrú ergonómiu a spoľahlivú funkčnosť v praxi. Táto stránka slúži ako prehľad mojej doterajšej tvorby a aktuálne voľných kusov.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar">
+                <span class="pillar-num mono">100+</span>
+                <span class="pillar-label" data-i18n="about.pillar1">Originálnych nožov od roku 2015</span>
+              </div>
+              <div class="pillar">
+                <span class="pillar-num mono">Elmax · N690 · D2</span>
+                <span class="pillar-label" data-i18n="about.pillar2">Overené nástrojové a práškové ocele</span>
+              </div>
+              <div class="pillar">
+                <span class="pillar-num mono">1 / 1</span>
+                <span class="pillar-label" data-i18n="about.pillar3">Kusová práca bez sériovej výroby</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="about-media">
+            <div class="about-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <img src="images/knives/106/08.webp" data-i18n-alt="a11y.aboutImgAlt" alt="Detail čepele so značkou mj na noži No. 106" loading="lazy">
+            </div>
+            <figcaption class="about-caption mono" data-i18n="about.caption">
+              Detail čepele a značky mj · No. 106
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Contact -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-num mono">04</span>
+            <div>
+              <h2 class="section-title" id="contact-heading" data-i18n="contact.title">Kontakt</h2>
+              <p class="section-desc" data-i18n="contact.subtitle">
+                Ak vás niektorý voľný nôž zaujal alebo sa chcete na čokoľvek opýtať, ozvite sa mi priamo e-mailom alebo cez sociálne siete.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 7l9 6 9-6"></path>
+              </svg>
+            </div>
+            <p class="contact-label mono" data-i18n="contact.emailLabel">E-MAIL</p>
+            <a href="mailto:maros.janovic@gmail.com" class="contact-value">maros.janovic@gmail.com</a>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="contact-open-form-btn" data-i18n="contact.writeMessage">Napísať správu</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn" data-email="maros.janovic@gmail.com" data-i18n="contact.copyEmail">Kopírovať</button>
+            </div>
+          </div>
+
+          <a href="https://www.facebook.com/nozejanovic" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </div>
+            <p class="contact-label mono">FACEBOOK</p>
+            <span class="contact-value">facebook.com/nozejanovic</span>
+            <span class="contact-hint" data-i18n="contact.fbHint">Novinky z dielne a voľné kusy →</span>
+          </a>
+
+          <a href="https://www.instagram.com/janovic.knives/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>
+            <p class="contact-label mono">INSTAGRAM</p>
+            <span class="contact-value">@janovic.knives</span>
+            <span class="contact-hint" data-i18n="contact.igHint">Fotky a krátke videá nožov →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/mj-logo.png" alt="mj" class="footer-mark" width="52" height="49">
+        <div>
+          <p class="footer-name" data-i18n="brand.name">Nože Janovič</p>
+          <p class="footer-copy mono">© 2015–2026 Maroš Janovič</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:maros.janovic@gmail.com">maros.janovic@gmail.com</a>
+        <a href="https://www.facebook.com/nozejanovic" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/janovic.knives/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#top" class="footer-top mono" data-i18n="footer.backToTop">Hore ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Knife Detail Modal -->
+  <div class="modal-backdrop" id="knife-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-topbar-left">
+          <span class="modal-number mono" id="modal-number"></span>
+          <span class="status-pill" id="modal-status-pill" hidden></span>
+        </div>
+        <div class="modal-topbar-right">
+          <div class="modal-knife-nav">
+            <button type="button" class="icon-btn" id="modal-prev-knife" aria-label="Predchádzajúci nôž" title="Predchádzajúci nôž">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="modal-next-knife" aria-label="Ďalší nôž" title="Ďalší nôž">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Zavrieť detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Photo viewer -->
+        <div class="modal-viewer">
+          <div class="viewer-stage" id="viewer-stage">
+            <img id="viewer-img" src="" alt="" class="viewer-img">
+            <button type="button" class="viewer-arrow viewer-prev" id="viewer-prev" aria-label="Predchádzajúca fotka">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="viewer-arrow viewer-next" id="viewer-next" aria-label="Ďalšia fotka">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <div class="viewer-hud">
+              <span class="viewer-counter mono" id="viewer-counter">1 / 1</span>
+              <button type="button" class="viewer-expand" id="viewer-expand" aria-label="Zobraziť fotku na celú obrazovku">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+                <span data-i18n="modal.fullscreen">Celá obrazovka</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewer-thumbs" id="viewer-thumbs" role="list" aria-label="Náhľady fotografií">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Knife details & specs -->
+        <div class="modal-info">
+          <div class="modal-meta mono" id="modal-meta"></div>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-price mono" id="modal-price" hidden></p>
+          <p class="modal-description" id="modal-description"></p>
+
+          <div class="modal-specs-wrap" id="modal-specs-wrap">
+            <h4 class="specs-heading mono" data-i18n="modal.specsHeading">Technické parametre</h4>
+            <dl class="specs-list" id="modal-specs"></dl>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="modal-inquire-btn" class="btn btn-primary" hidden data-i18n="modal.inquire">Mám záujem o tento nôž</button>
+            <button type="button" id="modal-copy-link" class="btn btn-secondary btn-sm" data-i18n="modal.copyLink">Kopírovať odkaz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Contact Modal -->
+  <div class="modal-backdrop modal-backdrop--inquiry" id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title" hidden>
+    <div class="modal-dialog inquiry-dialog">
+      <div class="modal-topbar">
+        <div class="modal-topbar-left">
+          <h3 class="inquiry-heading" id="inquiry-title" data-i18n="inquiry.title">Nezáväzný dopyt</h3>
+        </div>
+        <div class="modal-topbar-right">
+          <button type="button" class="icon-btn modal-close" id="inquiry-close" data-i18n-aria="a11y.close" aria-label="Zavrieť">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="inquiry-body">
+        <div class="inquiry-knife-preview" id="inquiry-knife-preview" hidden>
+          <img id="inquiry-knife-img" src="" alt="" class="inquiry-knife-thumb">
+          <div class="inquiry-knife-meta">
+            <span class="inquiry-knife-num mono" id="inquiry-knife-num"></span>
+            <strong class="inquiry-knife-name" id="inquiry-knife-name"></strong>
+          </div>
+          <span class="inquiry-knife-price mono" id="inquiry-knife-price" hidden></span>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <!-- Anti-spam honeypot -->
+          <input type="checkbox" name="botcheck" id="inq-botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="inquiry-row">
+            <div class="inquiry-field">
+              <label for="inq-name">
+                <span data-i18n="inquiry.nameLabel">Vaše meno</span>
+                <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="inq-name" name="name" required autocomplete="name" data-i18n-placeholder="inquiry.namePlaceholder" placeholder="napr. Ján Novák">
+            </div>
+
+            <div class="inquiry-field">
+              <label for="inq-email">
+                <span data-i18n="inquiry.emailLabel">Váš e-mail</span>
+                <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input type="email" id="inq-email" name="email" required autocomplete="email" data-i18n-placeholder="inquiry.emailPlaceholder" placeholder="vas@email.sk">
+            </div>
+          </div>
+
+          <div class="inquiry-field">
+            <label for="inq-phone">
+              <span data-i18n="inquiry.phoneLabel">Telefón</span>
+              <span class="inquiry-optional" data-i18n="inquiry.optional">(voliteľné)</span>
+            </label>
+            <input type="tel" id="inq-phone" name="phone" autocomplete="tel" data-i18n-placeholder="inquiry.phonePlaceholder" placeholder="+421 900 000 000">
+          </div>
+
+          <div class="inquiry-field">
+            <label for="inq-message">
+              <span data-i18n="inquiry.messageLabel">Správa</span>
+              <span class="req" aria-hidden="true">*</span>
+            </label>
+            <textarea id="inq-message" name="message" rows="4" required data-i18n-placeholder="inquiry.messagePlaceholder" placeholder="Napíšte mi svoju otázku alebo záujem o nôž…"></textarea>
+          </div>
+
+          <div class="inquiry-alert" id="inquiry-alert" role="alert" hidden></div>
+
+          <div class="inquiry-actions">
+            <button type="submit" id="inq-submit" class="btn btn-primary" data-i18n="inquiry.submit">Odoslať správu</button>
+            <button type="button" id="inq-cancel" class="btn btn-ghost" data-i18n="inquiry.cancel">Zrušiť</button>
+          </div>
+        </form>
+
+        <div class="inquiry-success" id="inquiry-success" hidden>
+          <div class="inquiry-success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+          </div>
+          <h4 id="inquiry-success-title" data-i18n="inquiry.successTitle">Správa bola odoslaná</h4>
+          <p id="inquiry-success-text" data-i18n="inquiry.successText">Ďakujem za záujem. Vaša správa prišla na môj e-mail a ozvem sa vám čo najskôr.</p>
+          <button type="button" id="inquiry-success-close" class="btn btn-primary btn-sm" data-i18n="inquiry.closeBtn">Zavrieť</button>
+        </div>
+
+        <p class="inquiry-fallback" id="inquiry-fallback">
+          <span data-i18n="inquiry.directPrefix">Alebo mi napíšte priamo na</span>
+          <a href="mailto:maros.janovic@gmail.com" id="inquiry-mailto-link" class="inquiry-fallback-link">maros.janovic@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Overlay -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Náhľad fotografie na celú obrazovku" hidden>
+    <div class="lightbox-topbar">
+      <span class="lightbox-caption mono" id="lightbox-caption"></span>
+      <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Zavrieť celú obrazovku">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      <button type="button" class="viewer-arrow viewer-prev" id="lightbox-prev" aria-label="Predchádzajúca fotka">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="viewer-arrow viewer-next" id="lightbox-next" aria-label="Ďalšia fotka">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

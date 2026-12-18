@@ -1,0 +1,373 @@
+/* Bilingual UI dictionary (SK / EN) for Nože Janovič / Janovic knives */
+
+window.MJ_I18N = {
+  sk: {
+    meta: {
+      title: "Nože Janovič — Ručne vyrábané nože",
+      galleryTitle: "Vyrobené nože — Nože Janovič",
+      description:
+        "Portfólio ručne vyrábaných nožov Maroša Janoviča (Nože Janovič). Outdoor, bushcraft, fínky, EDC a kuchynské nože od roku 2015."
+    },
+    a11y: {
+      skipToContent: "Preskočiť na obsah",
+      mainNav: "Hlavná navigácia",
+      mobileNav: "Mobilná navigácia",
+      heroCarousel: "Galéria ručne vyrábaných nožov",
+      heroDots: "Výber fotografie",
+      heroImgAlt: "Ručne vyrábaný nôž — Nože Janovič",
+      aboutImgAlt: "Detail čepele so značkou mj na noži No. 106",
+      authorImgAlt: "Maroš Janovič — hobby nožiar",
+      filterRegion: "Filtrovanie archívu nožov",
+      categoryGroup: "Kategória nožov",
+      clearSearch: "Vymazať vyhľadávanie",
+      steelSelect: "Filtrovať podľa ocele",
+      sortSelect: "Zoradenie nožov",
+      menu: "Menu",
+      close: "Zavrieť",
+      prevPhoto: "Predchádzajúca fotka",
+      nextPhoto: "Ďalšia fotka",
+      prevKnife: "Novší nôž",
+      nextKnife: "Starší nôž"
+    },
+    brand: {
+      name: "Nože Janovič",
+      tagline: "Ručná výroba · od 2015"
+    },
+    nav: {
+      available: "Aktuálne nože",
+      gallery: "Vyrobené nože",
+      about: "O mne",
+      contact: "Kontakt"
+    },
+    hero: {
+      eyebrow: "RUČNÁ VÝROBA · SLOVENSKO · OD ROKU 2015",
+      title: "Nože Janovič",
+      lead:
+        "Každý nôž vzniká ručne, kus po kuse, s dôrazom na čistý výbrus, spoľahlivú funkčnosť a poctivé materiály.",
+      ctaAvailable: "Aktuálne nože",
+      ctaGallery: "Pozrieť archív",
+      statKnives: "Vyrobených nožov",
+      statYears: "V dielni od",
+      statSteels: "Typov ocelí"
+    },
+    available: {
+      title: "Aktuálne nože",
+      subtitle:
+        "Nože, ktoré sú momentálne voľné. Stránka neslúži ako e-shop — v prípade záujmu mi napíšte cez krátky formulár alebo e-mailom.",
+      badge: "Voľný",
+      priceLabel: "Cena",
+      inquire: "Mám záujem",
+      detailsBtn: "Detail a fotky",
+      photosCount: (n) => `${n} ${n === 1 ? "fotka" : n < 5 ? "fotky" : "fotiek"}`,
+      emptyTitle: "Momentálne sú všetky nože u svojich majiteľov",
+      emptyText:
+        "Nože vznikajú postupne v malých sériách popri práci. Nové voľné kusy pridávam sem aj na Facebook a Instagram — pokojne ma sledujte alebo mi napíšte.",
+      emptyEmail: "Napísať správu",
+      inquirySubject: (label, name) =>
+        name ? `Záujem o nôž ${label} — ${name}` : `Záujem o nôž ${label}`,
+      inquiryBody: (label, name) =>
+        `Dobrý deň,\n\nzaujal ma voľný nôž ${label}${name ? ` (${name})` : ""}. Je ešte k dispozícii?\n\nĎakujem.`
+    },
+    gallery: {
+      title: "Vyrobené nože",
+      subtitle:
+        "Kompletný archív nožov z mojej dielne od roku 2015. Kliknutím na nôž zobrazíte všetky fotky a technické parametre.",
+      homeSubtitle:
+        "Výber 9 najnovších nožov z mojej dielne. Kompletný archív všetkých kusov s filtrovaním si môžete otvoriť v galérii.",
+      backHome: "← Späť na úvodnú stránku",
+      allCategories: "Všetky",
+      allSteels: "Všetky ocele",
+      searchLabel: "Vyhľadávanie",
+      searchPlaceholder: "Hľadať číslo, názov, materiál…",
+      steelLabel: "Oceľ",
+      sortLabel: "Zoradenie",
+      sortNewest: "Od najnovšieho",
+      sortOldest: "Od najstaršieho",
+      reset: "Zrušiť filtre",
+      empty: "Zadaným filtrom nezodpovedá žiadny nôž.",
+      counter: (shown, total) => `Zobrazených ${shown} z ${total}`,
+      homeCounter: (shown, total) => `Najnovších ${shown} z ${total}`,
+      loadMore: (remaining) => `Zobraziť ďalšie (zostáva ${remaining})`,
+      showAll: "Zobraziť všetky",
+      untitled: (label) => `Nôž ${label}`
+    },
+    modal: {
+      specsHeading: "Technické parametre",
+      inquire: "Mám záujem o tento nôž",
+      copyLink: "Kopírovať odkaz",
+      copied: "Odkaz skopírovaný",
+      fullscreen: "Celá obrazovka",
+      sold: "Zadaný",
+      available: "Voľný",
+      specs: {
+        steel: "Oceľ",
+        hardness_hrc: "Tvrdosť",
+        construction: "Konštrukcia",
+        blade_finish: "Povrchová úprava",
+        grind: "Výbrus",
+        blade_thickness_mm: "Hrúbka čepele",
+        overall_length_cm: "Celková dĺžka",
+        blade_length_cm: "Dĺžka čepele",
+        weight_g: "Hmotnosť",
+        handle: "Rukoväť",
+        hardware: "Kovanie / piny",
+        sheath: "Puzdro"
+      }
+    },
+    about: {
+      title: "O mne",
+      subtitle: "Hobby dielňa, poctivé materiály a radosť z remesla.",
+      authorRole: "Hobby nožiar · Slovensko",
+      p1: "Volám sa Maroš Janovič a výrobe nožov sa venujem ako hobby popri práci už od roku 2015. Úplne prvý nôž som vyrobil doma „na kolene“ iba pomocou pilníka a brúsnych papierov — a odvtedy ma toto remeslo nepustilo.",
+      p2: "Za vyše desaťročie prešlo mojou dielňou viac ako sto nožov — prevažne outdoorových a bushcraftových, ale aj fínok, menších EDC nožov či nožov do lesnej kuchyne. Pracujem s overenými oceľami ako Elmax, N690, D2, Sleipner či RWL-34, prírodným aj stabilizovaným drevom, G10 a koženými puzdrami.",
+      p3: "Každý nôž vzniká kus po kuse s dôrazom na čistý výbrus, dobrú ergonómiu a spoľahlivú funkčnosť v praxi. Táto stránka slúži ako prehľad mojej doterajšej tvorby a aktuálne voľných kusov.",
+      pillar1: "Originálnych nožov od roku 2015",
+      pillar2: "Overené nástrojové a práškové ocele",
+      pillar3: "Kusová práca bez sériovej výroby",
+      caption: "Detail čepele a značky mj · No. 106"
+    },
+    contact: {
+      title: "Kontakt",
+      subtitle:
+        "Ak vás niektorý voľný nôž zaujal alebo sa chcete na čokoľvek opýtať, ozvite sa mi priamo e-mailom alebo cez sociálne siete.",
+      emailLabel: "E-MAIL",
+      writeEmail: "Napísať e-mail",
+      writeMessage: "Napísať správu",
+      copyEmail: "Kopírovať",
+      emailCopied: "Skopírované",
+      fbHint: "Novinky z dielne a voľné kusy →",
+      igHint: "Fotky a krátke videá nožov →"
+    },
+    inquiry: {
+      title: "Nezáväzný dopyt",
+      generalTitle: "Napísať správu",
+      generalSubject: "Správa z webu Nože Janovič",
+      nameLabel: "Vaše meno",
+      namePlaceholder: "napr. Ján Novák",
+      emailLabel: "Váš e-mail",
+      emailPlaceholder: "vas@email.sk",
+      phoneLabel: "Telefón",
+      phonePlaceholder: "+421 900 000 000",
+      optional: "(voliteľné)",
+      messageLabel: "Správa",
+      messagePlaceholder: "Napíšte mi svoju otázku alebo správu…",
+      submit: "Odoslať správu",
+      submitting: "Odosielam…",
+      cancel: "Zrušiť",
+      successTitle: "Správa bola odoslaná",
+      successText:
+        "Ďakujem za záujem. Vaša správa prišla na môj e-mail a ozvem sa vám čo najskôr.",
+      closeBtn: "Zavrieť",
+      directPrefix: "Alebo mi napíšte priamo na",
+      errName: "Prosím, zadajte vaše meno.",
+      errEmail: "Prosím, zadajte platnú e-mailovú adresu.",
+      errMessage: "Prosím, napíšte krátku správu.",
+      errSend: "Nepodarilo sa odoslať formulár cez internet. Môžete mi správu poslať priamo e-mailom:",
+      errNotConfigured:
+        "Odosielanie cez formulár ešte čaká na aktiváciu kľúča. Správu môžete ihneď odoslať cez svoj e-mail:",
+      openEmailClient: "Otvoriť v e-mailovom kliente →"
+    },
+    footer: {
+      backToTop: "Hore ↑"
+    },
+    months: [
+      "január",
+      "február",
+      "marec",
+      "apríl",
+      "máj",
+      "jún",
+      "júl",
+      "august",
+      "september",
+      "október",
+      "november",
+      "december"
+    ]
+  },
+
+  en: {
+    meta: {
+      title: "Janovic knives — Handmade Knives",
+      galleryTitle: "Made Knives Gallery — Janovic knives",
+      description:
+        "Portfolio of handmade knives by Maroš Janovič (Janovic knives). Outdoor, bushcraft, puukko, EDC, and camp kitchen knives crafted since 2015."
+    },
+    a11y: {
+      skipToContent: "Skip to content",
+      mainNav: "Main navigation",
+      mobileNav: "Mobile navigation",
+      heroCarousel: "Handmade knives showcase",
+      heroDots: "Select slide",
+      heroImgAlt: "Handmade knife — Janovic knives",
+      aboutImgAlt: "Close-up of blade and mj maker's mark on knife No. 106",
+      authorImgAlt: "Maroš Janovič — hobby knifemaker",
+      filterRegion: "Filter knife archive",
+      categoryGroup: "Knife categories",
+      clearSearch: "Clear search",
+      steelSelect: "Filter by steel",
+      sortSelect: "Sort knives",
+      menu: "Menu",
+      close: "Close",
+      prevPhoto: "Previous photo",
+      nextPhoto: "Next photo",
+      prevKnife: "Newer knife",
+      nextKnife: "Older knife"
+    },
+    brand: {
+      name: "Janovic knives",
+      tagline: "Handmade · since 2015"
+    },
+    nav: {
+      available: "Available",
+      gallery: "Gallery",
+      about: "About",
+      contact: "Contact"
+    },
+    hero: {
+      eyebrow: "HANDMADE IN SLOVAKIA · EST. 2015",
+      title: "Janovic knives",
+      lead:
+        "Every knife is crafted by hand, one piece at a time, with focus on clean grinds, reliable performance, and honest materials.",
+      ctaAvailable: "Available Knives",
+      ctaGallery: "Browse Archive",
+      statKnives: "Knives made",
+      statYears: "Crafting since",
+      statSteels: "Steel types"
+    },
+    available: {
+      title: "Available Knives",
+      subtitle:
+        "Pieces currently available. This site is not an online store — if a knife catches your eye, please reach out via the inquiry form or by email.",
+      badge: "Available",
+      priceLabel: "Price",
+      inquire: "Inquire",
+      detailsBtn: "Details & Photos",
+      photosCount: (n) => `${n} ${n === 1 ? "photo" : "photos"}`,
+      emptyTitle: "All knives have currently found their owners",
+      emptyText:
+        "Knives are made one by one in my free time. Whenever a new piece becomes available, I post it here as well as on Facebook and Instagram — feel free to follow along or reach out.",
+      emptyEmail: "Send a message",
+      inquirySubject: (label, name) =>
+        name ? `Inquiry about knife ${label} — ${name}` : `Inquiry about knife ${label}`,
+      inquiryBody: (label, name) =>
+        `Hello,\n\nI am interested in the available knife ${label}${name ? ` (${name})` : ""}. Is it still available?\n\nThank you.`
+    },
+    gallery: {
+      title: "Made Knives",
+      subtitle:
+        "Complete archive of knives crafted in my workshop since 2015. Click any piece to view full photos and technical specifications.",
+      homeSubtitle:
+        "A selection of the 9 newest knives from my workshop. Open the full gallery to browse and filter the complete archive.",
+      backHome: "← Back to homepage",
+      allCategories: "All",
+      allSteels: "All steels",
+      searchLabel: "Search",
+      searchPlaceholder: "Search number, name, material…",
+      steelLabel: "Steel",
+      sortLabel: "Sort order",
+      sortNewest: "Newest first",
+      sortOldest: "Oldest first",
+      reset: "Reset filters",
+      empty: "No knives match the selected filters.",
+      counter: (shown, total) => `Showing ${shown} of ${total}`,
+      homeCounter: (shown, total) => `Newest ${shown} of ${total}`,
+      loadMore: (remaining) => `Load more (${remaining} remaining)`,
+      showAll: "Show all",
+      untitled: (label) => `Knife ${label}`
+    },
+    modal: {
+      specsHeading: "Specifications",
+      inquire: "Inquire about this knife",
+      copyLink: "Copy link",
+      copied: "Link copied",
+      fullscreen: "Fullscreen",
+      sold: "Sold",
+      available: "Available",
+      specs: {
+        steel: "Steel",
+        hardness_hrc: "Hardness",
+        construction: "Construction",
+        blade_finish: "Blade finish",
+        grind: "Grind",
+        blade_thickness_mm: "Blade thickness",
+        overall_length_cm: "Overall length",
+        blade_length_cm: "Blade length",
+        weight_g: "Weight",
+        handle: "Handle",
+        hardware: "Hardware / Pins",
+        sheath: "Sheath"
+      }
+    },
+    about: {
+      title: "About",
+      subtitle: "Hobby workshop, proven materials, and respect for the craft.",
+      authorRole: "Hobby Knifemaker · Slovakia",
+      p1: "My name is Maroš Janovič and I have been making knives as a hobby alongside my day job since 2015. My very first knife was shaped at home by hand using nothing more than a file and sandpaper — and the craft has stayed with me ever since.",
+      p2: "Over more than a decade, over a hundred knives have left my bench — mostly outdoor and bushcraft knives, along with puukkos, compact EDC blades, and camp kitchen knives. I work with proven steels such as Elmax, N690, D2, Sleipner, and RWL-34, natural and stabilized woods, G10, and leather sheaths.",
+      p3: "Every knife is made individually with care for clean grinds, comfortable ergonomics, and dependable field performance. This site serves as an archive of my work and a showcase of pieces currently available.",
+      pillar1: "One-of-a-kind knives since 2015",
+      pillar2: "Proven tool and powder steels",
+      pillar3: "Crafted individually, never mass-produced",
+      caption: "Blade & mj maker's mark detail · No. 106"
+    },
+    contact: {
+      title: "Contact",
+      subtitle:
+        "If an available knife caught your interest or you have any questions, feel free to write directly by email or connect on social media.",
+      emailLabel: "EMAIL",
+      writeEmail: "Send email",
+      writeMessage: "Send message",
+      copyEmail: "Copy",
+      emailCopied: "Copied",
+      fbHint: "Workshop updates & available pieces →",
+      igHint: "Knife photos & short reels →"
+    },
+    inquiry: {
+      title: "Knife Inquiry",
+      generalTitle: "Send a Message",
+      generalSubject: "Message from Janovic knives website",
+      nameLabel: "Your name",
+      namePlaceholder: "e.g. John Smith",
+      emailLabel: "Your email",
+      emailPlaceholder: "you@example.com",
+      phoneLabel: "Phone",
+      phonePlaceholder: "+421 900 000 000",
+      optional: "(optional)",
+      messageLabel: "Message",
+      messagePlaceholder: "Write your question or message…",
+      submit: "Send message",
+      submitting: "Sending…",
+      cancel: "Cancel",
+      successTitle: "Message sent",
+      successText:
+        "Thank you for reaching out. Your message has been delivered to my email and I will get back to you soon.",
+      closeBtn: "Close",
+      directPrefix: "Or write directly to",
+      errName: "Please enter your name.",
+      errEmail: "Please enter a valid email address.",
+      errMessage: "Please enter a short message.",
+      errSend: "Could not submit the form online. You can send your message directly by email:",
+      errNotConfigured:
+        "Online form submission is awaiting activation key setup. You can send your message immediately by email:",
+      openEmailClient: "Open in email client →"
+    },
+    footer: {
+      backToTop: "Top ↑"
+    },
+    months: [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  }
+};
