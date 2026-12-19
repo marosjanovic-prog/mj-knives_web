@@ -10,4 +10,10 @@ scripts/.env.local
 scripts/.tmp_uploads/
 data/.noze.backup.json
 
+# Citlivé súbory a 2FA záložné kódy (nikdy neprenášať na GitHub)
+*backup_codes*
+*recovery_codes*
+.env
+.env.*
+
 
