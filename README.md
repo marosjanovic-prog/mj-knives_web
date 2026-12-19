@@ -1,6 +1,8 @@
 # Nože Janovič / Janovic knives — Osobný web hobby nožiara (Maroš Janovič)
 
-Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*) pre hobby nožiara **Maroša Janoviča** (značka *mj*), pripravený na hosting cez **GitHub Pages** s vlastnou doménou. Web zámerne neobsahuje e-shop ani platobnú bránu — slúži ako portfólio vyrobených nožov a prezentácia aktuálne dostupných kusov.
+Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*) pre hobby nožiara **Maroša Janoviča** (značka *mj*), publikovaný na vlastnej doméne **[`https://janovicknives.com/`](https://janovicknives.com/)** cez **GitHub Pages**. Web zámerne neobsahuje e-shop ani platobnú bránu — slúži ako portfólio vyrobených nožov a prezentácia aktuálne dostupných kusov.
+
+> **Hľadáš rýchly manuál na každodennú správu nožov, publikovanie a doménu?** Pozri stručný prevádzkový návod v **[`SPRAVA-WEBU.md`](SPRAVA-WEBU.md)**. Tento súbor (`README.md`) slúži ako kompletná technická a vývojová dokumentácia projektu.
 
 ---
 
@@ -42,7 +44,8 @@ C:\mj-knives_web\
 ├── CNAME                        # Vlastná doména pre GitHub Pages (janovicknives.com)
 ├── robots.txt                   # Pravidlá indexovania pre vyhľadávače + odkaz na sitemap
 ├── sitemap.xml                  # Mapa stránok pre Google Search Console
-├── README.md                    # Táto dokumentácia a kontext projektu
+├── SPRAVA-WEBU.md               # Praktický prevádzkový manuál pre majiteľa webu (pridávanie nožov, publikovanie, DNS, obnova)
+├── README.md                    # Technická a vývojová dokumentácia projektu
 ├── .gitignore                   # Ignoruje jednorazový scraper (scrape_knife_cz.py, images/posts/, raw_posts.json) a lokálne súbory správcu
 ├── requirements.txt             # Python závislosti (requests, beautifulsoup4, Pillow)
 ├── assets/
