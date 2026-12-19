@@ -20,7 +20,7 @@ Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*
 
 ## 2. Aktuálny stav projektu
 
-* [x] **Fáza 1 — Import archívu z `knife.cz` (jednorazová aktivita):** Hotové. Stiahnutých všetkých 14 strán vlákna [knife.cz (t=32582)](https://www.knife.cz/Default.aspx?tabid=53&g=posts&t=32582) autora `maros.janovic` (`u=10511`) bez jedinej chyby (115 príspevkov s fotkami, 758 originálnych fotiek → WebP). **Poznámka pre GitHub:** išlo o jednorazový archívny import — skript `scripts/scrape_knife_cz.py` aj pracovné dáta (`images/posts/`, `data/raw_posts.json`) sú vylúčené v `.gitignore` a na GitHub sa neprenášajú.
+* [x] **Fáza 1 — Import archívu z `knife.cz` (jednorazová aktivita):** Hotové. Stiahnutých všetkých 14 strán vlákna [knife.cz (t=32582)](https://www.knife.cz/Default.aspx?tabid=53&g=posts&t=32582) autora `maros.janovic` (`u=10511`) bez jedinej chyby (115 príspevkov s fotkami, 758 originálnych fotiek → WebP). Po dokončení migrácie a spustení produkčnej domény boli dočasné pracovné súbory z importu (`scripts/scrape_knife_cz.py`, `images/posts/`, `data/raw_posts.json`) z projektu odstránené.
 * [x] **Fáza 2 — Kurácia, štruktúrovanie a SK/EN preklad:** Hotové.
   * Vyradených 23 príspevkov (14 WIP / ochutnávok / ne-nožov + 9 nečíslovaných prerábok / kupovaných čepelí podľa rozhodnutia autora).
   * Rozdelených 10 príspevkov s 2–3 nožmi (overené aj vizuálne cez kontaktné náhľady).
@@ -46,8 +46,8 @@ C:\mj-knives_web\
 ├── sitemap.xml                  # Mapa stránok pre Google Search Console
 ├── SPRAVA-WEBU.md               # Praktický prevádzkový manuál pre majiteľa webu (pridávanie nožov, publikovanie, DNS, obnova)
 ├── README.md                    # Technická a vývojová dokumentácia projektu
-├── .gitignore                   # Ignoruje jednorazový scraper (scrape_knife_cz.py, images/posts/, raw_posts.json) a lokálne súbory správcu
-├── requirements.txt             # Python závislosti (requests, beautifulsoup4, Pillow)
+├── .gitignore                   # Ignoruje lokálne súbory správcu (.env.local, zálohu, dočasné uploady) a Python cache
+├── requirements.txt             # Python závislosti pre správcu nožov (requests, Pillow)
 ├── assets/
 │   ├── mj-logo.png              # Transparentný podpis „mj“ (vyexportovaný z mj-knives-reel)
 │   ├── maros-janovic.webp       # Portrét autora pre sekciu O mne
@@ -60,26 +60,23 @@ C:\mj-knives_web\
 │   ├── i18n.js                  # Kompletný SK/EN slovník rozhrania, formulára a textov
 │   └── app.js                   # Načítanie data/noze.json, hero carusel, cena, dopytový modal (Web3Forms), auto-jazyk (SK/CZ), filtre, galéria, lightbox
 ├── data/
-│   ├── noze.json                # FINÁLNA SK/EN databáza 103 nožov pre web (verzované v Gite)
-│   └── raw_posts.json           # Lokálny surový medzisúbor z jednorazového importu Fázy 1 (v .gitignore — nejde na GitHub)
+│   └── noze.json                # FINÁLNA SK/EN databáza 103 nožov pre web (verzované v Gite)
 ├── images/
-│   ├── knives/                  # FINÁLNE WebP fotky pre web (103 priečinkov, 138 MB, verzované)
-│   │   ├── 001/
-│   │   │   ├── 01.webp          # Plná fotka (max 1600 px, WebP kvalita 82 %, bez EXIF)
-│   │   │   ├── 01_thumb.webp    # Náhľad pre mriežku (max 600 px, WebP kvalita 78 %, bez EXIF)
-│   │   │   └── ...
-│   │   ├── 007a/
-│   │   ├── 007b/
-│   │   └── 106/
-│   └── posts/                   # Lokálny pracovný priečinok z jednorazového importu Fázy 1 (v .gitignore — nejde na GitHub)
+│   └── knives/                  # FINÁLNE WebP fotky pre web (103 priečinkov, 138 MB, verzované)
+│       ├── 001/
+│       │   ├── 01.webp          # Plná fotka (max 1600 px, WebP kvalita 82 %, bez EXIF)
+│       │   ├── 01_thumb.webp    # Náhľad pre mriežku (max 600 px, WebP kvalita 78 %, bez EXIF)
+│       │   └── ...
+│       ├── 007a/
+│       ├── 007b/
+│       └── 106/
 ├── test-webu.bat                # Trvalý spúšťač: otvorí naraz živý náhľad webu (/web/) aj správcu obsahu (/)
 ├── sprava-nozov.bat             # Dvojklikateľný spúšťač lokálneho správcu nožov (Windows)
 ├── publikovat-web.bat           # 1-klik publikovanie na GitHub Pages (validácia + commit + push)
 └── scripts/
-    ├── add_knife.py             # Fáza 4: lokálny webový správca nožov (pridanie, úprava, stav, SK->EN preklad)
+    ├── add_knife.py             # Lokálny webový správca nožov (pridanie, úprava, stav, SK->EN preklad)
     ├── admin_ui.html            # Webové rozhranie správcu nožov
-    ├── finalize_knives.py       # Fáza 2: validátor schémy data/noze.json + organizátor images/knives/
-    └── scrape_knife_cz.py       # [JEDNORAZOVÉ / v .gitignore] archívny import z knife.cz — NEPRENÁŠAŤ na GitHub
+    └── finalize_knives.py       # Validátor schémy data/noze.json a existencie fotiek images/knives/
 ```
 
 ---
@@ -153,7 +150,7 @@ Súbor má dva koreňové kľúče: `meta` (metadáta + preklady názvov kategó
 ## 5. Používanie skriptov
 
 ### Prostredie a závislosti
-Lokálne prostredie: Python 3.15 (`Pillow 13.0` s podporou WebP, `requests`, `beautifulsoup4`).
+Lokálne prostredie: Python 3 (`Pillow` s podporou WebP a `requests`).
 ```powershell
 python -m pip install -r requirements.txt
 ```
@@ -179,17 +176,10 @@ python scripts/add_knife.py --port 8089 --no-browser
 * **Rýchle prepínanie stavu a úpravy:** v ľavom katalógu jedným klikom prepneš `Voľný` (`available`) ↔ `Predaný` (`sold`), alebo kliknutím na nôž upravíš jeho texty, parametre a fotky (pri zmene poradia existujúcich fotiek sa WebP súbory iba bezpečne skopírujú bez opätovnej kompresie). Ukladať možno aj skratkou `Ctrl+S`.
 * **Bezpečnosť zápisu a validácia:** pred každým uložením sa spustí validácia cez `scripts/finalize_knives.py`, vytvorí sa lokálna záloha `data/.noze.backup.json` a `data/noze.json` sa zapíše atómovo (aktualizuje aj `meta.total_knives` a `meta.generated_at`).
 
-### Jednorazový import z `knife.cz` *(archivované — neprenášať na GitHub)*
-Sťahovanie pôvodného vlákna z `knife.cz` (`scripts/scrape_knife_cz.py` → `data/raw_posts.json` + `images/posts/`) bola **jednorazová migrácia histórie**. Nové nože sa už pridávajú výhradne cez lokálne rozhranie `sprava-nozov.bat` / `test-webu.bat`. Všetky tri súbory/priečinky z Fázy 1 sú preto vylúčené v `.gitignore` a pri publikovaní projektu na GitHub sa **neprenášajú**.
-
-### Validácia `data/noze.json` a organizácia fotiek
+### Validácia `data/noze.json`
 Po každej ručnej úprave `data/noze.json` (napr. prepnutie noža na `"available"` alebo pridanie nového záznamu) over platnosť schémy a existenciu všetkých obrázkov:
 ```powershell
 python scripts/finalize_knives.py
-```
-Ak pridávaš nové záznamy s fotkami uloženými v `images/posts/<post_id>/`, spusti s prepínačom `--organize-images`, ktorý ich skopíruje do `images/knives/<id>/` a prepíše cesty v JSON:
-```powershell
-python scripts/finalize_knives.py --organize-images
 ```
 
 ---
