@@ -29,7 +29,7 @@ Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*
   * Logo podpisu `mj` vyexportované z `mj-knives-reel` do `assets/mj-logo.png` (72 px v hlavičke) + `favicon.png` / `apple-touch-icon.png`.
   * Dvojjazyčné rozhranie **SK / EN** (*Nože Janovič* / *Janovic knives*) s automatickou detekciou jazyka podľa krajiny (SK/CZ → `sk`, ostatné krajiny → `en` — časová zóna, jazyk/región prehliadača a IP geolokácia `api.country.is` + záložný `get.geojs.io`) a manuálnym prepínačom v hlavičke.
   * Hero sekcia so zjednodušenou štatistikou **`100+` vyrobených nožov** a čistým **5-obrázkovým panoramatickým caruselom** (`#103`, `#096`, `#088`, `#078`, `#090` — bez popisov a bez prekliku, plynulý crossfade, indikátory, podpora swipe), sekcia *Aktuálne nože* (voľný kus `#106` s cenou `160 €`, automatické skrytie ceny po prepnutí na `"sold"`, dopytový kontaktný formulár napojený na **Web3Forms** s `mailto:` fallbackom), sekcia *Vyrobené nože* výlučne pre predané kusy (`"status": "sold"`, bez duplicity s voľnými nožmi) — na úvodnej stránke 3×3 výber 9 najnovších predaných nožov s preklikom *„Zobraziť všetky“* do novej karty na samostatnú stránku **`galeria.html`** (kompletný archív všetkých predaných nožov s filtrami, vyhľadávaním, detailom a celoobrazovkovým lightboxom), sekcia *O mne* s okrúhlym portrétnym medailónom (`assets/maros-janovic.webp`) a čistou fotografiou čepele so značkou `mj`, a *Kontakt* (e-mail, dopytový formulár, FB, IG, bez odkazov na `knife.cz`).
-* [x] **Fáza 4 — Pomocný skript na správu a lokálne testovanie webu:** Hotové. Lokálny webový správca `scripts/add_knife.py` (+ rozhranie `scripts/admin_ui.html` a Windows spúšťače `test-webu.bat` a `sprava-nozov.bat`) s drag & drop nahrávaním fotiek do WebP (`full` + `thumb` bez EXIF), výberom poradia a titulnej fotky, zadávaním ceny (`price_eur`, zobrazuje sa na webe iba pri stave `available`), úpravou existujúcich nožov, 1-klik prepínaním stavu `available` ↔ `sold`, automatickým SK→EN prekladom (Google Gemini API alebo bezplatný prekladač + lokálny nožiarsky slovník) a automatickou validáciou.
+* [x] **Fáza 4 — Pomocný skript na správu a lokálne testovanie webu:** Hotové. Lokálny webový správca `scripts/add_knife.py` (+ rozhranie `scripts/admin_ui.html` a Windows spúšťač `_SPRAVA-NOZOV.bat`) s drag & drop nahrávaním fotiek do WebP (`full` + `thumb` bez EXIF), výberom poradia a titulnej fotky, zadávaním ceny (`price_eur`, zobrazuje sa na webe iba pri stave `available`), úpravou existujúcich nožov, 1-klik prepínaním stavu `available` ↔ `sold`, automatickým SK→EN prekladom (Google Gemini API alebo bezplatný prekladač + lokálny nožiarsky slovník) a automatickou validáciou.
 * [x] **Fáza 5a — Git repozitár, publikovanie na GitHub Pages a 1-klik upload:** Hotové. Lokálny Git repozitár inicializovaný v `C:\mj-knives_web` (Git 2.56.1 + Git Credential Manager, vetva `main`), prepojený na verejný repozitár [`marosjanovic-prog/mj-knives_web`](https://github.com/marosjanovic-prog/mj-knives_web) (overené vylúčenie `images/posts/`, `data/raw_posts.json`, `data/.noze.backup.json`, `scripts/scrape_knife_cz.py` a `scripts/.env.local` cez `.gitignore`). Web je publikovaný naživo cez **GitHub Pages** s HTTPS na adrese **`https://marosjanovic-prog.github.io/mj-knives_web/`** a pripravený je 1-klik spúšťač **`publikovat-web.bat`**.
 * [x] **Fáza 5b — SEO základ a pripojenie vlastnej domény (`janovicknives.com`):** Hotové. Doména `janovicknives.com` pripojená cez DNS Websupport (`4× A` + `CNAME` pre `www`) na GitHub Pages so zapnutým `Enforce HTTPS` (`CNAME` súbor v repozitári); doplnené `canonical`, `hreflang`, absolútne Open Graph + Twitter Card meta tagy s dedikovaným náhľadom `assets/og-cover.jpg`, `JSON-LD` (`Person` + `WebSite` + `CollectionPage` so `sameAs` na FB/IG), `robots.txt` a `sitemap.xml`. *(Zostáva už len jednorazová registrácia `https://janovicknives.com/` v Google Search Console.)*
 
@@ -70,8 +70,7 @@ C:\mj-knives_web\
 │       ├── 007a/
 │       ├── 007b/
 │       └── 106/
-├── test-webu.bat                # Trvalý spúšťač: otvorí naraz živý náhľad webu (/web/) aj správcu obsahu (/)
-├── sprava-nozov.bat             # Dvojklikateľný spúšťač lokálneho správcu nožov (Windows)
+├── _SPRAVA-NOZOV.bat            # Dvojklikateľný spúšťač lokálneho správcu nožov + živý náhľad webu (Windows)
 ├── publikovat-web.bat           # 1-klik publikovanie na GitHub Pages (validácia + commit + push)
 └── scripts/
     ├── add_knife.py             # Lokálny webový správca nožov (pridanie, úprava, stav, SK->EN preklad)
@@ -155,18 +154,14 @@ Lokálne prostredie: Python 3 (`Pillow` s podporou WebP a `requests`).
 python -m pip install -r requirements.txt
 ```
 
-### Lokálne testovanie webu a správa obsahu (trvalé Windows spúšťače)
-* **`test-webu.bat`** *(odporúčané na testovanie zmien)* — jedným dvojklikom spustí lokálny server bez cache a automaticky otvorí **2 karty v prehliadači**:
-  1. Živý náhľad aktuálnej verzie webu (`http://127.0.0.1:8089/web/` — pre anglickú verziu stačí pridať `?lang=en`).
-  2. Rozhranie na správu nožov (`http://127.0.0.1:8089/`).
-  *(Akékoľvek zmeny uložené v správcovi — pridanie noža, cena, prepnutie `Voľný` ↔ `Predaný` — sa po obnovení stránky `F5` okamžite prejavia na webe.)*
-* **`sprava-nozov.bat`** — otvorí priamo iba rozhranie správcu nožov (odkaz *„Náhľad webu ↗“* je dostupný v hornej lište).
+### Lokálne testovanie webu a správa obsahu (Windows spúšťač)
+* **`_SPRAVA-NOZOV.bat`** — jedným dvojklikom spustí lokálny server bez cache a otvorí rozhranie správcu nožov (`http://127.0.0.1:8089/`). Živý náhľad webu (`http://127.0.0.1:8089/web/`, pre anglickú verziu `?lang=en`) sa otvorí priamo z hornej lišty odkazom *„Náhľad webu ↗“*. *(Akékoľvek zmeny uložené v správcovi — pridanie noža, cena, prepnutie `Voľný` ↔ `Predaný` — sa po obnovení stránky `F5` okamžite prejavia na webe.)*
 
 Prípadne spustenie z PowerShell:
 ```powershell
-python scripts/add_knife.py --open both      # otvorí web aj správcu naraz (rovnaké ako test-webu.bat)
+python scripts/add_knife.py                  # otvorí správcu nožov (rovnaké ako _SPRAVA-NOZOV.bat)
+python scripts/add_knife.py --open both      # otvorí web aj správcu naraz
 python scripts/add_knife.py --open web       # otvorí iba náhľad webu
-python scripts/add_knife.py                  # otvorí iba správcu nožov
 python scripts/add_knife.py --port 8089 --no-browser
 ```
 * **Nový nôž a cena:** automaticky navrhne ďalšie číslo (`#107`) a dnešný dátum, umožní zadať cenu v EUR (na webe sa zobrazuje **iba pri stave `Voľný`**, po prepnutí na `Predaný` sa automaticky skryje), ponúka našeptávač ocelí a materiálov z existujúcej databázy, pretiahnuté fotky hneď skonvertuje do WebP (`1600 px` kvalita 82 % + `600 px` kvalita 78 %, automatická EXIF rotácia, bez EXIF metadát) a umožní nastaviť titulnú fotku (`01.webp`) aj poradie (drag & drop alebo tlačidlá `←`, `→`, `★`).
@@ -187,7 +182,7 @@ python scripts/finalize_knives.py
 ## 6. Lokálny náhľad webu, publikovanie na GitHub Pages a ďalšie kroky
 
 ### Lokálny náhľad
-Pre rýchle lokálne otestovanie webu aj správcu obsahu stačí dvojkliknúť na **`test-webu.bat`** (odporúčané — automaticky spustí lokálny server s vypnutou cache a otvorí obe karty v prehliadači).
+Pre rýchle lokálne otestovanie webu aj správcu obsahu stačí dvojkliknúť na **`_SPRAVA-NOZOV.bat`** a v hornej lište kliknúť na *„Náhľad webu ↗“*.
 
 Ak chceš spustiť iba čisto statický náhľad webu bez správcu (prehliadače blokujú `fetch('data/noze.json')` cez `file://`):
 ```powershell
@@ -198,7 +193,7 @@ Následne otvor v prehliadači adresu `http://127.0.0.1:8088/`.
 ### Publikovanie a aktualizácia živého webu (GitHub Pages)
 * **GitHub repozitár:** `https://github.com/marosjanovic-prog/mj-knives_web` (vetva `main`, nasadenie z `/ (root)`).
 * **Živý web (HTTPS):** `https://janovicknives.com/` (automatické presmerovanie z `www.janovicknives.com` aj z pôvodnej adresy `github.io`).
-* **Rýchle publikovanie na 1 klik (odporúčané):** po uložení zmien v `sprava-nozov.bat` / `test-webu.bat` (alebo po úprave súborov webu) stačí dvojkliknúť na **`publikovat-web.bat`**:
+* **Rýchle publikovanie na 1 klik (odporúčané):** po uložení zmien v `_SPRAVA-NOZOV.bat` (alebo po úprave súborov webu) stačí dvojkliknúť na **`publikovat-web.bat`**:
   1. Automaticky skontroluje platnosť `data/noze.json` a všetkých fotiek (`scripts/finalize_knives.py`).
   2. Zistí zmenené súbory, vytvorí commit s aktuálnym dátumom a časom (napr. `Aktualizacia webu (2026-12-19 10:05)`) a odošle ho na GitHub (`git push`).
   3. Zmeny sa na živom webe prejavia približne do 1–2 minút. *(Voliteľne možno z príkazového riadku zadať aj vlastný popis commitu: `publikovat-web.bat "Pridany noz 107"`.)*
@@ -214,4 +209,4 @@ git push
 ### Voliteľné ďalšie kroky po spustení domény
 * **Google Search Console:** pridať vlastnú doménu `janovicknives.com` (overenie cez TXT záznam v DNS Websupportu) a odoslať `https://janovicknives.com/sitemap.xml`.
 * **Overenie zdieľania na sociálnych sieťach:** otestovať odkaz `https://janovicknives.com/` v *Facebook Sharing Debugger* (overí načítanie `assets/og-cover.jpg`).
-* **Rýchla kontrola obsahu:** skúšobné odoslanie dopytu cez formulár (*Web3Forms*) priamo na `https://janovicknives.com/` a priebežná aktualizácia stavu/ceny voľných nožov cez `sprava-nozov.bat` + `publikovat-web.bat`.
+* **Rýchla kontrola obsahu:** skúšobné odoslanie dopytu cez formulár (*Web3Forms*) priamo na `https://janovicknives.com/` a priebežná aktualizácia stavu/ceny voľných nožov cez `_SPRAVA-NOZOV.bat` + `publikovat-web.bat`.

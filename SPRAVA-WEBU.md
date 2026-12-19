@@ -10,11 +10,9 @@ Praktický manuál pre bežnú správu obsahu, zverejňovanie zmien, údržbu do
 Na celú správu obsahu stačia v priečinku `C:\mj-knives_web\` **dva dvojkliky**:
 
 ### Krok A — Úprava nožov a lokálna kontrola
-1. Dvojklikni na **`test-webu.bat`**.
-   - Automaticky sa v prehliadači otvoria **2 karty**:
-     - **Správca nožov** (`http://127.0.0.1:8089/`) — tu upravuješ obsah.
-     - **Náhľad webu** (`http://127.0.0.1:8089/web/`) — živý náhľad tvojho webu ešte pred zverejnením. *(Anglickú verziu skontroluješ pridaním `?lang=en` na koniec adresy.)*
-   - *(Ak nechceš otvárať náhľad webu, môžeš spustiť iba **`sprava-nozov.bat`**.)*
+1. Dvojklikni na **`_SPRAVA-NOZOV.bat`**.
+   - Automaticky sa v prehliadači otvorí **Správca nožov** (`http://127.0.0.1:8089/`).
+   - Živý **náhľad webu** pred zverejnením si kedykoľvek otvoríš kliknutím na tlačidlo **„Náhľad webu ↗“** v hornej lište Správcu (`http://127.0.0.1:8089/web/` — anglickú verziu skontroluješ pridaním `?lang=en`).
 2. V Správcovi nožov môžeš:
    - **Pridať nový nôž:** automaticky navrhne ďalšie číslo a dnešný dátum. Fotky stačí pretiahnuť myšou — skript ich sám zmenší do formátu WebP a odstráni EXIF metadáta. Prvá fotka (`★`) je vždy titulná.
    - **Nastaviť cenu:** pole **Cena (€)** sa na verejnom webe zobrazuje **len pri stave `Voľný`**. Po prepnutí na `Predaný` cena z webu okamžite zmizne.
@@ -44,7 +42,7 @@ Na celú správu obsahu stačia v priečinku `C:\mj-knives_web\` **dva dvojkliky
 | **Náhľadový obrázok** pri zdieľaní na Facebooku / WhatsAppe | `assets/og-cover.jpg` | JPEG `1600×700`; po zmene obnov cache cez [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). |
 | **E-mail, Facebook, Instagram** | `index.html`, `galeria.html`, `js/app.js` | Pri zmene e-mailu treba vygenerovať aj nový kľúč vo Web3Forms (viď nižšie). |
 
-Po akejkoľvek ručnej úprave súborov stačí znova otestovať cez **`test-webu.bat`** a zverejniť cez **`publikovat-web.bat`**.
+Po akejkoľvek ručnej úprave súborov stačí znova otestovať cez **`_SPRAVA-NOZOV.bat`** (*Náhľad webu ↗*) a zverejniť cez **`publikovat-web.bat`**.
 
 ---
 
@@ -58,7 +56,7 @@ Web je čisto statický a **prevádzka hostingu aj HTTPS je zadarmo** — platí
 | **GitHub Pages** | Hosting webu + bezplatný SSL/HTTPS certifikát + záloha kódu | [github.com/marosjanovic-prog/mj-knives_web](https://github.com/marosjanovic-prog/mj-knives_web) (`Settings → Pages`) | Custom domain: `janovicknives.com`, zaškrtnuté **Enforce HTTPS**. Súbor `CNAME` v projekte nemaž. |
 | **Web3Forms** | Odosielanie dopytov z formulára *„Mám záujem“* na e-mail `maros.janovic@gmail.com` | [web3forms.com](https://web3forms.com/) (`WEB3FORMS_ACCESS_KEY` v `js/app.js`) | Bezplatný plán (250 správ/mesiac). Ak zmeníš prijímací e-mail, vygeneruj si nový Access Key a prepíš ho v `js/app.js`. |
 | **Google Search Console** | Indexovanie v Googli a prehľad návštevnosti z vyhľadávania | [search.google.com/search-console](https://search.google.com/search-console) | Mapa stránok je `https://janovicknives.com/sitemap.xml`. |
-| **Google Gemini API** *(voliteľné)* | Najkvalitnejší automatický SK → EN preklad nožiarskych popisov v Správcovi nožov | Zadáva sa v hornej lište `sprava-nozov.bat` (uloží sa len lokálne do `scripts/.env.local`) | Nie je povinné — bez kľúča funguje lokálny slovník + bezplatný prekladač. |
+| **Google Gemini API** *(voliteľné)* | Najkvalitnejší automatický SK → EN preklad nožiarskych popisov v Správcovi nožov | Zadáva sa v hornej lište `_SPRAVA-NOZOV.bat` (uloží sa len lokálne do `scripts/.env.local`) | Nie je povinné — bez kľúča funguje lokálny slovník + bezplatný prekladač. |
 
 ### Záloha platných DNS záznamov vo Websupporte (pre prípad potreby)
 - **4× `A` záznam** pre hlavnú doménu (`@` / prázdny názov):
