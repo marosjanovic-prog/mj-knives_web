@@ -94,7 +94,7 @@ echo.
 echo ========================================================
 echo   HOTOVO! Aktualizacia bola uspesne nahrana na GitHub.
 echo   Zivy web sa aktualizuje priblizne do 1-2 minut:
-echo   https://marosjanovic-prog.github.io/mj-knives_web/
+echo   https://janovicknives.com/
 echo ========================================================
 echo.
 pause
