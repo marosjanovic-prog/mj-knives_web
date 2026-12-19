@@ -12,7 +12,9 @@ data/.noze.backup.json
 
 # Citlivé súbory a 2FA záložné kódy (nikdy neprenášať na GitHub)
 *backup_codes*
+*backup-codes*
 *recovery_codes*
+*recovery-codes*
 .env
 .env.*
 
