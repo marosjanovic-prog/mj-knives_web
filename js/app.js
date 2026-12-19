@@ -15,7 +15,10 @@
   const WEB3FORMS_ACCESS_KEY = "2ec7f0b0-376b-49ac-bc4a-d52b262736a2";
 
   // IP geolokácia pre automatický jazyk (SK/CZ -> SK, ostatné krajiny -> EN)
-  const GEO_COUNTRY_URL = "https://api.country.is/";
+  const GEO_COUNTRY_URLS = [
+    "https://api.country.is/",
+    "https://get.geojs.io/v1/ip/country.json"
+  ];
   const SK_COUNTRIES = new Set(["SK", "CZ"]);
   const HERO_INTERVAL_MS = 5500;
 
@@ -201,8 +204,12 @@
       ? navigator.languages
       : [navigator.language || ""];
     for (const entry of langs) {
-      const code = String(entry || "").toLowerCase().split("-")[0];
-      if (code === "sk" || code === "cs") return "sk";
+      const parts = String(entry || "").toLowerCase().split(/[-_]/);
+      const langCode = parts[0];
+      const regionCode = parts[1];
+      if (langCode === "sk" || langCode === "cs" || regionCode === "sk" || regionCode === "cz") {
+        return "sk";
+      }
     }
     return "en";
   }
@@ -236,33 +243,42 @@
     };
   }
 
-  async function refineLanguageByCountry() {
-    if (state.langManuallySet) return;
+  async function fetchCountryCode(url, timeoutMs = 2500) {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? window.setTimeout(() => controller.abort(), 1500) : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
-      const res = await fetch(GEO_COUNTRY_URL, {
+      const res = await fetch(url, {
         signal: controller ? controller.signal : undefined,
         headers: { Accept: "application/json" }
       });
-      if (!res.ok) return;
+      if (!res.ok) return "";
       const data = await res.json();
       const country = typeof data.country === "string" ? data.country.trim().toUpperCase() : "";
-      if (country.length !== 2) return;
-
-      const geoLang = SK_COUNTRIES.has(country) ? "sk" : "en";
-      try {
-        sessionStorage.setItem("mj_geo_lang", geoLang);
-      } catch (_) {
-        // ignore
-      }
-      if (!state.langManuallySet && geoLang !== state.lang) {
-        setLanguage(geoLang, { persist: false });
-      }
+      return country.length === 2 ? country : "";
     } catch (_) {
-      // Fallback na lokálny odhad (timezone + jazyk prehliadača) už je aktívny
+      return "";
     } finally {
       if (timer) window.clearTimeout(timer);
+    }
+  }
+
+  async function refineLanguageByCountry() {
+    if (state.langManuallySet) return;
+    let country = "";
+    for (const url of GEO_COUNTRY_URLS) {
+      country = await fetchCountryCode(url);
+      if (country) break;
+    }
+    if (!country) return;
+
+    const geoLang = SK_COUNTRIES.has(country) ? "sk" : "en";
+    try {
+      sessionStorage.setItem("mj_geo_lang", geoLang);
+    } catch (_) {
+      // ignore
+    }
+    if (!state.langManuallySet && geoLang !== state.lang) {
+      setLanguage(geoLang, { persist: false });
     }
   }
 
@@ -432,26 +448,16 @@
 
   /* ---------- Stats ---------- */
 
+  function getGalleryKnives() {
+    return state.knives.filter((k) => k.status === "sold");
+  }
+
   function renderStats() {
-    const total = state.knives.length;
-    const years = state.knives
-      .map((k) => parseInt(String(k.date || "").slice(0, 4), 10))
-      .filter((y) => !Number.isNaN(y));
-    const minYear = years.length ? Math.min(...years) : 2015;
-    const steels = new Set(
-      state.knives.map((k) => k.specs && k.specs.steel).filter(Boolean)
-    );
+    const soldCount = getGalleryKnives().length;
     const availableCount = state.knives.filter((k) => k.status === "available").length;
 
-    const statTotal = $("#stat-total-knives");
-    const statYear = $("#stat-since-year");
-    const statSteel = $("#stat-steel-count");
-    if (statTotal) statTotal.textContent = String(total);
-    if (statYear) statYear.textContent = String(minYear);
-    if (statSteel) statSteel.textContent = String(steels.size);
-
     const fullGalleryCount = $("#open-full-gallery-count");
-    if (fullGalleryCount) fullGalleryCount.textContent = String(total);
+    if (fullGalleryCount) fullGalleryCount.textContent = String(soldCount);
 
     ["#nav-available-count", "#mobile-available-count", "#hero-available-count"].forEach(
       (sel) => {
@@ -559,9 +565,11 @@
     const steelSelect = $("#steel-select");
     if (!pillsWrap || !steelSelect) return;
 
+    const galleryKnives = getGalleryKnives();
+
     // Category counts
     const catCounts = new Map();
-    state.knives.forEach((k) => {
+    galleryKnives.forEach((k) => {
       catCounts.set(k.category, (catCounts.get(k.category) || 0) + 1);
     });
 
@@ -569,7 +577,7 @@
     const activeCats = catOrder.filter((c) => (catCounts.get(c) || 0) > 0);
 
     const pills = [
-      { code: "all", label: t("gallery.allCategories"), count: state.knives.length },
+      { code: "all", label: t("gallery.allCategories"), count: galleryKnives.length },
       ...activeCats.map((code) => ({
         code,
         label: getCategoryLabel(code),
@@ -595,7 +603,7 @@
 
     // Steel options
     const steelCounts = new Map();
-    state.knives.forEach((k) => {
+    galleryKnives.forEach((k) => {
       const s = k.specs && k.specs.steel;
       if (s) steelCounts.set(s, (steelCounts.get(s) || 0) + 1);
     });
@@ -614,7 +622,7 @@
   function computeFilteredKnives() {
     const q = normalizeText(state.query.trim());
 
-    const list = state.knives.filter((k) => {
+    const list = getGalleryKnives().filter((k) => {
       if (state.category !== "all" && k.category !== state.category) return false;
       if (state.steel !== "all" && (!k.specs || k.specs.steel !== state.steel)) return false;
 
@@ -689,10 +697,8 @@
     const shown = shownList.length;
 
     if (counter) {
-      if (total > 0) {
-        counter.textContent = isHome
-          ? t("gallery.homeCounter")(shown, total)
-          : t("gallery.counter")(shown, total);
+      if (!isHome && total > 0) {
+        counter.textContent = t("gallery.counter")(shown, total);
       } else {
         counter.textContent = "";
       }
@@ -818,13 +824,19 @@
   }
 
   function getNavigationPool() {
+    const active = state.knivesById.get(state.activeKnifeId);
+    if (active && active.status === "available") {
+      return state.knives
+        .filter((k) => k.status === "available")
+        .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
+    }
     if (
       state.filteredKnives.length > 0 &&
       state.filteredKnives.some((k) => k.id === state.activeKnifeId)
     ) {
       return state.filteredKnives;
     }
-    return [...state.knives].sort(
+    return getGalleryKnives().sort(
       (a, b) => b.number - a.number || b.id.localeCompare(a.id)
     );
   }

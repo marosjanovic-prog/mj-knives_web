@@ -46,14 +46,12 @@ window.MJ_I18N = {
         "Každý nôž vzniká ručne, kus po kuse, s dôrazom na čistý výbrus, spoľahlivú funkčnosť a poctivé materiály.",
       ctaAvailable: "Aktuálne nože",
       ctaGallery: "Pozrieť archív",
-      statKnives: "Vyrobených nožov",
-      statYears: "V dielni od",
-      statSteels: "Typov ocelí"
+      statKnives: "Vyrobených nožov"
     },
     available: {
       title: "Aktuálne nože",
       subtitle:
-        "Nože, ktoré sú momentálne voľné. Stránka neslúži ako e-shop — v prípade záujmu mi napíšte cez krátky formulár alebo e-mailom.",
+        "Nože, ktoré sú momentálne voľné. V prípade záujmu mi napíšte cez krátky formulár alebo e-mailom.",
       badge: "Voľný",
       priceLabel: "Cena",
       inquire: "Mám záujem",
@@ -73,7 +71,7 @@ window.MJ_I18N = {
       subtitle:
         "Kompletný archív nožov z mojej dielne od roku 2015. Kliknutím na nôž zobrazíte všetky fotky a technické parametre.",
       homeSubtitle:
-        "Výber 9 najnovších nožov z mojej dielne. Kompletný archív všetkých kusov s filtrovaním si môžete otvoriť v galérii.",
+        "Kompletný archív všetkých kusov s filtrovaním si môžete otvoriť v galérii.",
       backHome: "← Späť na úvodnú stránku",
       allCategories: "Všetky",
       allSteels: "Všetky ocele",
@@ -86,7 +84,6 @@ window.MJ_I18N = {
       reset: "Zrušiť filtre",
       empty: "Zadaným filtrom nezodpovedá žiadny nôž.",
       counter: (shown, total) => `Zobrazených ${shown} z ${total}`,
-      homeCounter: (shown, total) => `Najnovších ${shown} z ${total}`,
       loadMore: (remaining) => `Zobraziť ďalšie (zostáva ${remaining})`,
       showAll: "Zobraziť všetky",
       untitled: (label) => `Nôž ${label}`
@@ -123,8 +120,7 @@ window.MJ_I18N = {
       p3: "Každý nôž vzniká kus po kuse s dôrazom na čistý výbrus, dobrú ergonómiu a spoľahlivú funkčnosť v praxi. Táto stránka slúži ako prehľad mojej doterajšej tvorby a aktuálne voľných kusov.",
       pillar1: "Originálnych nožov od roku 2015",
       pillar2: "Overené nástrojové a práškové ocele",
-      pillar3: "Kusová práca bez sériovej výroby",
-      caption: "Detail čepele a značky mj · No. 106"
+      pillar3: "Kusová práca bez sériovej výroby"
     },
     contact: {
       title: "Kontakt",
@@ -231,14 +227,12 @@ window.MJ_I18N = {
         "Every knife is crafted by hand, one piece at a time, with focus on clean grinds, reliable performance, and honest materials.",
       ctaAvailable: "Available Knives",
       ctaGallery: "Browse Archive",
-      statKnives: "Knives made",
-      statYears: "Crafting since",
-      statSteels: "Steel types"
+      statKnives: "Knives made"
     },
     available: {
       title: "Available Knives",
       subtitle:
-        "Pieces currently available. This site is not an online store — if a knife catches your eye, please reach out via the inquiry form or by email.",
+        "Pieces currently available. If a knife catches your eye, please reach out via the inquiry form or by email.",
       badge: "Available",
       priceLabel: "Price",
       inquire: "Inquire",
@@ -258,7 +252,7 @@ window.MJ_I18N = {
       subtitle:
         "Complete archive of knives crafted in my workshop since 2015. Click any piece to view full photos and technical specifications.",
       homeSubtitle:
-        "A selection of the 9 newest knives from my workshop. Open the full gallery to browse and filter the complete archive.",
+        "Open the full gallery to browse and filter the complete archive.",
       backHome: "← Back to homepage",
       allCategories: "All",
       allSteels: "All steels",
@@ -271,7 +265,6 @@ window.MJ_I18N = {
       reset: "Reset filters",
       empty: "No knives match the selected filters.",
       counter: (shown, total) => `Showing ${shown} of ${total}`,
-      homeCounter: (shown, total) => `Newest ${shown} of ${total}`,
       loadMore: (remaining) => `Load more (${remaining} remaining)`,
       showAll: "Show all",
       untitled: (label) => `Knife ${label}`
@@ -308,8 +301,7 @@ window.MJ_I18N = {
       p3: "Every knife is made individually with care for clean grinds, comfortable ergonomics, and dependable field performance. This site serves as an archive of my work and a showcase of pieces currently available.",
       pillar1: "One-of-a-kind knives since 2015",
       pillar2: "Proven tool and powder steels",
-      pillar3: "Crafted individually, never mass-produced",
-      caption: "Blade & mj maker's mark detail · No. 106"
+      pillar3: "Crafted individually, never mass-produced"
     },
     contact: {
       title: "Contact",
