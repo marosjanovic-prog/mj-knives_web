@@ -56,6 +56,7 @@ import finalize_knives  # noqa: E402
 NOZE_JSON_PATH = PROJECT_ROOT / "data" / "noze.json"
 BACKUP_JSON_PATH = PROJECT_ROOT / "data" / ".noze.backup.json"
 KNIVES_IMG_DIR = PROJECT_ROOT / "images" / "knives"
+COVERS_IMG_DIR = PROJECT_ROOT / "images" / "covers"
 TMP_UPLOADS_DIR = SCRIPT_DIR / ".tmp_uploads"
 ENV_LOCAL_PATH = SCRIPT_DIR / ".env.local"
 ADMIN_HTML_PATH = SCRIPT_DIR / "admin_ui.html"
@@ -65,6 +66,8 @@ FULL_MAX_DIM = 1600
 FULL_QUALITY = 82
 THUMB_MAX_DIM = 600
 THUMB_QUALITY = 78
+COVER_MAX_DIM = 1200
+COVER_QUALITY = 80
 
 BILINGUAL_SPEC_KEYS = ("construction", "blade_finish", "grind", "handle", "hardware", "sheath")
 GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite")
@@ -416,12 +419,95 @@ def normalize_knife_payload(
             "cover_size",
             "swatch",
             "light_bg",
-            "dims",
         ):
             if preserved_key in existing_knife:
                 knife[preserved_key] = existing_knife[preserved_key]
 
     return knife, photos
+
+
+def prepare_cover_for_knife(
+    kid: str,
+    staging_dir: Path,
+    cover_rotation: str,
+    existing_knife: dict[str, Any] | None = None,
+    first_photo_unchanged: bool = False,
+) -> tuple[str | None, list[int], Path | None]:
+    """
+    Ak je titulná fotka (01.webp) na výšku (portrait), pripraví otočený landscape náhľad
+    do images/covers/<kid>_thumb.webp (originál 01.webp ostáva na výšku pre detail).
+    Vráti (cover_rel_or_None, [w, h], tmp_cover_path_or_None).
+    """
+    rotation = str(cover_rotation or "auto").strip().lower()
+    if rotation not in ("auto", "cw", "ccw", "none", "keep"):
+        rotation = "auto"
+
+    first_full = staging_dir / "01.webp"
+    first_thumb = staging_dir / "01_thumb.webp"
+
+    with Image.open(first_full) as im_full:
+        full_w, full_h = im_full.size
+    with Image.open(first_thumb) as im_thumb:
+        thumb_w, thumb_h = im_thumb.size
+
+    is_portrait = full_h > full_w
+
+    # Ak upravujeme existujúci nôž, titulná fotka sa nezmenila a cover už existuje (a používateľ nezmenil rotáciu)
+    if (
+        rotation == "keep"
+        and first_photo_unchanged
+        and existing_knife
+        and existing_knife.get("cover")
+        and is_portrait
+    ):
+        existing_cover_path = PROJECT_ROOT / str(existing_knife["cover"])
+        if existing_cover_path.exists():
+            with Image.open(existing_cover_path) as cov_im:
+                cw, ch = cov_im.size
+            # Ak sa ID nezmenilo, zachováme existujúci súbor; pri zmene ID ho skopírujeme pod nové ID
+            target_rel = (Path("images") / "covers" / f"{kid}_thumb.webp").as_posix()
+            if str(existing_knife["cover"]) == target_rel:
+                return target_rel, [cw, ch], None
+            COVERS_IMG_DIR.mkdir(parents=True, exist_ok=True)
+            tmp_cover = COVERS_IMG_DIR / f".{kid}_thumb.staging_{uuid.uuid4().hex[:8]}.webp"
+            shutil.copy2(existing_cover_path, tmp_cover)
+            return target_rel, [cw, ch], tmp_cover
+
+    if is_portrait and rotation != "none":
+        transpose_op = Image.Transpose.ROTATE_90 if rotation == "ccw" else Image.Transpose.ROTATE_270
+        COVERS_IMG_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_cover = COVERS_IMG_DIR / f".{kid}_thumb.staging_{uuid.uuid4().hex[:8]}.webp"
+        with Image.open(first_full) as im:
+            rotated = im.transpose(transpose_op)
+            rotated.thumbnail((COVER_MAX_DIM, COVER_MAX_DIM), Image.Resampling.LANCZOS)
+            rotated.save(tmp_cover, format="WEBP", quality=COVER_QUALITY, method=6)
+            cw, ch = rotated.size
+        target_rel = (Path("images") / "covers" / f"{kid}_thumb.webp").as_posix()
+        return target_rel, [cw, ch], tmp_cover
+
+    # Landscape titulná fotka (alebo explicitne 'none'): samostatný cover netreba
+    return None, [thumb_w, thumb_h], None
+
+
+def commit_cover_swap(
+    kid: str,
+    tmp_cover: Path | None,
+    cover_rel: str | None,
+    old_kid: str | None = None,
+) -> None:
+    """Zapíše staged cover do images/covers/<kid>_thumb.webp alebo odstráni zastaraný cover."""
+    target_cover = COVERS_IMG_DIR / f"{kid}_thumb.webp"
+    if tmp_cover is not None and cover_rel:
+        COVERS_IMG_DIR.mkdir(parents=True, exist_ok=True)
+        os.replace(tmp_cover, target_cover)
+    elif cover_rel is None:
+        if target_cover.exists():
+            target_cover.unlink(missing_ok=True)
+
+    if old_kid and old_kid != kid:
+        old_cover = COVERS_IMG_DIR / f"{old_kid}_thumb.webp"
+        if old_cover.exists():
+            old_cover.unlink(missing_ok=True)
 
 
 def stage_and_commit_photos(
@@ -933,7 +1019,22 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
                 raise ValueError(f"Nôž s ID '{knife['id']}' už v databáze existuje.")
 
             final_images, staging_dir, _ = stage_and_commit_photos(knife["id"], photos)
+            tmp_cover: Path | None = None
             try:
+                cover_rel, cover_size, tmp_cover = prepare_cover_for_knife(
+                    knife["id"],
+                    staging_dir,
+                    str(payload.get("cover_rotation") or "auto"),
+                    existing_knife=None,
+                    first_photo_unchanged=False,
+                )
+                if cover_rel:
+                    knife["cover"] = cover_rel
+                else:
+                    knife.pop("cover", None)
+                knife["cover_size"] = cover_size
+                knife.pop("dims", None)
+
                 # Predbežná validácia proti staging súborom
                 knife_check = dict(knife)
                 knife_check["images"] = [
@@ -943,17 +1044,24 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
                     }
                     for i in range(1, len(final_images) + 1)
                 ]
+                if tmp_cover is not None:
+                    knife_check["cover"] = tmp_cover.relative_to(PROJECT_ROOT).as_posix()
+
                 errs = finalize_knives.validate_knife(knife_check, len(knives) + 1)
                 if errs:
                     raise ValueError("Chyba validácie: " + "; ".join(errs))
 
                 knife["images"] = final_images
                 finalize_photo_swap(knife["id"], staging_dir)
+                commit_cover_swap(knife["id"], tmp_cover, cover_rel)
+                tmp_cover = None
                 knives.append(knife)
                 save_noze_data_atomic(data)
                 all_errs = validate_dataset(data)
             except Exception:
                 shutil.rmtree(staging_dir, ignore_errors=True)
+                if tmp_cover and tmp_cover.exists():
+                    tmp_cover.unlink(missing_ok=True)
                 raise
 
         self.send_json(
@@ -1027,8 +1135,34 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
             if knife["id"] != old_kid and any(str(k.get("id")) == knife["id"] for k in knives):
                 raise ValueError(f"Nôž s ID '{knife['id']}' už v databáze existuje.")
 
+            existing_first_full = (
+                existing.get("images", [{}])[0].get("full") if existing.get("images") else None
+            )
+            first_photo_unchanged = bool(
+                photos
+                and photos[0].get("type") == "existing"
+                and existing_first_full
+                and photos[0].get("full") == existing_first_full
+            )
+
             final_images, staging_dir, _ = stage_and_commit_photos(knife["id"], photos, old_kid=old_kid)
+            tmp_cover: Path | None = None
             try:
+                cover_rot = str(payload.get("cover_rotation") or ("keep" if first_photo_unchanged else "auto"))
+                cover_rel, cover_size, tmp_cover = prepare_cover_for_knife(
+                    knife["id"],
+                    staging_dir,
+                    cover_rot,
+                    existing_knife=existing,
+                    first_photo_unchanged=first_photo_unchanged,
+                )
+                if cover_rel:
+                    knife["cover"] = cover_rel
+                else:
+                    knife.pop("cover", None)
+                knife["cover_size"] = cover_size
+                knife.pop("dims", None)
+
                 knife_check = dict(knife)
                 knife_check["images"] = [
                     {
@@ -1037,17 +1171,24 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
                     }
                     for i in range(1, len(final_images) + 1)
                 ]
+                if tmp_cover is not None:
+                    knife_check["cover"] = tmp_cover.relative_to(PROJECT_ROOT).as_posix()
+
                 errs = finalize_knives.validate_knife(knife_check, idx + 1)
                 if errs:
                     raise ValueError("Chyba validácie: " + "; ".join(errs))
 
                 knife["images"] = final_images
                 finalize_photo_swap(knife["id"], staging_dir, old_kid=old_kid)
+                commit_cover_swap(knife["id"], tmp_cover, cover_rel, old_kid=old_kid)
+                tmp_cover = None
                 knives[idx] = knife
                 save_noze_data_atomic(data)
                 all_errs = validate_dataset(data)
             except Exception:
                 shutil.rmtree(staging_dir, ignore_errors=True)
+                if tmp_cover and tmp_cover.exists():
+                    tmp_cover.unlink(missing_ok=True)
                 raise
 
         self.send_json(
@@ -1089,6 +1230,8 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": f"Nôž '{kid}' nebol nájdený."})
                 return
             knife["status"] = new_status
+            if new_status == "sold":
+                knife.pop("dims", None)
             save_noze_data_atomic(data)
             all_errs = validate_dataset(data)
 
@@ -1130,6 +1273,10 @@ class KnifeAdminHandler(BaseHTTPRequestHandler):
             img_dir = KNIVES_IMG_DIR / kid
             if img_dir.exists() and KNIVES_IMG_DIR.resolve() in img_dir.resolve().parents:
                 shutil.rmtree(img_dir, ignore_errors=True)
+
+            cover_file = COVERS_IMG_DIR / f"{kid}_thumb.webp"
+            if cover_file.exists():
+                cover_file.unlink(missing_ok=True)
 
             all_errs = validate_dataset(data)
 

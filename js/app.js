@@ -7,6 +7,7 @@
   const CONTACT_FB = "https://www.facebook.com/nozejanovic";
   const CONTACT_IG = "https://www.instagram.com/janovic.knives/";
   const HOME_GALLERY_LIMIT = 6;
+  const HOME_AVAILABLE_LIMIT = 2;
   const PAGE_TYPE = (document.body && document.body.dataset.page) || "home";
 
   // Web3Forms (https://web3forms.com/) — verejný access_key pre maros.janovic@gmail.com
@@ -41,9 +42,10 @@
     steel: "all",
     sort: "newest",
     query: "",
+    availCategory: "all",
+    availSort: "newest",
     activeKnifeId: null,
     activePhotoIndex: 0,
-    activeStageMode: "photo", // "photo" | "dims"
     detailFrom: "",
     lightboxOpen: false,
     inquiryOpen: false,
@@ -216,6 +218,9 @@
     $$("[data-gallery-link]").forEach((el) => {
       el.setAttribute("href", withOptionalLang("galeria.html"));
     });
+    $$("[data-available-link]").forEach((el) => {
+      el.setAttribute("href", withOptionalLang("aktualne.html"));
+    });
     $$("[data-internal-link]").forEach((el) => {
       const raw = el.dataset.baseHref || el.getAttribute("href") || "";
       if (!el.dataset.baseHref) el.dataset.baseHref = raw;
@@ -223,58 +228,6 @@
         el.setAttribute("href", withOptionalLang(raw));
       }
     });
-  }
-
-  /* ---------- Blueprint Dimensions Renderer (podklady/koty.js) ---------- */
-
-  function renderDims(d, { hideLabels = false } = {}) {
-    const [w, h] = d.size;
-    const [bx, by] = d.butt;
-    const [tx, ty] = d.tip;
-    const deg = d.angle ?? (Math.atan2(ty - by, tx - bx) * 180) / Math.PI;
-    const a = (deg * Math.PI) / 180;
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    const rot = (x, y) => [x * c + y * s, -x * s + y * c];
-    const [u0, v0] = rot(bx, by);
-    const [u1, v1] = rot(tx, ty);
-    const ub = u1 - ((u1 - u0) * d.blade) / d.total;
-    const cm = (n) => `${String(n).replace(".", state.lang === "en" ? "." : ",")} cm`;
-    const line = (x1, y1, x2, y2, k = "") =>
-      `<line${k ? ` class="${k}"` : ""} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-    const dim = (from, to, v, text, tyPos) =>
-      line(from, v, to, v) +
-      `<path d="M${from + 14} ${v - 7}l-14 7 14 7M${to - 14} ${v - 7}l14 7-14 7"/>` +
-      `<text x="${(from + to) / 2}" y="${tyPos}">${escapeHtml(text)}</text>`;
-
-    const T = d.topLine;
-    const B = d.bottomLine;
-    const altText = localized(d.alt);
-    const labelsHtml = hideLabels
-      ? ""
-      : (d.labels || [])
-          .map(
-            (l) =>
-              `<g class="label"><circle cx="${l.at[0]}" cy="${l.at[1]}" r="5"/><path d="${l.path}"/><text x="${l.text[0]}" y="${l.text[1]}">${escapeHtml(localized(l.label))}</text></g>`
-          )
-          .join("");
-
-    return `
-      <div class="dims${hideLabels ? " dims--compact" : ""}">
-        <img src="${escapeHtml(d.src)}" width="${w}" height="${h}" alt="${escapeHtml(altText)}">
-        <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
-          <g transform="rotate(${deg})">
-            ${dim(ub, u1, T, cm(d.blade), T - 18)}
-            ${line(ub, T - 18, ub, T + 75, "ext")}
-            ${line(u1, T - 18, u1, v1 - 11, "ext")}
-            ${dim(u0, u1, B, cm(d.total), B + 44)}
-            ${line(u0, v0 + 58, u0, B + 18, "ext")}
-            ${line(u1, v1 + 11, u1, B + 18, "ext")}
-          </g>
-          ${labelsHtml}
-        </svg>
-      </div>
-    `;
   }
 
   /* ---------- Language Handling (SK/CZ -> SK, others -> EN) ---------- */
@@ -397,6 +350,8 @@
 
     if (PAGE_TYPE === "gallery") {
       document.title = t("meta.galleryTitle");
+    } else if (PAGE_TYPE === "available") {
+      document.title = t("meta.availableTitle");
     } else if (PAGE_TYPE === "knife") {
       document.title = t("meta.knifeTitle");
     } else {
@@ -576,12 +531,16 @@
   }
 
   function renderStats() {
-    const soldCount = getGalleryKnives().length;
     const availableCount = state.knives.filter((k) => k.status === "available").length;
 
     const fullGalleryLabel = $("#open-full-gallery-label");
     if (fullGalleryLabel) {
-      fullGalleryLabel.textContent = t("gallery.showAllKnives")(soldCount);
+      fullGalleryLabel.textContent = t("gallery.showAllKnives");
+    }
+
+    const allAvailLabel = $("#open-all-available-label");
+    if (allAvailLabel) {
+      allAvailLabel.textContent = t("available.showAllKnives");
     }
 
     ["#nav-available-count", "#mobile-available-count", "#hero-available-count"].forEach((sel) => {
@@ -607,7 +566,6 @@
     const length = formatSpecValue("overall_length_cm", knife.specs && knife.specs.overall_length_cm);
     const photoCount = knife.images ? knife.images.length : 0;
     const detailHref = buildKnifeUrl(knife.id, fromContext);
-    const hasSwatch = Boolean(knife.swatch);
     const isLight = Boolean(knife.light_bg);
     const sizeAttrs =
       Array.isArray(knife.cover_size) && knife.cover_size.length === 2
@@ -636,8 +594,7 @@
               : ""
           }
         </span>
-        <div class="card-info${hasSwatch ? "" : " no-swatch"}">
-          ${hasSwatch ? `<img src="${escapeHtml(knife.swatch)}" alt="" class="swatch" width="44" height="44" loading="lazy" decoding="async">` : ""}
+        <div class="card-info">
           <h3 class="card-title">${escapeHtml(cardTitle)}</h3>
           <span class="card-year">${escapeHtml(year)}</span>
           <span class="card-meta">${metaHtml}</span>
@@ -662,15 +619,173 @@
     return parts.join(" · ");
   }
 
+  function renderAvailableSingleItem(knife, fromContext) {
+    const label = formatNumberLabel(knife);
+    const title = getKnifeTitle(knife);
+    const desc = localized(knife.description);
+    const priceHtml = renderPriceHtml(knife);
+    const photoCount = knife.images ? knife.images.length : 0;
+    const detailHref = buildKnifeUrl(knife.id, fromContext);
+    const photo = knife.cover || (knife.images[0] ? knife.images[0].full : "");
+    const matLine = buildMaterialsSummary(knife);
+    const isLight = Boolean(knife.light_bg);
+    const dimParts = [
+      knife.specs && knife.specs.overall_length_cm
+        ? `${t("detail.dimOverall")} ${formatSpecValue("overall_length_cm", knife.specs.overall_length_cm)}`
+        : "",
+      knife.specs && knife.specs.blade_length_cm
+        ? `${t("detail.dimBlade")} ${formatSpecValue("blade_length_cm", knife.specs.blade_length_cm)}`
+        : "",
+      knife.specs && knife.specs.blade_thickness_mm
+        ? `${t("detail.dimThickness")} ${formatSpecValue("blade_thickness_mm", knife.specs.blade_thickness_mm)}`
+        : ""
+    ].filter(Boolean);
+
+    return `
+      <article class="available-single">
+        <a href="${escapeHtml(detailHref)}" class="available-single-media shot${isLight ? " is-light" : ""}" aria-label="${escapeHtml(`${label} — ${title}`)}">
+          <img src="${escapeHtml(photo)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy" decoding="async">
+          ${
+            photoCount > 1
+              ? `<span class="card-photos" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                  ${photoCount}
+                </span>`
+              : ""
+          }
+        </a>
+        <div class="available-single-info">
+          <span class="status-line">${escapeHtml(`${t("available.badge")} · ${label} · ${getCategoryLabel(knife.category)}`)}</span>
+          <h3 class="available-title"><a href="${escapeHtml(detailHref)}">${escapeHtml(title)}</a></h3>
+          ${dimParts.length ? `<p class="available-dims-fallback">${escapeHtml(dimParts.join(" · "))}</p>` : ""}
+          ${matLine ? `<p class="available-card-mats">${escapeHtml(matLine)}</p>` : ""}
+          ${desc ? `<p class="available-desc">${escapeHtml(desc)}</p>` : ""}
+          <div class="available-single-buy">
+            ${priceHtml ? `<div class="price-display">${priceHtml}</div>` : ""}
+            <div class="available-actions">
+              <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
+              <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderAvailableGridCard(knife, fromContext = "available") {
+    const label = formatNumberLabel(knife);
+    const title = getKnifeTitle(knife);
+    const desc = localized(knife.description);
+    const priceHtml = renderPriceHtml(knife);
+    const photoCount = knife.images ? knife.images.length : 0;
+    const detailHref = buildKnifeUrl(knife.id, fromContext);
+    const matLine = buildMaterialsSummary(knife);
+    const thumb = knife.cover || (knife.images[0] ? knife.images[0].full : "");
+    const isLight = Boolean(knife.light_bg);
+
+    return `
+      <article class="available-card">
+        <a href="${escapeHtml(detailHref)}" class="available-card-media shot${isLight ? " is-light" : ""}" aria-label="${escapeHtml(`${label} — ${title}`)}">
+          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy" decoding="async">
+          ${
+            photoCount > 1
+              ? `<span class="card-photos" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                  ${photoCount}
+                </span>`
+              : ""
+          }
+        </a>
+        <div class="available-card-body">
+          <div class="available-card-head">
+            <span class="status-line">${escapeHtml(`${t("available.badge")} · ${label} · ${getCategoryLabel(knife.category)}`)}</span>
+            <h3 class="available-card-title"><a href="${escapeHtml(detailHref)}">${escapeHtml(title)}</a></h3>
+          </div>
+          ${matLine ? `<p class="available-card-mats">${escapeHtml(matLine)}</p>` : ""}
+          ${desc ? `<p class="available-card-desc">${escapeHtml(desc)}</p>` : ""}
+          <div class="available-card-footer">
+            ${priceHtml ? `<div class="price-display available-card-price">${priceHtml}</div>` : ""}
+            <div class="available-card-actions">
+              <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
+              <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderAvailableFilterBar(allAvailable) {
+    const bar = $("#available-filter-bar");
+    const pillsWrap = $("#available-category-pills");
+    const sortSelect = $("#available-sort-select");
+    if (!bar || !pillsWrap) return;
+
+    if (allAvailable.length <= 3) {
+      bar.hidden = true;
+      state.availCategory = "all";
+      return;
+    }
+
+    bar.hidden = false;
+    const catCounts = new Map();
+    allAvailable.forEach((k) => {
+      catCounts.set(k.category, (catCounts.get(k.category) || 0) + 1);
+    });
+    const catOrder = Object.keys((state.meta && state.meta.categories) || {});
+    const activeCats = catOrder.filter((c) => (catCounts.get(c) || 0) > 0);
+    if (state.availCategory !== "all" && !catCounts.has(state.availCategory)) {
+      state.availCategory = "all";
+    }
+
+    const pills = [
+      { code: "all", label: t("gallery.allCategories"), count: allAvailable.length },
+      ...activeCats.map((code) => ({
+        code,
+        label: getCategoryLabel(code),
+        count: catCounts.get(code)
+      }))
+    ];
+
+    pillsWrap.innerHTML = pills
+      .map(
+        (p) => `
+          <button
+            type="button"
+            class="pill-btn ${state.availCategory === p.code ? "is-active" : ""}"
+            data-avail-category="${escapeHtml(p.code)}"
+            aria-pressed="${state.availCategory === p.code}"
+          >
+            <span>${escapeHtml(p.label)}</span>
+            <span class="pill-count">${p.count}</span>
+          </button>
+        `
+      )
+      .join("");
+
+    if (sortSelect) {
+      sortSelect.value = state.availSort;
+    }
+  }
+
   function renderAvailable() {
     const container = $("#available-container");
     if (!container) return;
 
-    const available = state.knives
+    const allAvailable = state.knives
       .filter((k) => k.status === "available")
       .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
 
-    if (available.length === 0) {
+    const moreWrap = $("#available-more");
+    const counterEl = $("#available-counter");
+
+    if (PAGE_TYPE === "available") {
+      renderAvailableFilterBar(allAvailable);
+    }
+
+    if (allAvailable.length === 0) {
+      if (moreWrap) moreWrap.hidden = true;
+      if (counterEl) counterEl.textContent = "";
       container.innerHTML = `
         <div class="available-empty">
           <h3>${escapeHtml(t("available.emptyTitle"))}</h3>
@@ -684,69 +799,40 @@
       return;
     }
 
-    const itemsHtml = available
-      .map((knife) => {
-        const label = formatNumberLabel(knife);
-        const title = getKnifeTitle(knife);
-        const desc = localized(knife.description);
-        const priceHtml = renderPriceHtml(knife);
-        const photoCount = knife.images ? knife.images.length : 0;
-        const detailHref = buildKnifeUrl(knife.id, "available");
-        const hasDims = Boolean(knife.dims);
+    if (PAGE_TYPE === "home") {
+      if (allAvailable.length === 1) {
+        container.innerHTML = renderAvailableSingleItem(allAvailable[0], "home-available");
+      } else {
+        const shown = allAvailable.slice(0, HOME_AVAILABLE_LIMIT);
+        container.innerHTML = `<div class="available-grid-2">${shown.map((k) => renderAvailableGridCard(k, "home-available")).join("")}</div>`;
+      }
+      if (moreWrap) {
+        moreWrap.hidden = allAvailable.length <= HOME_AVAILABLE_LIMIT;
+      }
+      return;
+    }
 
-        let visualHtml = "";
-        if (hasDims) {
-          const matLine = buildMaterialsSummary(knife);
-          visualHtml = `
-            <a href="${escapeHtml(detailHref)}" class="available-media-link" aria-label="${escapeHtml(`${label} — ${title}`)}">
-              ${renderDims(knife.dims)}
-            </a>
-            ${matLine ? `<p class="available-materials-mobile">${escapeHtml(matLine)}</p>` : ""}
-          `;
-        } else {
-          const photo = knife.images[0] ? knife.images[0].full : "";
-          const dimParts = [
-            knife.specs && knife.specs.overall_length_cm
-              ? `${t("detail.dimOverall")} ${formatSpecValue("overall_length_cm", knife.specs.overall_length_cm)}`
-              : "",
-            knife.specs && knife.specs.blade_length_cm
-              ? `${t("detail.dimBlade")} ${formatSpecValue("blade_length_cm", knife.specs.blade_length_cm)}`
-              : "",
-            knife.specs && knife.specs.blade_thickness_mm
-              ? `${t("detail.dimThickness")} ${formatSpecValue("blade_thickness_mm", knife.specs.blade_thickness_mm)}`
-              : ""
-          ].filter(Boolean);
-          visualHtml = `
-            <a href="${escapeHtml(detailHref)}" class="available-media-link available-plain-photo" aria-label="${escapeHtml(`${label} — ${title}`)}">
-              <img src="${escapeHtml(photo)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy">
-            </a>
-            ${dimParts.length ? `<p class="available-dims-fallback">${escapeHtml(dimParts.join(" · "))}</p>` : ""}
-          `;
-        }
+    // Dedicated Available page (aktualne.html)
+    let list = allAvailable.filter((k) => state.availCategory === "all" || k.category === state.availCategory);
+    if (state.availSort === "price-asc") {
+      list = [...list].sort((a, b) => (a.price_eur ?? Infinity) - (b.price_eur ?? Infinity) || b.number - a.number);
+    } else if (state.availSort === "price-desc") {
+      list = [...list].sort((a, b) => (b.price_eur ?? -1) - (a.price_eur ?? -1) || b.number - a.number);
+    }
 
-        return `
-          <article class="available-item">
-            ${visualHtml}
-            <div class="available-info">
-              <div>
-                <span class="status-line">${escapeHtml(`${t("available.badge")} · ${label} · ${getCategoryLabel(knife.category)}`)}</span>
-                <h3 class="available-title">${escapeHtml(title)}</h3>
-                ${desc ? `<p class="available-desc">${escapeHtml(desc)}</p>` : ""}
-              </div>
-              <div class="available-buy">
-                ${priceHtml ? `<div class="price-display">${priceHtml}</div>` : ""}
-                <div class="available-actions">
-                  <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
-                  <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    if (counterEl) {
+      counterEl.textContent =
+        list.length === allAvailable.length
+          ? t("available.countLabel")(allAvailable.length)
+          : t("gallery.counter")(list.length, allAvailable.length);
+    }
 
-    container.innerHTML = `<div class="available-list">${itemsHtml}</div>`;
+    if (list.length === 1) {
+      container.innerHTML = renderAvailableSingleItem(list[0], "available");
+      return;
+    }
+
+    container.innerHTML = `<div class="available-grid-2">${list.map((k) => renderAvailableGridCard(k, "available")).join("")}</div>`;
   }
 
   /* ---------- Filters & Gallery ---------- */
@@ -1047,8 +1133,14 @@
   function resolveDetailBackTarget(knife) {
     if (state.detailFrom === "available") {
       return {
-        href: withOptionalLang("index.html#available"),
+        href: withOptionalLang("aktualne.html"),
         label: t("detail.backToAvailable")
+      };
+    }
+    if (state.detailFrom === "home-available") {
+      return {
+        href: withOptionalLang("index.html#available"),
+        label: t("detail.backToHome")
       };
     }
     if (state.detailFrom === "home") {
@@ -1074,7 +1166,7 @@
     }
     if (knife && knife.status === "available") {
       return {
-        href: withOptionalLang("index.html#available"),
+        href: withOptionalLang("aktualne.html"),
         label: t("detail.backToAvailable")
       };
     }
@@ -1118,31 +1210,22 @@
     if (steel || steelSubParts.length) {
       rows.push(`
         <div class="detail-mat-row">
-          <span class="swatch swatch--steel" aria-hidden="true"></span>
-          <div>
-            <dt>${escapeHtml(t("modal.specs.steel"))}</dt>
-            ${steel ? `<dd>${escapeHtml(steel)}</dd>` : ""}
-            ${steelSubParts.length ? `<dd class="detail-mat-sub">${escapeHtml(steelSubParts.join(" · "))}</dd>` : ""}
-          </div>
+          <dt>${escapeHtml(t("modal.specs.steel"))}</dt>
+          ${steel ? `<dd>${escapeHtml(steel)}</dd>` : ""}
+          ${steelSubParts.length ? `<dd class="detail-mat-sub">${escapeHtml(steelSubParts.join(" · "))}</dd>` : ""}
         </div>
       `);
     }
 
-    // 2. Handle (with actual handle swatch)
+    // 2. Handle
     const handle = formatSpecValue("handle", specs.handle);
     if (handle) {
       const hardware = formatSpecValue("hardware", specs.hardware);
-      const swatchEl = knife.swatch
-        ? `<img src="${escapeHtml(knife.swatch)}" alt="" class="swatch" width="44" height="44" loading="lazy">`
-        : "";
       rows.push(`
-        <div class="detail-mat-row${swatchEl ? "" : " no-swatch"}">
-          ${swatchEl}
-          <div>
-            <dt>${escapeHtml(t("modal.specs.handle"))}</dt>
-            <dd>${escapeHtml(handle)}</dd>
-            ${hardware ? `<dd class="detail-mat-sub">${escapeHtml(hardware)}</dd>` : ""}
-          </div>
+        <div class="detail-mat-row">
+          <dt>${escapeHtml(t("modal.specs.handle"))}</dt>
+          <dd>${escapeHtml(handle)}</dd>
+          ${hardware ? `<dd class="detail-mat-sub">${escapeHtml(hardware)}</dd>` : ""}
         </div>
       `);
     }
@@ -1152,11 +1235,8 @@
     if (sheath) {
       rows.push(`
         <div class="detail-mat-row">
-          <span class="swatch swatch--sheath" aria-hidden="true"></span>
-          <div>
-            <dt>${escapeHtml(t("modal.specs.sheath"))}</dt>
-            <dd>${escapeHtml(sheath)}</dd>
-          </div>
+          <dt>${escapeHtml(t("modal.specs.sheath"))}</dt>
+          <dd>${escapeHtml(sheath)}</dd>
         </div>
       `);
     }
@@ -1165,11 +1245,9 @@
     const weight = formatSpecValue("weight_g", specs.weight_g);
     if (weight) {
       rows.push(`
-        <div class="detail-mat-row no-swatch">
-          <div>
-            <dt>${escapeHtml(t("modal.specs.weight_g"))}</dt>
-            <dd>${escapeHtml(weight)}</dd>
-          </div>
+        <div class="detail-mat-row">
+          <dt>${escapeHtml(t("modal.specs.weight_g"))}</dt>
+          <dd>${escapeHtml(weight)}</dd>
         </div>
       `);
     }
@@ -1183,7 +1261,10 @@
     const params = new URLSearchParams(window.location.search);
     const fromParam = (params.get("from") || "").trim();
     state.detailFrom =
-      fromParam === "available" || fromParam === "gallery" || fromParam === "home"
+      fromParam === "available" ||
+      fromParam === "home-available" ||
+      fromParam === "gallery" ||
+      fromParam === "home"
         ? fromParam
         : "";
 
@@ -1215,7 +1296,6 @@
     if (state.activeKnifeId !== knife.id) {
       state.activeKnifeId = knife.id;
       state.activePhotoIndex = 0;
-      state.activeStageMode = "photo";
     }
 
     if (notFoundEl) notFoundEl.hidden = true;
@@ -1374,40 +1454,26 @@
       knifeNavEl.hidden = true;
     }
 
-    // Thumbnails (4-column grid, plus "Rozmery" / "Dimensions" thumb if dims exist)
+    // Thumbnails (4-column grid)
     const thumbsWrap = $("#viewer-thumbs");
-    const hasDims = Boolean(knife.dims);
-    if (knife.images.length > 1 || hasDims) {
+    if (knife.images.length > 1) {
       thumbsWrap.hidden = false;
-      const photoBtns = knife.images.map(
-        (img, idx) => `
+      thumbsWrap.innerHTML = knife.images
+        .map(
+          (img, idx) => `
           <button
             type="button"
-            class="thumb-btn ${state.activeStageMode === "photo" && idx === state.activePhotoIndex ? "is-active" : ""}"
+            class="thumb-btn ${idx === state.activePhotoIndex ? "is-active" : ""}"
             data-photo-index="${idx}"
             aria-label="${escapeHtml(`${label} (${idx + 1}/${knife.images.length})`)}"
-            aria-pressed="${state.activeStageMode === "photo" && idx === state.activePhotoIndex}"
+            aria-pressed="${idx === state.activePhotoIndex}"
             role="listitem"
           >
             <img src="${escapeHtml(img.thumb)}" alt="" loading="lazy">
           </button>
         `
-      );
-      if (hasDims) {
-        const dimsBtn = `
-          <button
-            type="button"
-            class="thumb-btn thumb-btn--dims ${state.activeStageMode === "dims" ? "is-active" : ""}"
-            data-dims-tab="true"
-            aria-pressed="${state.activeStageMode === "dims"}"
-            role="listitem"
-          >${escapeHtml(t("detail.dimensionsTab"))}</button>
-        `;
-        // Insert after 3rd photo (or at end if fewer than 3 photos) so grid aligns nicely like reference
-        const insertAt = Math.min(3, photoBtns.length);
-        photoBtns.splice(insertAt, 0, dimsBtn);
-      }
-      thumbsWrap.innerHTML = photoBtns.join("");
+        )
+        .join("");
     } else {
       thumbsWrap.hidden = true;
       thumbsWrap.innerHTML = "";
@@ -1431,48 +1497,28 @@
     if (!knife || !knife.images.length) return;
 
     const total = knife.images.length;
+    state.activePhotoIndex = ((state.activePhotoIndex % total) + total) % total;
+    const imgObj = knife.images[state.activePhotoIndex];
+    const label = formatNumberLabel(knife);
+    const title = getKnifeTitle(knife);
+
     const viewerImg = $("#viewer-img");
-    const dimsLayer = $("#viewer-dims");
     const prevBtn = $("#viewer-prev");
     const nextBtn = $("#viewer-next");
     const hud = $("#viewer-hud");
 
-    if (state.activeStageMode === "dims" && knife.dims) {
-      if (viewerImg) viewerImg.hidden = true;
-      if (dimsLayer) {
-        dimsLayer.innerHTML = renderDims(knife.dims, { hideLabels: true });
-        dimsLayer.hidden = false;
-      }
-      if (prevBtn) prevBtn.hidden = true;
-      if (nextBtn) nextBtn.hidden = true;
-      if (hud) hud.hidden = true;
-    } else {
-      state.activeStageMode = "photo";
-      state.activePhotoIndex = ((state.activePhotoIndex % total) + total) % total;
-      const imgObj = knife.images[state.activePhotoIndex];
-      const label = formatNumberLabel(knife);
-      const title = getKnifeTitle(knife);
-
-      if (dimsLayer) {
-        dimsLayer.hidden = true;
-        dimsLayer.innerHTML = "";
-      }
-      if (viewerImg) {
-        viewerImg.hidden = false;
-        viewerImg.src = imgObj.full;
-        viewerImg.alt = `${label} — ${title} (${state.activePhotoIndex + 1}/${total})`;
-      }
-      if (hud) hud.hidden = false;
-      $("#viewer-counter").textContent = `${state.activePhotoIndex + 1} / ${total}`;
-      if (prevBtn) prevBtn.hidden = total <= 1;
-      if (nextBtn) nextBtn.hidden = total <= 1;
+    if (viewerImg) {
+      viewerImg.hidden = false;
+      viewerImg.src = imgObj.full;
+      viewerImg.alt = `${label} — ${title} (${state.activePhotoIndex + 1}/${total})`;
     }
+    if (hud) hud.hidden = false;
+    $("#viewer-counter").textContent = `${state.activePhotoIndex + 1} / ${total}`;
+    if (prevBtn) prevBtn.hidden = total <= 1;
+    if (nextBtn) nextBtn.hidden = total <= 1;
 
     $$("#viewer-thumbs .thumb-btn").forEach((btn) => {
-      const isDimsBtn = btn.dataset.dimsTab === "true";
-      const active = isDimsBtn
-        ? state.activeStageMode === "dims"
-        : state.activeStageMode === "photo" && parseInt(btn.dataset.photoIndex, 10) === state.activePhotoIndex;
+      const active = parseInt(btn.dataset.photoIndex, 10) === state.activePhotoIndex;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -1484,7 +1530,8 @@
 
   function openLightbox() {
     const lb = $("#lightbox");
-    if (!lb || !state.activeKnifeId || state.lightboxOpen || state.activeStageMode === "dims") return;
+    const knife = state.knivesById.get(state.activeKnifeId);
+    if (!lb || !knife || state.lightboxOpen) return;
     state.lightboxOpen = true;
     renderLightboxPhoto();
     lb.hidden = false;
@@ -1526,7 +1573,6 @@
   function stepPhoto(delta) {
     const knife = state.knivesById.get(state.activeKnifeId);
     if (!knife || knife.images.length <= 1) return;
-    state.activeStageMode = "photo";
     state.activePhotoIndex += delta;
     renderDetailStage();
   }
@@ -1923,6 +1969,24 @@
       });
     }
 
+    const availPills = $("#available-category-pills");
+    if (availPills) {
+      availPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-avail-category]");
+        if (!btn) return;
+        state.availCategory = btn.dataset.availCategory;
+        renderAvailable();
+      });
+    }
+
+    const availSort = $("#available-sort-select");
+    if (availSort) {
+      availSort.addEventListener("change", (e) => {
+        state.availSort = e.target.value;
+        renderAvailable();
+      });
+    }
+
     const viewerStage = $("#viewer-stage");
     if (viewerStage) {
       $("#viewer-prev").addEventListener("click", () => stepPhoto(-1));
@@ -1933,23 +1997,14 @@
       $("#viewer-thumbs").addEventListener("click", (e) => {
         const btn = e.target.closest(".thumb-btn");
         if (!btn) return;
-        if (btn.dataset.dimsTab === "true") {
-          state.activeStageMode = "dims";
-        } else {
-          state.activeStageMode = "photo";
-          state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
-        }
+        state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
         renderDetailStage();
       });
 
       bindSwipe(
         viewerStage,
-        () => {
-          if (state.activeStageMode === "photo") stepPhoto(1);
-        },
-        () => {
-          if (state.activeStageMode === "photo") stepPhoto(-1);
-        }
+        () => stepPhoto(1),
+        () => stepPhoto(-1)
       );
     }
 
@@ -2011,6 +2066,15 @@
     });
 
     window.addEventListener("hashchange", checkHashForKnife);
+
+    const siteHeader = $("#site-header");
+    if (siteHeader) {
+      const syncHeaderScroll = () => {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+      };
+      syncHeaderScroll();
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+    }
   }
 
   function checkHashForKnife() {

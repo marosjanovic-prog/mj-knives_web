@@ -114,6 +114,22 @@ def validate_knife(knife: dict[str, Any], index: int) -> list[str]:
                 if not p.exists():
                     errors.append(f"{prefix} Obrázok #{i} ({k}) neexistuje na disku: {img[k]}")
 
+    cover = knife.get("cover")
+    if cover is not None:
+        if not isinstance(cover, str) or not cover.strip():
+            errors.append(f"{prefix} Neplatné pole 'cover': {cover!r}")
+        elif not (PROJECT_ROOT / cover).exists():
+            errors.append(f"{prefix} Náhľad 'cover' neexistuje na disku: {cover}")
+
+    cover_size = knife.get("cover_size")
+    if cover_size is not None:
+        if (
+            not isinstance(cover_size, list)
+            or len(cover_size) != 2
+            or any(isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 for v in cover_size)
+        ):
+            errors.append(f"{prefix} Neplatné pole 'cover_size': {cover_size!r}")
+
     return errors
 
 

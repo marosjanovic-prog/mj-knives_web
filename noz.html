@@ -46,7 +46,7 @@
 
       <nav class="main-nav" id="main-nav" data-i18n-aria="a11y.mainNav" aria-label="Hlavná navigácia">
         <a href="index.html#about" class="nav-link" data-internal-link data-i18n="nav.about">O mne</a>
-        <a href="index.html#available" class="nav-link" id="nav-available-link" data-internal-link>
+        <a href="aktualne.html" class="nav-link" id="nav-available-link" data-available-link>
           <span data-i18n="nav.available">Aktuálne nože</span>
           <span class="nav-badge" id="nav-available-count" hidden>0</span>
         </a>
@@ -72,7 +72,7 @@
     <nav class="mobile-nav" id="mobile-nav" data-i18n-aria="a11y.mobileNav" aria-label="Mobilná navigácia" hidden>
       <div class="container mobile-nav-inner">
         <a href="index.html#about" class="mobile-nav-link" data-internal-link data-i18n="nav.about">O mne</a>
-        <a href="index.html#available" class="mobile-nav-link" data-internal-link>
+        <a href="aktualne.html" class="mobile-nav-link" data-available-link>
           <span data-i18n="nav.available">Aktuálne nože</span>
           <span class="nav-badge" id="mobile-available-count" hidden>0</span>
         </a>
@@ -107,7 +107,6 @@
           <div class="detail-viewer">
             <div class="viewer-stage shot" id="viewer-stage">
               <img id="viewer-img" src="" alt="" class="viewer-img">
-              <div id="viewer-dims" class="viewer-dims-layer" hidden></div>
               <button type="button" class="viewer-arrow viewer-prev" id="viewer-prev" data-i18n-aria="a11y.prevPhoto" aria-label="Predchádzajúca fotka">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
@@ -150,7 +149,7 @@
               <div class="section-divider" aria-hidden="true"></div>
             </div>
 
-            <!-- Materials & technical specs with swatches -->
+            <!-- Materials & technical specs -->
             <div class="detail-specs-wrap" id="detail-specs-wrap" hidden>
               <dl class="detail-materials" id="detail-specs"></dl>
             </div>
@@ -194,8 +193,18 @@
 
       <div class="footer-links">
         <a href="mailto:maros.janovic@gmail.com">maros.janovic@gmail.com</a>
-        <a href="https://www.facebook.com/nozejanovic" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/janovic.knives/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/nozejanovic" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/janovic.knives/" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://wa.me/421908627948" target="_blank" rel="noopener noreferrer">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+          <span>WhatsApp</span>
+        </a>
         <a href="#top" class="footer-top mono" data-i18n="footer.backToTop">Hore ↑</a>
       </div>
     </div>

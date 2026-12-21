@@ -2,9 +2,9 @@
   "meta": {
     "brand": "mj knives",
     "author": "Maroš Janovič",
-    "generated_at": "2026-12-21T13:57:35",
+    "generated_at": "2026-12-21T20:11:55",
     "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&t=32582",
-    "total_knives": 103,
+    "total_knives": 104,
     "languages": [
       "sk",
       "en"
@@ -7241,6 +7241,7 @@
       "category": "outdoor",
       "date": "2025-11-26",
       "status": "sold",
+      "price_eur": 200,
       "specs": {
         "steel": "Elmax",
         "hardness_hrc": "61",
@@ -7303,11 +7304,11 @@
       ],
       "source_post_id": 1309148,
       "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1309148#1309148",
-      "swatch": "images/swatches/102.jpg",
       "cover_size": [
         600,
         263
-      ]
+      ],
+      "swatch": "images/swatches/102.jpg"
     },
     {
       "id": "103",
@@ -7607,78 +7608,78 @@
       "cover_size": [
         600,
         400
-      ],
-      "dims": {
-        "src": "images/knives/106/03.webp",
-        "size": [
-          1600,
-          700
-        ],
-        "alt": {
-          "sk": "Nôž No. 106 s vyznačenými rozmermi: celková dĺžka 27 cm, čepeľ 14,5 cm",
-          "en": "Knife No. 106 with dimensions: overall length 27 cm, blade 14.5 cm"
+      ]
+    },
+    {
+      "id": "107",
+      "number": 107,
+      "name": null,
+      "category": "outdoor",
+      "date": "2026-12-21",
+      "status": "sold",
+      "price_eur": 100,
+      "specs": {
+        "steel": "D2",
+        "hardness_hrc": "60",
+        "construction": null,
+        "blade_finish": null,
+        "grind": {
+          "sk": "plochý výbrus do tenka s fazetkou",
+          "en": "thin flat grind with micro-bevel"
         },
-        "butt": [
-          130,
-          405
-        ],
-        "tip": [
-          1500,
-          266
-        ],
-        "angle": -7,
-        "total": 27,
-        "blade": 14.5,
-        "topLine": 270,
-        "bottomLine": 630,
-        "labels": [
-          {
-            "label": {
-              "sk": "Stabilizovaný špaltovaný buk",
-              "en": "Stabilized spalted beech"
-            },
-            "at": [
-              420,
-              345
-            ],
-            "path": "M420 345L408 156H70",
-            "text": [
-              70,
-              142
-            ]
-          },
-          {
-            "label": {
-              "sk": "Nerezová oceľ",
-              "en": "Stainless steel"
-            },
-            "at": [
-              757,
-              330
-            ],
-            "path": "M757 330L598 96H430",
-            "text": [
-              430,
-              82
-            ]
-          },
-          {
-            "label": {
-              "sk": "Sleipner, hrúbka 4,2 mm",
-              "en": "Sleipner, 4.2 mm thick"
-            },
-            "at": [
-              1130,
-              400
-            ],
-            "path": "M1130 400L1200 560H1230",
-            "text": [
-              1242,
-              568
-            ]
-          }
-        ]
-      }
+        "blade_thickness_mm": 3.5,
+        "overall_length_cm": 23,
+        "blade_length_cm": 11.5,
+        "weight_g": null,
+        "handle": {
+          "sk": "G10",
+          "en": "G10"
+        },
+        "hardware": null,
+        "sheath": {
+          "sk": "hovädzia koža",
+          "en": "cowhide leather"
+        }
+      },
+      "description": {
+        "sk": "Praktický outdoorový nôž #105 z ocele D2 s plochým výbrusom a fazetkou. Odolná rukoväť z olivovo zelenej G10 s karbónovými pinmi podčiarkuje jeho úžitkový charakter a dopĺňa ju puzdro z hovädzej kože.",
+        "en": "Practical outdoor knife #105 made of D2 steel with a flat cut and a bevel. A durable handle made of olive green G10 with carbon pins underlines its utility character and is complemented by a case made of cowhide."
+      },
+      "images": [
+        {
+          "full": "images/knives/107/01.webp",
+          "thumb": "images/knives/107/01_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/02.webp",
+          "thumb": "images/knives/107/02_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/03.webp",
+          "thumb": "images/knives/107/03_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/04.webp",
+          "thumb": "images/knives/107/04_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/05.webp",
+          "thumb": "images/knives/107/05_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/06.webp",
+          "thumb": "images/knives/107/06_thumb.webp"
+        },
+        {
+          "full": "images/knives/107/07.webp",
+          "thumb": "images/knives/107/07_thumb.webp"
+        }
+      ],
+      "cover": "images/covers/107_thumb.webp",
+      "cover_size": [
+        720,
+        480
+      ]
     }
   ]
 }

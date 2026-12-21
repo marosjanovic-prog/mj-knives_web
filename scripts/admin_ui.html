@@ -770,6 +770,75 @@
       border-color: var(--danger-border);
     }
 
+    /* ---------- Cover Rotation Preview (Portrait -> Landscape) ---------- */
+    .cover-preview-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-accent);
+      background: rgba(214, 160, 104, 0.07);
+      display: grid;
+      grid-template-columns: 156px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .cover-preview-bar { grid-template-columns: 1fr; }
+    }
+
+    .cover-preview-canvas {
+      width: 156px;
+      height: 104px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #121212;
+      display: block;
+    }
+
+    .cover-preview-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .cover-preview-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+    }
+
+    .rot-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rot-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms;
+    }
+
+    .rot-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .rot-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
     /* ---------- Sticky Save Footer ---------- */
     .save-bar {
       position: fixed;
@@ -993,6 +1062,21 @@
 
           <div id="upload-status" class="card-hint" style="margin-bottom:10px;" hidden></div>
           <div id="photo-grid" class="photo-grid"></div>
+
+          <div id="cover-preview-bar" class="cover-preview-bar" hidden>
+            <canvas id="cover-preview-canvas" class="cover-preview-canvas" width="312" height="208"></canvas>
+            <div>
+              <div class="cover-preview-title">Optimalizácia náhľadu karty (portrait → landscape)</div>
+              <div class="cover-preview-desc">
+                Titulná fotka (01) je na výšku. Do náhľadu na kartách (Aktuálne nože aj Galéria predaných nožov) sa automaticky uloží otočená naležato (originál v detaile ostane na výšku). Skontroluj, aby hrot smeroval doprava:
+              </div>
+              <div class="rot-btn-group" id="cover-rot-group">
+                <button type="button" class="rot-btn" data-cover-rot="cw">↻ +90° (v smere hod.)</button>
+                <button type="button" class="rot-btn" data-cover-rot="ccw">↺ -90° (proti smeru)</button>
+                <button type="button" class="rot-btn" data-cover-rot="none">Neotáčať</button>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- 3. TECHNICKÉ PARAMETRE -->
@@ -1211,7 +1295,10 @@
         mode: "new",          // "new" | "edit"
         editingId: null,      // pôvodné id pri úprave
         idManuallyEdited: false,
-        photos: [],           // { type: 'existing'|'temp', full, thumb, temp_id, thumb_url, full_url, width, height, full_kb, original_name }
+        photos: [],           // { _uid, type: 'existing'|'temp', full, thumb, temp_id, thumb_url, full_url, width, height, full_kb, original_name }
+        coverRotation: "auto", // "auto" | "cw" | "ccw" | "none" | "keep"
+        existingCoverUrl: null,
+        photoUidSeq: 1,
         dirty: false,
         cacheBust: Date.now(),
         dragIndex: null,
@@ -1407,7 +1494,8 @@
 
         wrap.innerHTML = list.map((k) => {
           const selected = state.mode === "edit" && state.editingId === k.id;
-          const thumb = k.images && k.images[0] ? `/${k.images[0].thumb}?v=${state.cacheBust}` : "";
+          const thumbSrc = k.cover || (k.images && k.images[0] ? k.images[0].thumb : "");
+          const thumb = thumbSrc ? `/${thumbSrc}?v=${state.cacheBust}` : "";
           const nameSk = (k.name && k.name.sk) || "";
           const steel = (k.specs && k.specs.steel) || "—";
           const photosCount = (k.images && k.images.length) || 0;
@@ -1481,6 +1569,8 @@
         state.editingId = null;
         state.idManuallyEdited = false;
         state.photos = [];
+        state.coverRotation = "cw";
+        state.existingCoverUrl = null;
 
         $("#knife-form").reset();
         $("#f-number").value = state.nextNumber;
@@ -1545,13 +1635,19 @@
         $("#more-specs-details").open = hasExtra;
 
         state.photos = (knife.images || []).map((img, i) => ({
+          _uid: state.photoUidSeq++,
           type: "existing",
           full: img.full,
           thumb: img.thumb,
           thumb_url: `/${img.thumb}?v=${state.cacheBust}`,
           full_url: `/${img.full}?v=${state.cacheBust}`,
+          width: null,
+          height: null,
           label: `Existujúca #${i + 1}`,
         }));
+
+        state.existingCoverUrl = knife.cover ? `/${knife.cover}?v=${state.cacheBust}` : null;
+        state.coverRotation = knife.cover ? "keep" : "cw";
 
         const titleSuffix = (knife.name && knife.name.sk) ? ` — ${knife.name.sk}` : "";
         $("#editor-heading").textContent = `Úprava ${formatHash(knife)}${titleSuffix}`;
@@ -1600,6 +1696,7 @@
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
             state.photos.push({
+              _uid: state.photoUidSeq++,
               type: "temp",
               temp_id: data.temp_id,
               thumb_url: data.thumb_url,
@@ -1669,6 +1766,97 @@
         }).join("");
 
         bindPhotoCardEvents();
+        updateCoverPreview();
+      }
+
+      /* ---------- Cover Portrait -> Landscape Preview ---------- */
+
+      function ensurePhotoSize(photo, onReady) {
+        if (!photo) return;
+        if (photo.width && photo.height) {
+          onReady(photo);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          photo.width = img.naturalWidth;
+          photo.height = img.naturalHeight;
+          onReady(photo);
+        };
+        img.src = photo.full_url;
+      }
+
+      function drawCoverCanvas(img, rotMode) {
+        const canvas = $("#cover-preview-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const cw = canvas.width;
+        const ch = canvas.height;
+        ctx.fillStyle = "#121212";
+        ctx.fillRect(0, 0, cw, ch);
+
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih) return;
+
+        ctx.save();
+        ctx.translate(cw / 2, ch / 2);
+
+        let angleRad = 0;
+        let effW = iw;
+        let effH = ih;
+        if (rotMode === "cw") {
+          angleRad = Math.PI / 2;
+          effW = ih;
+          effH = iw;
+        } else if (rotMode === "ccw") {
+          angleRad = -Math.PI / 2;
+          effW = ih;
+          effH = iw;
+        }
+
+        const scale = Math.min(cw / effW, ch / effH);
+        ctx.rotate(angleRad);
+        ctx.drawImage(img, (-iw * scale) / 2, (-ih * scale) / 2, iw * scale, ih * scale);
+        ctx.restore();
+      }
+
+      function updateCoverPreview() {
+        const bar = $("#cover-preview-bar");
+        if (!bar) return;
+        const first = state.photos[0];
+        if (!first) {
+          bar.hidden = true;
+          return;
+        }
+
+        ensurePhotoSize(first, (p) => {
+          if (state.photos[0] !== p) return;
+          const isPortrait = p.height > p.width;
+          if (!isPortrait) {
+            bar.hidden = true;
+            return;
+          }
+
+          bar.hidden = false;
+          if (state.coverRotation === "auto") state.coverRotation = "cw";
+
+          $$("#cover-rot-group .rot-btn").forEach((btn) => {
+            const active =
+              btn.dataset.coverRot === state.coverRotation ||
+              (state.coverRotation === "keep" && btn.dataset.coverRot === "cw");
+            btn.classList.toggle("is-active", active);
+          });
+
+          const srcUrl =
+            state.coverRotation === "keep" && state.existingCoverUrl
+              ? state.existingCoverUrl
+              : p.thumb_url;
+          const rotForDraw = state.coverRotation === "keep" ? "none" : state.coverRotation;
+          const img = new Image();
+          img.onload = () => drawCoverCanvas(img, rotForDraw);
+          img.src = srcUrl;
+        });
       }
 
       function bindPhotoCardEvents() {
@@ -1695,8 +1883,10 @@
           card.addEventListener("drop", (e) => {
             if (state.dragIndex === null || state.dragIndex === idx) return;
             e.preventDefault();
+            const affectsCover = state.dragIndex === 0 || idx === 0;
             const moved = state.photos.splice(state.dragIndex, 1)[0];
             state.photos.splice(idx, 0, moved);
+            if (affectsCover) state.coverRotation = "cw";
             state.dragIndex = null;
             setDirty(true);
             renderPhotos();
@@ -1795,6 +1985,7 @@
           status: $("#f-status").value,
           price_eur: $("#f-price").value.trim() || null,
           date: $("#f-date").value,
+          cover_rotation: state.coverRotation,
           name: bi("#f-name-sk", "#f-name-en"),
           description: bi("#f-desc-sk", "#f-desc-en"),
           specs: {
@@ -1973,6 +2164,15 @@
         $("#f-status").addEventListener("change", syncPriceHint);
         $("#knife-form").addEventListener("change", () => setDirty(true));
 
+        // Cover rotation buttons
+        $("#cover-rot-group").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cover-rot]");
+          if (!btn) return;
+          state.coverRotation = btn.dataset.coverRot;
+          setDirty(true);
+          updateCoverPreview();
+        });
+
         // Katalóg — vyhľadávanie a filtre
         $("#catalog-search").addEventListener("input", (e) => {
           state.searchQuery = e.target.value;
@@ -2043,6 +2243,7 @@
             const i = Number(left.dataset.moveLeft);
             if (i > 0) {
               [state.photos[i - 1], state.photos[i]] = [state.photos[i], state.photos[i - 1]];
+              if (i === 1) state.coverRotation = "cw";
               setDirty(true);
               renderPhotos();
             }
@@ -2053,6 +2254,7 @@
             const i = Number(right.dataset.moveRight);
             if (i < state.photos.length - 1) {
               [state.photos[i + 1], state.photos[i]] = [state.photos[i], state.photos[i + 1]];
+              if (i === 0) state.coverRotation = "cw";
               setDirty(true);
               renderPhotos();
             }
@@ -2064,6 +2266,7 @@
             if (i > 0) {
               const item = state.photos.splice(i, 1)[0];
               state.photos.unshift(item);
+              state.coverRotation = "cw";
               setDirty(true);
               renderPhotos();
             }
@@ -2073,6 +2276,7 @@
           if (del) {
             const i = Number(del.dataset.removePhoto);
             state.photos.splice(i, 1);
+            if (i === 0) state.coverRotation = "cw";
             setDirty(true);
             renderPhotos();
             return;

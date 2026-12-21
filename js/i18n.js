@@ -4,6 +4,7 @@ window.MJ_I18N = {
   sk: {
     meta: {
       title: "Nože Janovič — Ručne vyrábané nože",
+      availableTitle: "Aktuálne nože — Nože Janovič",
       galleryTitle: "Vyrobené nože — Nože Janovič",
       knifeTitle: "Detail noža — Nože Janovič",
       brandSuffix: "Nože Janovič",
@@ -55,11 +56,22 @@ window.MJ_I18N = {
       title: "Aktuálne nože",
       subtitle:
         "Nože, ktoré sú momentálne voľné. V prípade záujmu mi napíšte cez krátky formulár alebo e-mailom.",
+      pageSubtitle:
+        "Všetky nože, ktoré sú momentálne voľné k odberu. Kliknutím na nôž zobrazíte všetky fotky a technické parametre.",
       badge: "Voľný",
-      priceLabel: "Cena",
+      priceLabel: "Cena:",
       inquire: "Mám záujem",
       detailsBtn: "Detail a fotky",
       photosCount: (n) => `${n} ${n === 1 ? "fotka" : n < 5 ? "fotky" : "fotiek"}`,
+      countLabel: (n) => {
+        if (n === 1) return "1 voľný nôž";
+        if (n >= 2 && n <= 4) return `${n} voľné nože`;
+        return `${n} voľných nožov`;
+      },
+      showAllKnives: "Zobraziť všetky voľné nože",
+      sortNewest: "Od najnovšieho",
+      sortPriceAsc: "Od najlacnejšieho",
+      sortPriceDesc: "Od najdrahšieho",
       emptyTitle: "Momentálne nie je voľný žiadny nôž.",
       emptyText:
         "Nože vznikajú postupne v malých sériách popri práci. Nové voľné kusy pridávam sem aj na Facebook a Instagram — pokojne si pozrite archív alebo mi napíšte.",
@@ -88,11 +100,7 @@ window.MJ_I18N = {
       reset: "Zrušiť filtre",
       empty: "Zadaným filtrom nezodpovedá žiadny nôž.",
       counter: (shown, total) => `Zobrazených ${shown} z ${total}`,
-      showAllKnives: (n) => {
-        if (n === 1) return "Zobraziť 1 nôž";
-        if (n >= 2 && n <= 4) return `Zobraziť všetky ${n} nože`;
-        return `Zobraziť všetkých ${n} nožov`;
-      },
+      showAllKnives: "Zobraz všetky nože",
       untitled: (label) => `Nôž ${label}`
     },
     modal: {
@@ -124,7 +132,6 @@ window.MJ_I18N = {
       backToHome: "← Späť na úvodnú stránku",
       prevKnife: "← Novší nôž",
       nextKnife: "Starší nôž →",
-      dimensionsTab: "Rozmery",
       dimOverall: "celková dĺžka",
       dimBlade: "čepeľ",
       dimThickness: "hrúbka",
@@ -203,6 +210,7 @@ window.MJ_I18N = {
   en: {
     meta: {
       title: "Janovic knives — Handmade Knives",
+      availableTitle: "Available Knives — Janovic knives",
       galleryTitle: "Made Knives Gallery — Janovic knives",
       knifeTitle: "Knife Detail — Janovic knives",
       brandSuffix: "Janovic knives",
@@ -254,11 +262,18 @@ window.MJ_I18N = {
       title: "Available Knives",
       subtitle:
         "Pieces currently available. If a knife catches your eye, please reach out via the inquiry form or by email.",
+      pageSubtitle:
+        "All pieces currently available from my workshop. Click any knife to view full photos and technical specifications.",
       badge: "Available",
-      priceLabel: "Price",
+      priceLabel: "Price:",
       inquire: "Inquire",
       detailsBtn: "Details & Photos",
       photosCount: (n) => `${n} ${n === 1 ? "photo" : "photos"}`,
+      countLabel: (n) => (n === 1 ? "1 available knife" : `${n} available knives`),
+      showAllKnives: "Show all available knives",
+      sortNewest: "Newest first",
+      sortPriceAsc: "Price: low to high",
+      sortPriceDesc: "Price: high to low",
       emptyTitle: "No knives are available right now.",
       emptyText:
         "Knives are made one by one in my free time. Whenever a new piece becomes available, I post it here as well as on Facebook and Instagram — feel free to browse the archive or reach out.",
@@ -287,7 +302,7 @@ window.MJ_I18N = {
       reset: "Reset filters",
       empty: "No knives match the selected filters.",
       counter: (shown, total) => `Showing ${shown} of ${total}`,
-      showAllKnives: (n) => (n === 1 ? "Show 1 knife" : `Show all ${n} knives`),
+      showAllKnives: "Show all knives",
       untitled: (label) => `Knife ${label}`
     },
     modal: {
@@ -319,7 +334,6 @@ window.MJ_I18N = {
       backToHome: "← Back to homepage",
       prevKnife: "← Newer knife",
       nextKnife: "Older knife →",
-      dimensionsTab: "Dimensions",
       dimOverall: "overall length",
       dimBlade: "blade",
       dimThickness: "thickness",
