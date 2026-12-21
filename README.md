@@ -33,6 +33,7 @@ Statický dvojjazyčný web (**SK / EN** — *Nože Janovič* / *Janovic knives*
 * [x] **Fáza 5a — Git repozitár, publikovanie na GitHub Pages a 1-klik upload:** Hotové. Lokálny Git repozitár inicializovaný v `C:\mj-knives_web` (Git 2.56.1 + Git Credential Manager, vetva `main`), prepojený na verejný repozitár [`marosjanovic-prog/mj-knives_web`](https://github.com/marosjanovic-prog/mj-knives_web) (overené vylúčenie `images/posts/`, `data/raw_posts.json`, `data/.noze.backup.json`, `scripts/scrape_knife_cz.py` a `scripts/.env.local` cez `.gitignore`). Web je publikovaný naživo cez **GitHub Pages** s HTTPS na adrese **`https://marosjanovic-prog.github.io/mj-knives_web/`** a pripravený je 1-klik spúšťač **`publikovat-web.bat`**.
 * [x] **Fáza 5b — SEO základ a pripojenie vlastnej domény (`janovicknives.com`):** Hotové. Doména `janovicknives.com` pripojená cez DNS Websupport (`4× A` + `CNAME` pre `www`) na GitHub Pages so zapnutým `Enforce HTTPS` (`CNAME` súbor v repozitári); doplnené `canonical`, `hreflang`, absolútne Open Graph + Twitter Card meta tagy s dedikovaným náhľadom `assets/og-cover.jpg`, `JSON-LD` (`Person` + `WebSite` + `CollectionPage` so `sameAs` na FB/IG), `robots.txt` a `sitemap.xml`. *(Zostáva už len jednorazová registrácia `https://janovicknives.com/` v Google Search Console.)*
 * [x] **Fáza 5c — Mobilná optimalizácia a prechod na samostatné stránky (`noz.html`, `galeria.html` v tom istom okne):** Hotové. Detail noža presunutý z fixného modálneho okna na samostatnú responzívnu stránku **`noz.html?id=<id>`** (2 stĺpce na desktope, 1 stĺpec s prirodzeným scrollovaním na mobile, kontextové tlačidlo *← Späť*, horná aj spodná navigácia predchádzajúci/ďalší nôž, spätná kompatibilita starých `#knife-<id>` odkazov a upravený preklik zo správcu `scripts/admin_ui.html`). Galéria **`galeria.html`** sa otvára v tom istom okne (z horného aj mobilného menu, tlačidla *Pozrieť archív* aj *Zobraziť všetky →*) a ukladá aktívne filtre do URL parametrov (`category`, `steel`, `sort`, `q`), aby zostali zachované pri kroku Späť. Celoobrazovkový `#lightbox` a dopytový `#inquiry-modal` používajú `100dvh` + `env(safe-area-inset-*)` a zatvárajú sa na mobile prirodzene tlačidlom/gestom Späť (`popstate`).
+* [x] **Fáza 5d — Zobrazenie celého noža bez orezania na kartách galérie:** Hotové. Karty nožov (`.knife-card-media` / `.knife-card-img` a `.available-card` v `css/style.css`) upravené na pomer **`3:2`** s **`object-fit: contain`** na tmavom pozadí `#111110`, takže na žiadnom noži sa neorezáva hrot ani rukoväť (širšie fotky majú hore a dole čisté tmavé pruhy). Pre jediné dva nože s titulnou fotkou na výšku (`#104` a `#105`) boli vygenerované otočené náhľady naležato s hrotom doprava (`images/covers/104_thumb.webp`, `images/covers/105_thumb.webp`, prepojené cez voliteľné pole `"cover"` v `data/noze.json` a podporované v `js/app.js` aj `scripts/add_knife.py`), pričom na detaile `noz.html` zostávajú pôvodné fotky na výšku nezmenené. Všetky ostatné prvky dizajnu zostali v pôvodnej podobe (záloha pôvodného stavu uložená aj pod Git tagom `v1-povodny-web`).
 
 ---
 
@@ -48,7 +49,7 @@ C:\mj-knives_web\
 ├── sitemap.xml                  # Mapa stránok pre Google Search Console
 ├── SPRAVA-WEBU.md               # Praktický prevádzkový manuál pre majiteľa webu (pridávanie nožov, publikovanie, DNS, obnova)
 ├── README.md                    # Technická a vývojová dokumentácia projektu
-├── .gitignore                   # Ignoruje lokálne súbory správcu (.env.local, zálohu, dočasné uploady) a Python cache
+├── .gitignore                   # Ignoruje lokálne súbory správcu (.env.local, zálohu, dočasné uploady), _navrh na upravu/ a Python cache
 ├── requirements.txt             # Python závislosti pre správcu nožov (requests, Pillow)
 ├── assets/
 │   ├── mj-logo.png              # Transparentný podpis „mj“ (vyexportovaný z mj-knives-reel)
@@ -64,6 +65,7 @@ C:\mj-knives_web\
 ├── data/
 │   └── noze.json                # FINÁLNA SK/EN databáza 103 nožov pre web (verzované v Gite)
 ├── images/
+│   ├── covers/                  # Otočené náhľady naležato (720×480 WebP) pre karty nožov s titulnou fotkou na výšku (#104, #105)
 │   └── knives/                  # FINÁLNE WebP fotky pre web (103 priečinkov, 138 MB, verzované)
 │       ├── 001/
 │       │   ├── 01.webp          # Plná fotka (max 1600 px, WebP kvalita 82 %, bez EXIF)
@@ -88,7 +90,7 @@ Súbor má dva koreňové kľúče: `meta` (metadáta + preklady názvov kategó
 
 ### Štatistiky aktuálneho datasetu
 * **Počet nožov:** `103` (čísla `1–106`; duplicitné `#7` uložené pod unikátnymi ID `007a` a `007b`; chýbajúce čísla `5, 6, 83, 98` zodpovedajú nečíslovaným/vyradeným príspevkom).
-* **Počet fotiek:** `683` párov (`full` + `thumb` = 1 366 `.webp` súborov, spolu **138,0 MB**). Prvá fotka (`01.webp` / `01_thumb.webp`) je vždy hlavná titulná fotka daného noža.
+* **Počet fotiek:** `683` párov (`full` + `thumb` = 1 366 `.webp` súborov, spolu **138,0 MB**). Prvá fotka (`01.webp` / `01_thumb.webp`) je vždy hlavná titulná fotka daného noža. Pre karty nožov s titulnou fotkou na výšku (`#104`, `#105`) možno v zázname použiť voliteľné pole `"cover"` (napr. `"images/covers/104_thumb.webp"`), ktoré sa použije iba na kartách galérie a `scripts/add_knife.py` ho pri úpravách automaticky zachováva.
 * **Stav (`status`) a cena (`price_eur`):** Povolené hodnoty stavu sú `"sold"` a `"available"`. Voliteľné kladné číslo `price_eur` (napr. `160` pre nôž `#106`) sa zadáva v správcovi nožov a na verejnom webe sa striktne zobrazuje **iba pri stave `"available"`** (po prepnutí na `"sold"` z webu okamžite zmizne).
 * **Kategórie (`category`):** Povolené kódy `outdoor` (77), `puukko` (12), `edc` (11), `kitchen` (3), `hunting` (0), `neck` (0), `other` (0).
 * **Ocele (`specs.steel`):** `Elmax` (45), `N690` (28), `D2` (13), `19312` (9), `RWL-34` (5), `Sleipner` (3).

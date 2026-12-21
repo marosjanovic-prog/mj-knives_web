@@ -407,12 +407,14 @@ def normalize_knife_payload(
         "images": [],
     }
 
-    # Pri úprave zachováme pôvodné odkazy na knife.cz, ak existovali
+    # Pri úprave zachováme pôvodné odkazy na knife.cz a voliteľnú otočenú titulku, ak existovali
     if existing_knife:
         if "source_post_id" in existing_knife:
             knife["source_post_id"] = existing_knife["source_post_id"]
         if "source_url" in existing_knife:
             knife["source_url"] = existing_knife["source_url"]
+        if "cover" in existing_knife:
+            knife["cover"] = existing_knife["cover"]
 
     return knife, photos
 

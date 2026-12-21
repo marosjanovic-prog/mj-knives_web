@@ -905,12 +905,12 @@ button {
 .available-card .available-media-btn {
   min-height: 0;
   padding: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
 }
 
 .available-card .available-media-btn img {
   max-height: none;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 0;
 }
 
@@ -1137,7 +1137,7 @@ button {
 .knife-card-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   background: #111110;
   overflow: hidden;
 }
@@ -1145,7 +1145,7 @@ button {
 .knife-card-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 360ms ease;
 }
 

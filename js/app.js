@@ -831,7 +831,7 @@
     grid.innerHTML = shownList
       .map((knife) => {
         const cardTitle = getGalleryCardTitle(knife);
-        const thumb = knife.images[0] ? knife.images[0].thumb : "";
+        const thumb = knife.cover || (knife.images[0] ? knife.images[0].thumb : "");
         const year = String(knife.date || "").slice(0, 4);
         const handle = formatSpecValue("handle", knife.specs && knife.specs.handle);
         const steel = knife.specs && knife.specs.steel;
