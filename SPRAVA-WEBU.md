@@ -15,7 +15,8 @@ Na celú správu obsahu stačia v priečinku `C:\mj-knives_web\` **dva dvojkliky
    - Živý **náhľad webu** pred zverejnením si kedykoľvek otvoríš kliknutím na tlačidlo **„Náhľad webu ↗“** v hornej lište Správcu (`http://127.0.0.1:8089/web/` — anglickú verziu skontroluješ pridaním `?lang=en`).
 2. V Správcovi nožov môžeš:
    - **Pridať nový nôž:** automaticky navrhne ďalšie číslo a dnešný dátum. Fotky stačí pretiahnuť myšou — skript ich sám zmenší do formátu WebP a odstráni EXIF metadáta. Prvá fotka (`★`) je vždy titulná.
-   - **Nastaviť cenu:** pole **Cena (€)** sa na verejnom webe zobrazuje **len pri stave `Voľný`**. Po prepnutí na `Predaný` cena z webu okamžite zmizne.
+   - **Automatické otočenie fotky na výšku:** ak je titulná fotka na výšku (portrait), pod fotkami sa zobrazí 3:2 náhľad karty — predvolene sa otočí o `+90°` naležato (jedným klikom vieš prepnúť smer na `-90°` alebo otáčanie vypnúť). Otočený náhľad sa automaticky použije v *Aktuálnych nožoch* aj v *Galérii predaných nožov*, pričom originál na detaile noža ostane na výšku.
+   - **Nastaviť cenu:** pole **Cena (€)** sa na verejnom webe zobrazuje **len pri stave `Voľný`** (vo formáte `Cena: 160 €` / `Price: €160`). Po prepnutí na `Predaný` cena z webu okamžite zmizne.
    - **Preložiť do angličtiny:** klikni na **„✨ Preložiť SK → EN“** a skontroluj/uprav anglické polia.
    - **Prepnúť stav `Voľný` ↔ `Predaný`:** v ľavom zozname stačí 1 klik na odznak stavu pri konkrétnom noži.
    - **Uložiť:** tlačidlo **Uložiť** (alebo `Ctrl+S`). Pred uložením sa vždy automaticky overí platnosť dát a vytvorí sa lokálna záloha `data/.noze.backup.json`.
@@ -40,7 +41,7 @@ Na celú správu obsahu stačia v priečinku `C:\mj-knives_web\` **dva dvojkliky
 | **5 panoramatických fotiek** v úvodnom caruseli | `index.html` (časť `id="hero-slides"`) | Zmeň cesty `images/knives/XXX/01.webp` na vybrané fotky. |
 | **Portrét autora** v sekcii O mne | `assets/maros-janovic.webp` | Nahraď súbor pod rovnakým názvom. |
 | **Náhľadový obrázok** pri zdieľaní na Facebooku / WhatsAppe | `assets/og-cover.jpg` | JPEG `1600×700`; po zmene obnov cache cez [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). |
-| **E-mail, Facebook, Instagram** | `index.html`, `galeria.html`, `noz.html`, `js/app.js` | Pri zmene e-mailu treba vygenerovať aj nový kľúč vo Web3Forms (viď nižšie). |
+| **E-mail, Facebook, Instagram, WhatsApp** | `index.html`, `aktualne.html`, `galeria.html`, `noz.html`, `js/app.js` | Pri zmene e-mailu treba vygenerovať aj nový kľúč vo Web3Forms (viď nižšie). WhatsApp odkaz používa formát `https://wa.me/421908627948`. |
 
 Po akejkoľvek ručnej úprave súborov stačí znova otestovať cez **`_SPRAVA-NOZOV.bat`** (*Náhľad webu ↗*) a zverejniť cez **`publikovat-web.bat`**.
 

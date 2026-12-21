@@ -18,8 +18,3 @@ data/.noze.backup.json
 .env
 .env.*
 
-# Podklady návrhu (len lokálne)
-_navrh na upravu/
-
-
-
