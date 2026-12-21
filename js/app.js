@@ -51,8 +51,8 @@
     visibleCount: PAGE_SIZE,
     activeKnifeId: null,
     activePhotoIndex: 0,
+    detailFrom: "",
     lightboxOpen: false,
-    lastFocusedEl: null,
     inquiryOpen: false,
     inquiryKnifeId: null,
     inquiryLastFocusedEl: null,
@@ -188,6 +188,44 @@
       .replace(/'/g, "&#39;");
   }
 
+  function hasExplicitUrlLang() {
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    return urlLang === "sk" || urlLang === "en";
+  }
+
+  function withOptionalLang(href) {
+    if (!hasExplicitUrlLang()) return href;
+    const hashIdx = href.indexOf("#");
+    const base = hashIdx >= 0 ? href.slice(0, hashIdx) : href;
+    const hash = hashIdx >= 0 ? href.slice(hashIdx) : "";
+    const qIdx = base.indexOf("?");
+    const path = qIdx >= 0 ? base.slice(0, qIdx) : base;
+    const params = new URLSearchParams(qIdx >= 0 ? base.slice(qIdx + 1) : "");
+    params.set("lang", state.lang);
+    return `${path}?${params.toString()}${hash}`;
+  }
+
+  function buildKnifeUrl(knifeId, from = "") {
+    const params = new URLSearchParams();
+    params.set("id", knifeId);
+    if (from) params.set("from", from);
+    if (hasExplicitUrlLang()) params.set("lang", state.lang);
+    return `noz.html?${params.toString()}`;
+  }
+
+  function syncInternalLinks() {
+    $$("[data-gallery-link]").forEach((el) => {
+      el.setAttribute("href", withOptionalLang("galeria.html"));
+    });
+    $$("[data-internal-link]").forEach((el) => {
+      const raw = el.dataset.baseHref || el.getAttribute("href") || "";
+      if (!el.dataset.baseHref) el.dataset.baseHref = raw;
+      if (raw) {
+        el.setAttribute("href", withOptionalLang(raw));
+      }
+    });
+  }
+
   /* ---------- Language Handling (SK/CZ -> SK, others -> EN) ---------- */
 
   function detectLocalLangEstimate() {
@@ -293,18 +331,29 @@
       } catch (_) {
         // ignore
       }
+      if (hasExplicitUrlLang()) {
+        const params = new URLSearchParams(window.location.search);
+        params.set("lang", lang);
+        const qs = params.toString();
+        history.replaceState(
+          history.state,
+          "",
+          `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`
+        );
+      }
     }
 
-    document.title = PAGE_TYPE === "gallery" ? t("meta.galleryTitle") : t("meta.title");
+    if (PAGE_TYPE === "gallery") {
+      document.title = t("meta.galleryTitle");
+    } else if (PAGE_TYPE === "knife") {
+      document.title = t("meta.knifeTitle");
+    } else {
+      document.title = t("meta.title");
+    }
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute("content", t("meta.description"));
 
-    const fullGalleryLink = $("#open-full-gallery-btn");
-    if (fullGalleryLink) {
-      const urlLang = new URLSearchParams(window.location.search).get("lang");
-      fullGalleryLink.href =
-        urlLang === "sk" || urlLang === "en" ? `galeria.html?lang=${lang}` : "galeria.html";
-    }
+    syncInternalLinks();
 
     $$(".lang-btn").forEach((btn) => {
       const active = btn.dataset.lang === lang;
@@ -336,9 +385,9 @@
       renderStats();
       renderAvailable();
       renderFilterOptions();
-      applyFiltersAndRender(false);
-      if (state.activeKnifeId) {
-        renderModalContent();
+      applyFiltersAndRender(false, false);
+      if (PAGE_TYPE === "knife") {
+        renderKnifeDetailPage();
       }
       if (state.inquiryOpen) {
         renderInquiryContext(false);
@@ -521,14 +570,15 @@
         .join("");
 
       const cardClass = featured ? "available-featured" : "available-card";
+      const detailHref = buildKnifeUrl(knife.id, "available");
 
       return `
         <article class="${cardClass}">
-          <button type="button" class="available-media-btn" data-open-knife="${escapeHtml(knife.id)}" aria-label="${escapeHtml(title)}">
+          <a href="${escapeHtml(detailHref)}" class="available-media-btn" aria-label="${escapeHtml(title)}">
             ${featured ? '<span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span><span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span>' : ""}
             <img src="${escapeHtml(photo)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy">
             <span class="available-photo-badge">${escapeHtml(t("available.photosCount")(photoCount))}</span>
-          </button>
+          </a>
           <div class="available-content">
             <div>
               <div class="available-top">
@@ -544,7 +594,7 @@
             </div>
             <div class="available-actions">
               <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
-              <button type="button" class="btn btn-secondary" data-open-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</button>
+              <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
             </div>
           </div>
         </article>
@@ -662,12 +712,62 @@
     state.filteredKnives = list;
   }
 
-  function applyFiltersAndRender(resetPagination = true) {
+  function readGalleryFiltersFromUrl() {
+    if (PAGE_TYPE !== "gallery") return;
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("category");
+    const steel = params.get("steel");
+    const sort = params.get("sort");
+    const q = params.get("q");
+
+    const galleryKnives = getGalleryKnives();
+    const validCats = new Set(galleryKnives.map((k) => k.category));
+    const validSteels = new Set(galleryKnives.map((k) => k.specs && k.specs.steel).filter(Boolean));
+
+    state.category = cat && validCats.has(cat) ? cat : "all";
+    state.steel = steel && validSteels.has(steel) ? steel : "all";
+    state.sort = sort === "oldest" ? "oldest" : "newest";
+    state.query = q || "";
+
+    const searchInput = $("#search-input");
+    const sortSelect = $("#sort-select");
+    if (searchInput) searchInput.value = state.query;
+    if (sortSelect) sortSelect.value = state.sort;
+  }
+
+  function writeGalleryFiltersToUrl() {
+    if (PAGE_TYPE !== "gallery") return;
+    const params = new URLSearchParams();
+    if (hasExplicitUrlLang()) params.set("lang", state.lang);
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.steel !== "all") params.set("steel", state.steel);
+    if (state.sort !== "newest") params.set("sort", state.sort);
+    if (state.query.trim() !== "") params.set("q", state.query.trim());
+
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    try {
+      history.replaceState(history.state, "", nextUrl);
+    } catch (_) {
+      // ignore
+    }
+    try {
+      sessionStorage.setItem("mj_gallery_return_url", nextUrl);
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function applyFiltersAndRender(resetPagination = true, syncUrl = true) {
     if (resetPagination) {
       state.visibleCount = PAGE_SIZE;
     }
 
     computeFilteredKnives();
+
+    if (syncUrl) {
+      writeGalleryFiltersToUrl();
+    }
 
     const hasFilters =
       state.category !== "all" ||
@@ -713,6 +813,21 @@
 
     if (emptyEl) emptyEl.hidden = true;
 
+    if (!isHome) {
+      try {
+        sessionStorage.setItem(
+          "mj_gallery_pool",
+          JSON.stringify(state.filteredKnives.map((k) => k.id))
+        );
+        sessionStorage.setItem(
+          "mj_gallery_return_url",
+          window.location.pathname + window.location.search
+        );
+      } catch (_) {
+        // ignore
+      }
+    }
+
     grid.innerHTML = shownList
       .map((knife) => {
         const cardTitle = getGalleryCardTitle(knife);
@@ -725,6 +840,7 @@
         const price = formatPrice(knife);
         const badgeText = price ? `${t("available.badge")} · ${price}` : t("available.badge");
         const photoCount = knife.images.length;
+        const detailHref = buildKnifeUrl(knife.id, isHome ? "home" : "gallery");
 
         let subtitleHtml = "";
         if (steel && handle) {
@@ -736,7 +852,7 @@
         }
 
         return `
-          <button type="button" class="knife-card" data-open-knife="${escapeHtml(knife.id)}">
+          <a href="${escapeHtml(detailHref)}" class="knife-card">
             <div class="knife-card-media">
               <img src="${escapeHtml(thumb)}" alt="${escapeHtml(cardTitle)}" class="knife-card-img" loading="lazy" decoding="async">
               ${isAvailable ? `<span class="status-pill knife-card-status">${escapeHtml(badgeText)}</span>` : ""}
@@ -760,7 +876,7 @@
                 <span class="tag tag-muted">${escapeHtml(getCategoryLabel(knife.category))}</span>
               </div>
             </div>
-          </button>
+          </a>
         `;
       })
       .join("");
@@ -774,93 +890,155 @@
     }
   }
 
-  /* ---------- Modal & Lightbox ---------- */
-
-  function openKnifeModal(knifeId, updateHash = true) {
-    const knife = state.knivesById.get(knifeId);
-    if (!knife) return;
-
-    if (!state.activeKnifeId) {
-      state.lastFocusedEl = document.activeElement;
-    }
-
-    state.activeKnifeId = knife.id;
-    state.activePhotoIndex = 0;
-
-    renderModalContent();
-
-    const modal = $("#knife-modal");
-    modal.hidden = false;
-    document.body.classList.add("is-modal-open");
-    $("#modal-close").focus();
-
-    if (updateHash && window.location.hash !== `#knife-${knife.id}`) {
-      history.replaceState(null, "", `#knife-${knife.id}`);
-    }
-  }
+  /* ---------- Knife Detail Page (noz.html) & Lightbox ---------- */
 
   function syncBodyModalLock() {
-    const anyOpen = Boolean(state.activeKnifeId || state.inquiryOpen);
+    const anyOpen = Boolean(state.lightboxOpen || state.inquiryOpen);
     document.body.classList.toggle("is-modal-open", anyOpen);
   }
 
-  function closeKnifeModal() {
-    if (state.lightboxOpen) {
-      closeLightbox();
+  function pushOverlayHistory(overlayName) {
+    try {
+      const current = history.state && typeof history.state === "object" ? history.state : {};
+      history.pushState({ ...current, mjOverlay: overlayName }, "");
+    } catch (_) {
+      // ignore
     }
-    const modal = $("#knife-modal");
-    modal.hidden = true;
-    state.activeKnifeId = null;
-    syncBodyModalLock();
-
-    if (window.location.hash.startsWith("#knife-")) {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-
-    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
-      state.lastFocusedEl.focus();
-    }
-    state.lastFocusedEl = null;
   }
 
-  function getNavigationPool() {
-    const active = state.knivesById.get(state.activeKnifeId);
-    if (active && active.status === "available") {
+  function getDetailNavigationPool(knife) {
+    if (!knife) return [];
+    if (knife.status === "available") {
       return state.knives
         .filter((k) => k.status === "available")
         .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
     }
-    if (
-      state.filteredKnives.length > 0 &&
-      state.filteredKnives.some((k) => k.id === state.activeKnifeId)
-    ) {
-      return state.filteredKnives;
+    if (state.detailFrom === "gallery") {
+      try {
+        const raw = sessionStorage.getItem("mj_gallery_pool");
+        if (raw) {
+          const ids = JSON.parse(raw);
+          if (Array.isArray(ids) && ids.includes(knife.id)) {
+            const list = ids.map((id) => state.knivesById.get(id)).filter(Boolean);
+            if (list.length > 0) return list;
+          }
+        }
+      } catch (_) {
+        // ignore
+      }
     }
     return getGalleryKnives().sort(
       (a, b) => b.number - a.number || b.id.localeCompare(a.id)
     );
   }
 
-  function stepKnife(delta) {
-    const pool = getNavigationPool();
-    const idx = pool.findIndex((k) => k.id === state.activeKnifeId);
-    if (idx === -1) return;
-    const nextIdx = idx + delta;
-    if (nextIdx >= 0 && nextIdx < pool.length) {
-      openKnifeModal(pool[nextIdx].id, true);
+  function resolveDetailBackTarget(knife) {
+    if (state.detailFrom === "available") {
+      return {
+        href: withOptionalLang("index.html#available"),
+        label: t("detail.backToAvailable")
+      };
     }
+    if (state.detailFrom === "home") {
+      return {
+        href: withOptionalLang("index.html#gallery"),
+        label: t("detail.backToHome")
+      };
+    }
+    if (state.detailFrom === "gallery") {
+      let returnUrl = withOptionalLang("galeria.html");
+      try {
+        const saved = sessionStorage.getItem("mj_gallery_return_url");
+        if (saved && saved.includes("galeria.html")) {
+          returnUrl = saved;
+        }
+      } catch (_) {
+        // ignore
+      }
+      return {
+        href: returnUrl,
+        label: t("detail.backToGallery")
+      };
+    }
+    if (knife && knife.status === "available") {
+      return {
+        href: withOptionalLang("index.html#available"),
+        label: t("detail.backToAvailable")
+      };
+    }
+    return {
+      href: withOptionalLang("galeria.html"),
+      label: t("detail.backToGallery")
+    };
   }
 
-  function renderModalContent() {
-    const knife = state.knivesById.get(state.activeKnifeId);
-    if (!knife) return;
+  function getRequestedKnifeId() {
+    const params = new URLSearchParams(window.location.search);
+    const idParam = (params.get("id") || "").trim();
+    if (idParam) return idParam;
+    const hashMatch = window.location.hash.match(/^#knife-([a-zA-Z0-9]+)$/);
+    return hashMatch ? hashMatch[1] : "";
+  }
+
+  function renderKnifeDetailPage() {
+    if (PAGE_TYPE !== "knife") return;
+
+    const params = new URLSearchParams(window.location.search);
+    const fromParam = (params.get("from") || "").trim();
+    state.detailFrom =
+      fromParam === "available" || fromParam === "gallery" || fromParam === "home"
+        ? fromParam
+        : "";
+
+    const reqId = getRequestedKnifeId();
+    const knife = reqId ? state.knivesById.get(reqId) : null;
+
+    const layoutEl = $("#detail-layout");
+    const notFoundEl = $("#detail-not-found");
+    const knifeNavEl = $("#detail-knife-nav");
+    const bottomNavEl = $("#detail-bottom-nav");
+    const backLinkEl = $("#detail-back-link");
+
+    const backTarget = resolveDetailBackTarget(knife);
+    if (backLinkEl) {
+      backLinkEl.setAttribute("href", backTarget.href);
+      backLinkEl.textContent = backTarget.label;
+    }
+
+    if (!knife) {
+      state.activeKnifeId = null;
+      if (layoutEl) layoutEl.hidden = true;
+      if (knifeNavEl) knifeNavEl.hidden = true;
+      if (bottomNavEl) bottomNavEl.hidden = true;
+      if (notFoundEl) notFoundEl.hidden = false;
+      document.title = t("meta.knifeTitle");
+      return;
+    }
+
+    if (state.activeKnifeId !== knife.id) {
+      state.activeKnifeId = knife.id;
+      state.activePhotoIndex = 0;
+    }
+
+    if (notFoundEl) notFoundEl.hidden = true;
+    if (layoutEl) layoutEl.hidden = false;
 
     const label = formatNumberLabel(knife);
     const title = getKnifeTitle(knife);
     const isAvailable = knife.status === "available";
+    const namedTitle = localized(knife.name);
 
-    $("#modal-number").textContent = label;
-    const statusPill = $("#modal-status-pill");
+    document.title = namedTitle
+      ? `${label} — ${namedTitle} | ${t("meta.brandSuffix")}`
+      : `${title} | ${t("meta.brandSuffix")}`;
+
+    const navAvail = $("#nav-available-link");
+    const navGallery = $("#nav-gallery-link");
+    if (navAvail) navAvail.classList.toggle("is-active", isAvailable);
+    if (navGallery) navGallery.classList.toggle("is-active", !isAvailable);
+
+    $("#detail-number").textContent = label;
+    const statusPill = $("#detail-status-pill");
     if (isAvailable) {
       statusPill.textContent = t("modal.available");
       statusPill.className = "status-pill";
@@ -869,27 +1047,98 @@
       statusPill.hidden = true;
     }
 
-    // Prev / Next knife button states
-    const pool = getNavigationPool();
+    // Prev / Next knife links (top + bottom)
+    const pool = getDetailNavigationPool(knife);
     const poolIdx = pool.findIndex((k) => k.id === knife.id);
-    const prevBtn = $("#modal-prev-knife");
-    const nextBtn = $("#modal-next-knife");
-    prevBtn.disabled = poolIdx <= 0;
-    nextBtn.disabled = poolIdx === -1 || poolIdx >= pool.length - 1;
-    prevBtn.setAttribute("aria-label", t("a11y.prevKnife"));
-    prevBtn.title = t("a11y.prevKnife");
-    nextBtn.setAttribute("aria-label", t("a11y.nextKnife"));
-    nextBtn.title = t("a11y.nextKnife");
+    const prevKnife = poolIdx > 0 ? pool[poolIdx - 1] : null;
+    const nextKnife = poolIdx >= 0 && poolIdx < pool.length - 1 ? pool[poolIdx + 1] : null;
+
+    if (pool.length > 1) {
+      if (knifeNavEl) knifeNavEl.hidden = false;
+      const prevTop = $("#detail-prev-knife");
+      const nextTop = $("#detail-next-knife");
+      const prevTopLabel = $("#detail-prev-label");
+      const nextTopLabel = $("#detail-next-label");
+
+      if (prevTop && prevTopLabel) {
+        if (prevKnife) {
+          prevTop.href = buildKnifeUrl(prevKnife.id, state.detailFrom);
+          prevTop.classList.remove("is-disabled");
+          prevTop.removeAttribute("aria-disabled");
+          prevTop.removeAttribute("tabindex");
+          prevTopLabel.textContent = formatHashNumber(prevKnife);
+          prevTop.title = `${t("a11y.prevKnife")}: ${getGalleryCardTitle(prevKnife)}`;
+        } else {
+          prevTop.href = "#";
+          prevTop.classList.add("is-disabled");
+          prevTop.setAttribute("aria-disabled", "true");
+          prevTop.setAttribute("tabindex", "-1");
+          prevTopLabel.textContent = "";
+          prevTop.title = t("a11y.prevKnife");
+        }
+        prevTop.setAttribute("aria-label", t("a11y.prevKnife"));
+      }
+
+      if (nextTop && nextTopLabel) {
+        if (nextKnife) {
+          nextTop.href = buildKnifeUrl(nextKnife.id, state.detailFrom);
+          nextTop.classList.remove("is-disabled");
+          nextTop.removeAttribute("aria-disabled");
+          nextTop.removeAttribute("tabindex");
+          nextTopLabel.textContent = formatHashNumber(nextKnife);
+          nextTop.title = `${t("a11y.nextKnife")}: ${getGalleryCardTitle(nextKnife)}`;
+        } else {
+          nextTop.href = "#";
+          nextTop.classList.add("is-disabled");
+          nextTop.setAttribute("aria-disabled", "true");
+          nextTop.setAttribute("tabindex", "-1");
+          nextTopLabel.textContent = "";
+          nextTop.title = t("a11y.nextKnife");
+        }
+        nextTop.setAttribute("aria-label", t("a11y.nextKnife"));
+      }
+
+      if (bottomNavEl) {
+        bottomNavEl.hidden = false;
+        const bottomPrev = $("#detail-bottom-prev");
+        const bottomNext = $("#detail-bottom-next");
+        const bottomPrevName = $("#detail-bottom-prev-name");
+        const bottomNextName = $("#detail-bottom-next-name");
+
+        if (prevKnife) {
+          bottomPrev.href = buildKnifeUrl(prevKnife.id, state.detailFrom);
+          bottomPrev.classList.remove("is-empty");
+          bottomPrevName.textContent = getGalleryCardTitle(prevKnife);
+        } else {
+          bottomPrev.href = "#";
+          bottomPrev.classList.add("is-empty");
+          bottomPrevName.textContent = "";
+        }
+
+        if (nextKnife) {
+          bottomNext.href = buildKnifeUrl(nextKnife.id, state.detailFrom);
+          bottomNext.classList.remove("is-empty");
+          bottomNextName.textContent = getGalleryCardTitle(nextKnife);
+        } else {
+          bottomNext.href = "#";
+          bottomNext.classList.add("is-empty");
+          bottomNextName.textContent = "";
+        }
+      }
+    } else {
+      if (knifeNavEl) knifeNavEl.hidden = true;
+      if (bottomNavEl) bottomNavEl.hidden = true;
+    }
 
     // Metadata, price & description
     const dateStr = formatDate(knife.date);
-    $("#modal-meta").textContent = [getCategoryLabel(knife.category), dateStr]
+    $("#detail-meta").textContent = [getCategoryLabel(knife.category), dateStr]
       .filter(Boolean)
       .join(" · ");
-    $("#modal-title").textContent = title;
+    $("#detail-title").textContent = title;
 
     const price = formatPrice(knife);
-    const priceEl = $("#modal-price");
+    const priceEl = $("#detail-price");
     if (price) {
       priceEl.textContent = price;
       priceEl.setAttribute("aria-label", `${t("available.priceLabel")}: ${price}`);
@@ -900,7 +1149,7 @@
     }
 
     const desc = localized(knife.description);
-    const descEl = $("#modal-description");
+    const descEl = $("#detail-description");
     descEl.textContent = desc;
     descEl.hidden = !desc;
 
@@ -916,16 +1165,16 @@
       `;
     }).filter(Boolean);
 
-    const specsWrap = $("#modal-specs-wrap");
+    const specsWrap = $("#detail-specs-wrap");
     if (specRows.length > 0) {
-      $("#modal-specs").innerHTML = specRows.join("");
+      $("#detail-specs").innerHTML = specRows.join("");
       specsWrap.hidden = false;
     } else {
       specsWrap.hidden = true;
     }
 
     // Actions
-    const inquireBtn = $("#modal-inquire-btn");
+    const inquireBtn = $("#detail-inquire-btn");
     if (isAvailable) {
       inquireBtn.dataset.inquireKnife = knife.id;
       inquireBtn.textContent = t("modal.inquire");
@@ -935,11 +1184,11 @@
       inquireBtn.hidden = true;
     }
 
-    const copyBtn = $("#modal-copy-link");
+    const copyBtn = $("#detail-copy-link");
     copyBtn.textContent = t("modal.copyLink");
 
     // Photos & thumbnails
-    renderModalPhoto();
+    renderDetailPhoto();
     const thumbsWrap = $("#viewer-thumbs");
     if (knife.images.length > 1) {
       thumbsWrap.hidden = false;
@@ -958,7 +1207,7 @@
     }
   }
 
-  function renderModalPhoto() {
+  function renderDetailPhoto() {
     const knife = state.knivesById.get(state.activeKnifeId);
     if (!knife || !knife.images.length) return;
 
@@ -969,6 +1218,7 @@
     const title = getKnifeTitle(knife);
 
     const viewerImg = $("#viewer-img");
+    if (!viewerImg) return;
     viewerImg.src = imgObj.full;
     viewerImg.alt = `${label} — ${title} (${state.activePhotoIndex + 1}/${total})`;
 
@@ -990,19 +1240,27 @@
   }
 
   function openLightbox() {
-    if (!state.activeKnifeId) return;
+    const lb = $("#lightbox");
+    if (!lb || !state.activeKnifeId || state.lightboxOpen) return;
     state.lightboxOpen = true;
     renderLightboxPhoto();
-    $("#lightbox").hidden = false;
+    lb.hidden = false;
+    syncBodyModalLock();
+    pushOverlayHistory("lightbox");
     $("#lightbox-close").focus();
   }
 
-  function closeLightbox() {
+  function closeLightbox({ fromPopstate = false } = {}) {
+    const lb = $("#lightbox");
+    if (!lb || !state.lightboxOpen) return;
     state.lightboxOpen = false;
-    $("#lightbox").hidden = true;
-    if (state.activeKnifeId) {
-      $("#viewer-expand").focus();
+    lb.hidden = true;
+    syncBodyModalLock();
+    if (!fromPopstate && history.state && history.state.mjOverlay === "lightbox") {
+      history.back();
     }
+    const expandBtn = $("#viewer-expand");
+    if (expandBtn) expandBtn.focus();
   }
 
   function renderLightboxPhoto() {
@@ -1026,7 +1284,7 @@
     const knife = state.knivesById.get(state.activeKnifeId);
     if (!knife || knife.images.length <= 1) return;
     state.activePhotoIndex += delta;
-    renderModalPhoto();
+    renderDetailPhoto();
   }
 
   /* ---------- Inquiry Contact Form Modal ---------- */
@@ -1088,6 +1346,8 @@
   }
 
   function openInquiryModal(knifeId = null) {
+    const modal = $("#inquiry-modal");
+    if (!modal || state.inquiryOpen) return;
     state.inquiryLastFocusedEl = document.activeElement;
     state.inquiryKnifeId = knifeId && state.knivesById.has(knifeId) ? knifeId : null;
     state.inquiryOpen = true;
@@ -1104,18 +1364,24 @@
 
     renderInquiryContext(true);
 
-    $("#inquiry-modal").hidden = false;
+    modal.hidden = false;
     syncBodyModalLock();
+    pushOverlayHistory("inquiry");
     $("#inq-name").focus();
   }
 
-  function closeInquiryModal() {
-    if (!state.inquiryOpen) return;
-    $("#inquiry-modal").hidden = true;
+  function closeInquiryModal({ fromPopstate = false } = {}) {
+    const modal = $("#inquiry-modal");
+    if (!modal || !state.inquiryOpen) return;
+    modal.hidden = true;
     state.inquiryOpen = false;
     state.inquiryKnifeId = null;
     state.inquirySubmitting = false;
     syncBodyModalLock();
+
+    if (!fromPopstate && history.state && history.state.mjOverlay === "inquiry") {
+      history.back();
+    }
 
     if (state.inquiryLastFocusedEl && typeof state.inquiryLastFocusedEl.focus === "function") {
       state.inquiryLastFocusedEl.focus();
@@ -1303,16 +1569,12 @@
       });
     });
 
-    // Delegated open-knife & inquire-knife clicks (Available + Gallery + Modal)
+    // Delegated inquire-knife clicks (Available + Detail page)
     document.addEventListener("click", (e) => {
       const inquireTrigger = e.target.closest("[data-inquire-knife]");
       if (inquireTrigger) {
         openInquiryModal(inquireTrigger.dataset.inquireKnife || null);
-        return;
       }
-      const trigger = e.target.closest("[data-open-knife]");
-      if (!trigger) return;
-      openKnifeModal(trigger.dataset.openKnife);
     });
 
     // Contact section general inquiry form button
@@ -1321,14 +1583,17 @@
       contactFormBtn.addEventListener("click", () => openInquiryModal(null));
     }
 
-    // Inquiry modal controls
-    $("#inquiry-close").addEventListener("click", closeInquiryModal);
-    $("#inq-cancel").addEventListener("click", closeInquiryModal);
-    $("#inquiry-success-close").addEventListener("click", closeInquiryModal);
-    $("#inquiry-modal").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) closeInquiryModal();
-    });
-    $("#inquiry-form").addEventListener("submit", handleInquirySubmit);
+    // Inquiry modal controls (present on index.html & noz.html)
+    const inquiryModal = $("#inquiry-modal");
+    if (inquiryModal) {
+      $("#inquiry-close").addEventListener("click", () => closeInquiryModal());
+      $("#inq-cancel").addEventListener("click", () => closeInquiryModal());
+      $("#inquiry-success-close").addEventListener("click", () => closeInquiryModal());
+      inquiryModal.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeInquiryModal();
+      });
+      $("#inquiry-form").addEventListener("submit", handleInquirySubmit);
+    }
 
     // Category pills (len na stránke galérie)
     const pillsWrap = $("#category-pills");
@@ -1412,52 +1677,54 @@
       });
     }
 
-    // Modal controls
-    $("#modal-close").addEventListener("click", closeKnifeModal);
-    $("#knife-modal").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) closeKnifeModal();
-    });
-    $("#modal-prev-knife").addEventListener("click", () => stepKnife(-1));
-    $("#modal-next-knife").addEventListener("click", () => stepKnife(1));
-    $("#viewer-prev").addEventListener("click", () => stepPhoto(-1));
-    $("#viewer-next").addEventListener("click", () => stepPhoto(1));
-    $("#viewer-expand").addEventListener("click", openLightbox);
-    $("#viewer-img").addEventListener("click", openLightbox);
+    // Knife detail viewer & lightbox controls (present on noz.html)
+    const viewerStage = $("#viewer-stage");
+    if (viewerStage) {
+      $("#viewer-prev").addEventListener("click", () => stepPhoto(-1));
+      $("#viewer-next").addEventListener("click", () => stepPhoto(1));
+      $("#viewer-expand").addEventListener("click", openLightbox);
+      $("#viewer-img").addEventListener("click", openLightbox);
 
-    $("#viewer-thumbs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".thumb-btn");
-      if (!btn) return;
-      state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
-      renderModalPhoto();
-    });
+      $("#viewer-thumbs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".thumb-btn");
+        if (!btn) return;
+        state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
+        renderDetailPhoto();
+      });
 
-    $("#modal-copy-link").addEventListener("click", (e) => {
-      if (!state.activeKnifeId) return;
-      const url = `${window.location.origin}${window.location.pathname}#knife-${state.activeKnifeId}`;
-      copyToClipboard(url, e.currentTarget, t("modal.copied"), t("modal.copyLink"));
-    });
+      bindSwipe(
+        viewerStage,
+        () => stepPhoto(1),
+        () => stepPhoto(-1)
+      );
+    }
 
-    // Lightbox controls
-    $("#lightbox-close").addEventListener("click", closeLightbox);
-    $("#lightbox").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget || e.target === $("#lightbox-stage")) {
-        closeLightbox();
-      }
-    });
-    $("#lightbox-prev").addEventListener("click", () => stepPhoto(-1));
-    $("#lightbox-next").addEventListener("click", () => stepPhoto(1));
+    const copyKnifeLinkBtn = $("#detail-copy-link");
+    if (copyKnifeLinkBtn) {
+      copyKnifeLinkBtn.addEventListener("click", (e) => {
+        if (!state.activeKnifeId) return;
+        const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(state.activeKnifeId)}`;
+        copyToClipboard(url, e.currentTarget, t("modal.copied"), t("modal.copyLink"));
+      });
+    }
 
-    // Swipe on viewer & lightbox
-    bindSwipe(
-      $("#viewer-stage"),
-      () => stepPhoto(1),
-      () => stepPhoto(-1)
-    );
-    bindSwipe(
-      $("#lightbox-stage"),
-      () => stepPhoto(1),
-      () => stepPhoto(-1)
-    );
+    const lightbox = $("#lightbox");
+    if (lightbox) {
+      $("#lightbox-close").addEventListener("click", () => closeLightbox());
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget || e.target === $("#lightbox-stage")) {
+          closeLightbox();
+        }
+      });
+      $("#lightbox-prev").addEventListener("click", () => stepPhoto(-1));
+      $("#lightbox-next").addEventListener("click", () => stepPhoto(1));
+
+      bindSwipe(
+        $("#lightbox-stage"),
+        () => stepPhoto(1),
+        () => stepPhoto(-1)
+      );
+    }
 
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
@@ -1468,15 +1735,11 @@
         }
         if (state.inquiryOpen) {
           closeInquiryModal();
-          return;
-        }
-        if (state.activeKnifeId) {
-          closeKnifeModal();
         }
         return;
       }
 
-      if (!state.activeKnifeId || state.inquiryOpen) return;
+      if (PAGE_TYPE !== "knife" || !state.activeKnifeId || state.inquiryOpen) return;
       if (e.key === "ArrowLeft") {
         stepPhoto(-1);
       } else if (e.key === "ArrowRight") {
@@ -1484,14 +1747,27 @@
       }
     });
 
-    // Deep-link hash navigation
+    // Browser Back button closes open mobile overlays (lightbox / inquiry modal)
+    window.addEventListener("popstate", () => {
+      const overlay = history.state && history.state.mjOverlay;
+      if (state.lightboxOpen && overlay !== "lightbox") {
+        closeLightbox({ fromPopstate: true });
+      }
+      if (state.inquiryOpen && overlay !== "inquiry") {
+        closeInquiryModal({ fromPopstate: true });
+      }
+    });
+
+    // Backward-compatible redirect for old #knife-XXX deep links
     window.addEventListener("hashchange", checkHashForKnife);
   }
 
   function checkHashForKnife() {
+    if (PAGE_TYPE === "knife") return;
     const match = window.location.hash.match(/^#knife-([a-zA-Z0-9]+)$/);
     if (match && state.knivesById.has(match[1])) {
-      openKnifeModal(match[1], false);
+      const target = buildKnifeUrl(match[1], PAGE_TYPE === "gallery" ? "gallery" : "home");
+      window.location.replace(target);
     }
   }
 
@@ -1519,16 +1795,31 @@
 
       renderStats();
       renderAvailable();
-      renderFilterOptions();
-      applyFiltersAndRender(true);
+
+      if (PAGE_TYPE === "gallery") {
+        readGalleryFiltersFromUrl();
+        renderFilterOptions();
+        applyFiltersAndRender(true, false);
+      } else if (PAGE_TYPE === "home") {
+        applyFiltersAndRender(true, false);
+      } else if (PAGE_TYPE === "knife") {
+        renderKnifeDetailPage();
+      }
+
       checkHashForKnife();
     } catch (err) {
       console.error("Failed to load data/noze.json:", err);
-      $("#gallery-grid").innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <p>Nepodarilo sa načítať databázu nožov (<code>data/noze.json</code>). Ak otvárate stránku lokálne, spustite ju cez lokálny HTTP server (napr. <code>python -m http.server</code>).</p>
-        </div>
-      `;
+      const grid = $("#gallery-grid");
+      if (grid) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p>Nepodarilo sa načítať databázu nožov (<code>data/noze.json</code>). Ak otvárate stránku lokálne, spustite ju cez lokálny HTTP server (napr. <code>python -m http.server</code>).</p>
+          </div>
+        `;
+      } else {
+        const notFound = $("#detail-not-found");
+        if (notFound) notFound.hidden = false;
+      }
     }
   }
 

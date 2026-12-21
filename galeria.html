@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Vyrobené nože — Nože Janovič</title>
   <meta name="description" content="Kompletný archív ručne vyrábaných nožov Maroša Janoviča (Nože Janovič / Janovic knives) od roku 2015.">
   <meta name="theme-color" content="#0E0E0D">
@@ -62,7 +62,7 @@
   <!-- Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" data-i18n-aria="brand.name" aria-label="Nože Janovič">
+      <a href="index.html" class="brand" data-internal-link data-i18n-aria="brand.name" aria-label="Nože Janovič">
         <img src="assets/mj-logo.png" alt="mj" class="brand-mark" width="72" height="68">
         <span class="brand-text">
           <span class="brand-name" data-i18n="brand.name">Nože Janovič</span>
@@ -71,13 +71,13 @@
       </a>
 
       <nav class="main-nav" id="main-nav" data-i18n-aria="a11y.mainNav" aria-label="Hlavná navigácia">
-        <a href="index.html#about" class="nav-link" data-i18n="nav.about">O mne</a>
-        <a href="index.html#available" class="nav-link">
+        <a href="index.html#about" class="nav-link" data-internal-link data-i18n="nav.about">O mne</a>
+        <a href="index.html#available" class="nav-link" data-internal-link>
           <span data-i18n="nav.available">Aktuálne nože</span>
           <span class="nav-badge" id="nav-available-count" hidden>0</span>
         </a>
-        <a href="galeria.html" class="nav-link is-active" aria-current="page" data-i18n="nav.gallery">Vyrobené nože</a>
-        <a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
+        <a href="galeria.html" class="nav-link is-active" aria-current="page" data-gallery-link data-i18n="nav.gallery">Vyrobené nože</a>
+        <a href="index.html#contact" class="nav-link" data-internal-link data-i18n="nav.contact">Kontakt</a>
       </nav>
 
       <div class="header-actions">
@@ -97,13 +97,13 @@
 
     <nav class="mobile-nav" id="mobile-nav" data-i18n-aria="a11y.mobileNav" aria-label="Mobilná navigácia" hidden>
       <div class="container mobile-nav-inner">
-        <a href="index.html#about" class="mobile-nav-link" data-i18n="nav.about">O mne</a>
-        <a href="index.html#available" class="mobile-nav-link">
+        <a href="index.html#about" class="mobile-nav-link" data-internal-link data-i18n="nav.about">O mne</a>
+        <a href="index.html#available" class="mobile-nav-link" data-internal-link>
           <span data-i18n="nav.available">Aktuálne nože</span>
           <span class="nav-badge" id="mobile-available-count" hidden>0</span>
         </a>
-        <a href="galeria.html" class="mobile-nav-link" aria-current="page" data-i18n="nav.gallery">Vyrobené nože</a>
-        <a href="index.html#contact" class="mobile-nav-link" data-i18n="nav.contact">Kontakt</a>
+        <a href="galeria.html" class="mobile-nav-link" aria-current="page" data-gallery-link data-i18n="nav.gallery">Vyrobené nože</a>
+        <a href="index.html#contact" class="mobile-nav-link" data-internal-link data-i18n="nav.contact">Kontakt</a>
       </div>
     </nav>
   </header>
@@ -112,7 +112,7 @@
     <!-- Full Gallery Archive -->
     <section class="section section-gallery section-gallery--full" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
-        <a href="index.html" class="back-link mono" data-i18n="gallery.backHome">← Späť na úvodnú stránku</a>
+        <a href="index.html" class="back-link mono" data-internal-link data-i18n="gallery.backHome">← Späť na úvodnú stránku</a>
 
         <div class="section-head">
           <div class="section-head-main">
@@ -194,184 +194,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Knife Detail Modal -->
-  <div class="modal-backdrop" id="knife-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-dialog">
-      <div class="modal-topbar">
-        <div class="modal-topbar-left">
-          <span class="modal-number mono" id="modal-number"></span>
-          <span class="status-pill" id="modal-status-pill" hidden></span>
-        </div>
-        <div class="modal-topbar-right">
-          <div class="modal-knife-nav">
-            <button type="button" class="icon-btn" id="modal-prev-knife" aria-label="Predchádzajúci nôž" title="Predchádzajúci nôž">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button type="button" class="icon-btn" id="modal-next-knife" aria-label="Ďalší nôž" title="Ďalší nôž">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-          </div>
-          <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Zavrieť detail">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="modal-body">
-        <!-- Photo viewer -->
-        <div class="modal-viewer">
-          <div class="viewer-stage" id="viewer-stage">
-            <img id="viewer-img" src="" alt="" class="viewer-img">
-            <button type="button" class="viewer-arrow viewer-prev" id="viewer-prev" aria-label="Predchádzajúca fotka">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button type="button" class="viewer-arrow viewer-next" id="viewer-next" aria-label="Ďalšia fotka">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-            <div class="viewer-hud">
-              <span class="viewer-counter mono" id="viewer-counter">1 / 1</span>
-              <button type="button" class="viewer-expand" id="viewer-expand" aria-label="Zobraziť fotku na celú obrazovku">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-                </svg>
-                <span data-i18n="modal.fullscreen">Celá obrazovka</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="viewer-thumbs" id="viewer-thumbs" role="list" aria-label="Náhľady fotografií">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Knife details & specs -->
-        <div class="modal-info">
-          <div class="modal-meta mono" id="modal-meta"></div>
-          <h3 class="modal-title" id="modal-title"></h3>
-          <p class="modal-price mono" id="modal-price" hidden></p>
-          <p class="modal-description" id="modal-description"></p>
-
-          <div class="modal-specs-wrap" id="modal-specs-wrap">
-            <h4 class="specs-heading mono" data-i18n="modal.specsHeading">Technické parametre</h4>
-            <dl class="specs-list" id="modal-specs"></dl>
-          </div>
-
-          <div class="modal-actions">
-            <button type="button" id="modal-inquire-btn" class="btn btn-primary" hidden data-i18n="modal.inquire">Mám záujem o tento nôž</button>
-            <button type="button" id="modal-copy-link" class="btn btn-secondary btn-sm" data-i18n="modal.copyLink">Kopírovať odkaz</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Inquiry Contact Modal -->
-  <div class="modal-backdrop modal-backdrop--inquiry" id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title" hidden>
-    <div class="modal-dialog inquiry-dialog">
-      <div class="modal-topbar">
-        <div class="modal-topbar-left">
-          <h3 class="inquiry-heading" id="inquiry-title" data-i18n="inquiry.title">Nezáväzný dopyt</h3>
-        </div>
-        <div class="modal-topbar-right">
-          <button type="button" class="icon-btn modal-close" id="inquiry-close" data-i18n-aria="a11y.close" aria-label="Zavrieť">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="inquiry-body">
-        <div class="inquiry-knife-preview" id="inquiry-knife-preview" hidden>
-          <img id="inquiry-knife-img" src="" alt="" class="inquiry-knife-thumb">
-          <div class="inquiry-knife-meta">
-            <span class="inquiry-knife-num mono" id="inquiry-knife-num"></span>
-            <strong class="inquiry-knife-name" id="inquiry-knife-name"></strong>
-          </div>
-          <span class="inquiry-knife-price mono" id="inquiry-knife-price" hidden></span>
-        </div>
-
-        <form id="inquiry-form" class="inquiry-form" novalidate>
-          <input type="checkbox" name="botcheck" id="inq-botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="inquiry-row">
-            <div class="inquiry-field">
-              <label for="inq-name">
-                <span data-i18n="inquiry.nameLabel">Vaše meno</span>
-                <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input type="text" id="inq-name" name="name" required autocomplete="name" data-i18n-placeholder="inquiry.namePlaceholder" placeholder="napr. Ján Novák">
-            </div>
-
-            <div class="inquiry-field">
-              <label for="inq-email">
-                <span data-i18n="inquiry.emailLabel">Váš e-mail</span>
-                <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input type="email" id="inq-email" name="email" required autocomplete="email" data-i18n-placeholder="inquiry.emailPlaceholder" placeholder="vas@email.sk">
-            </div>
-          </div>
-
-          <div class="inquiry-field">
-            <label for="inq-phone">
-              <span data-i18n="inquiry.phoneLabel">Telefón</span>
-              <span class="inquiry-optional" data-i18n="inquiry.optional">(voliteľné)</span>
-            </label>
-            <input type="tel" id="inq-phone" name="phone" autocomplete="tel" data-i18n-placeholder="inquiry.phonePlaceholder" placeholder="+421 900 000 000">
-          </div>
-
-          <div class="inquiry-field">
-            <label for="inq-message">
-              <span data-i18n="inquiry.messageLabel">Správa</span>
-              <span class="req" aria-hidden="true">*</span>
-            </label>
-            <textarea id="inq-message" name="message" rows="4" required data-i18n-placeholder="inquiry.messagePlaceholder" placeholder="Napíšte mi svoju otázku alebo záujem o nôž…"></textarea>
-          </div>
-
-          <div class="inquiry-alert" id="inquiry-alert" role="alert" hidden></div>
-
-          <div class="inquiry-actions">
-            <button type="submit" id="inq-submit" class="btn btn-primary" data-i18n="inquiry.submit">Odoslať správu</button>
-            <button type="button" id="inq-cancel" class="btn btn-ghost" data-i18n="inquiry.cancel">Zrušiť</button>
-          </div>
-        </form>
-
-        <div class="inquiry-success" id="inquiry-success" hidden>
-          <div class="inquiry-success-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 6L9 17l-5-5"></path>
-            </svg>
-          </div>
-          <h4 id="inquiry-success-title" data-i18n="inquiry.successTitle">Správa bola odoslaná</h4>
-          <p id="inquiry-success-text" data-i18n="inquiry.successText">Ďakujem za záujem. Vaša správa prišla na môj e-mail a ozvem sa vám čo najskôr.</p>
-          <button type="button" id="inquiry-success-close" class="btn btn-primary btn-sm" data-i18n="inquiry.closeBtn">Zavrieť</button>
-        </div>
-
-        <p class="inquiry-fallback" id="inquiry-fallback">
-          <span data-i18n="inquiry.directPrefix">Alebo mi napíšte priamo na</span>
-          <a href="mailto:maros.janovic@gmail.com" id="inquiry-mailto-link" class="inquiry-fallback-link">maros.janovic@gmail.com</a>
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fullscreen Lightbox Overlay -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Náhľad fotografie na celú obrazovku" hidden>
-    <div class="lightbox-topbar">
-      <span class="lightbox-caption mono" id="lightbox-caption"></span>
-      <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Zavrieť celú obrazovku">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="lightbox-stage" id="lightbox-stage">
-      <img id="lightbox-img" src="" alt="" class="lightbox-img">
-      <button type="button" class="viewer-arrow viewer-prev" id="lightbox-prev" aria-label="Predchádzajúca fotka">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button type="button" class="viewer-arrow viewer-next" id="lightbox-next" aria-label="Ďalšia fotka">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-  </div>
 
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>

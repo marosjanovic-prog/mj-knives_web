@@ -5,6 +5,8 @@ window.MJ_I18N = {
     meta: {
       title: "Nože Janovič — Ručne vyrábané nože",
       galleryTitle: "Vyrobené nože — Nože Janovič",
+      knifeTitle: "Detail noža — Nože Janovič",
+      brandSuffix: "Nože Janovič",
       description:
         "Portfólio ručne vyrábaných nožov Maroša Janoviča (Nože Janovič). Outdoor, bushcraft, fínky, EDC a kuchynské nože od roku 2015."
     },
@@ -111,6 +113,17 @@ window.MJ_I18N = {
         sheath: "Puzdro"
       }
     },
+    detail: {
+      backToGallery: "← Späť do galérie",
+      backToAvailable: "← Späť na aktuálne nože",
+      backToHome: "← Späť na úvodnú stránku",
+      prevKnife: "← Novší nôž",
+      nextKnife: "Starší nôž →",
+      notFoundTitle: "Nôž sa nenašiel",
+      notFoundText: "Požadovaný nôž v katalógu neexistuje alebo bol odkaz neúplný.",
+      openGallery: "Otvoriť galériu",
+      goHome: "Úvodná stránka"
+    },
     about: {
       title: "O mne",
       subtitle: "Hobby dielňa, poctivé materiály a radosť z remesla.",
@@ -186,6 +199,8 @@ window.MJ_I18N = {
     meta: {
       title: "Janovic knives — Handmade Knives",
       galleryTitle: "Made Knives Gallery — Janovic knives",
+      knifeTitle: "Knife Detail — Janovic knives",
+      brandSuffix: "Janovic knives",
       description:
         "Portfolio of handmade knives by Maroš Janovič (Janovic knives). Outdoor, bushcraft, puukko, EDC, and camp kitchen knives crafted since 2015."
     },
@@ -291,6 +306,17 @@ window.MJ_I18N = {
         hardware: "Hardware / Pins",
         sheath: "Sheath"
       }
+    },
+    detail: {
+      backToGallery: "← Back to gallery",
+      backToAvailable: "← Back to available knives",
+      backToHome: "← Back to homepage",
+      prevKnife: "← Newer knife",
+      nextKnife: "Older knife →",
+      notFoundTitle: "Knife not found",
+      notFoundText: "The requested knife could not be found in the catalog or the link is incomplete.",
+      openGallery: "Open gallery",
+      goHome: "Homepage"
     },
     about: {
       title: "About",
