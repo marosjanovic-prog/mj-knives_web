@@ -2,7 +2,7 @@
   "meta": {
     "brand": "mj knives",
     "author": "Maroš Janovič",
-    "generated_at": "2026-12-18T21:25:37",
+    "generated_at": "2026-12-21T13:57:35",
     "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&t=32582",
     "total_knives": 103,
     "languages": [
@@ -7463,6 +7463,7 @@
       "category": "outdoor",
       "date": "2026-05-25",
       "status": "sold",
+      "price_eur": null,
       "specs": {
         "steel": "D2",
         "hardness_hrc": null,
@@ -7518,11 +7519,11 @@
       "source_post_id": 1331413,
       "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1331413#1331413",
       "cover": "images/covers/105_thumb.webp",
-      "swatch": "images/swatches/105.jpg",
       "cover_size": [
         720,
         480
-      ]
+      ],
+      "swatch": "images/swatches/105.jpg"
     },
     {
       "id": "106",
