@@ -40,7 +40,7 @@ Na celú správu obsahu stačia v priečinku `C:\mj-knives_web\` **dva dvojkliky
 | **5 panoramatických fotiek** v úvodnom caruseli | `index.html` (časť `id="hero-slides"`) | Zmeň cesty `images/knives/XXX/01.webp` na vybrané fotky. |
 | **Portrét autora** v sekcii O mne | `assets/maros-janovic.webp` | Nahraď súbor pod rovnakým názvom. |
 | **Náhľadový obrázok** pri zdieľaní na Facebooku / WhatsAppe | `assets/og-cover.jpg` | JPEG `1600×700`; po zmene obnov cache cez [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). |
-| **E-mail, Facebook, Instagram** | `index.html`, `galeria.html`, `js/app.js` | Pri zmene e-mailu treba vygenerovať aj nový kľúč vo Web3Forms (viď nižšie). |
+| **E-mail, Facebook, Instagram** | `index.html`, `galeria.html`, `noz.html`, `js/app.js` | Pri zmene e-mailu treba vygenerovať aj nový kľúč vo Web3Forms (viď nižšie). |
 
 Po akejkoľvek ručnej úprave súborov stačí znova otestovať cez **`_SPRAVA-NOZOV.bat`** (*Náhľad webu ↗*) a zverejniť cez **`publikovat-web.bat`**.
 
@@ -91,6 +91,7 @@ Celý web, všetky fotky nožov aj nástroje na správu sú zálohované na GitH
 
 - **Po `publikovat-web.bat` ešte nevidím zmenu na `janovicknives.com`:**
   - Počkaj 1–2 minúty (GitHub Pages nasadzuje zmeny na pozadí) a obnov stránku natvrdo skratkou **`Ctrl + F5`**.
+  - **Na mobile** si prehliadače často držia staršiu verziu v pamäti (GitHub Pages posiela cache **`max-age=600` = 10 minút**) — na okamžité overenie otvor web v **súkromnom/inkognito okne** alebo skontroluj zmenu po uplynutí 10 minút.
   - Priebeh nasadenia môžeš skontrolovať na GitHube v záložke **Actions** (zelená fajka = nasadené).
 - **`publikovat-web.bat` hlási chybu pri `git push` (odmietnuté nahrávanie):**
   - Znamená to, že na GitHube vznikla zmena priamo cez web (napr. úprava nastavení Pages). Otvor PowerShell v `C:\mj-knives_web` a spusti:
