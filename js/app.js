@@ -6,8 +6,7 @@
   const CONTACT_EMAIL = "maros.janovic@gmail.com";
   const CONTACT_FB = "https://www.facebook.com/nozejanovic";
   const CONTACT_IG = "https://www.instagram.com/janovic.knives/";
-  const HOME_GALLERY_LIMIT = 9;
-  const PAGE_SIZE = 24;
+  const HOME_GALLERY_LIMIT = 6;
   const PAGE_TYPE = (document.body && document.body.dataset.page) || "home";
 
   // Web3Forms (https://web3forms.com/) — verejný access_key pre maros.janovic@gmail.com
@@ -22,19 +21,13 @@
   const SK_COUNTRIES = new Set(["SK", "CZ"]);
   const HERO_INTERVAL_MS = 5500;
 
-  const SPEC_ORDER = [
-    "steel",
-    "hardness_hrc",
-    "construction",
-    "blade_finish",
-    "grind",
-    "blade_thickness_mm",
-    "overall_length_cm",
-    "blade_length_cm",
-    "weight_g",
-    "handle",
-    "hardware",
-    "sheath"
+  // 5 user-selected hero knives: 103, 101, 99, 67, 77
+  const HERO_SLIDES_META = [
+    { id: "103", fallbackCaption: "#103 · Sleipner" },
+    { id: "101", fallbackCaption: "#101 Kiritsuke · Elmax" },
+    { id: "099", fallbackCaption: "#99 · Elmax" },
+    { id: "067", fallbackCaption: "#67 · D2" },
+    { id: "077", fallbackCaption: "#77 · Elmax" }
   ];
 
   const state = {
@@ -48,9 +41,9 @@
     steel: "all",
     sort: "newest",
     query: "",
-    visibleCount: PAGE_SIZE,
     activeKnifeId: null,
     activePhotoIndex: 0,
+    activeStageMode: "photo", // "photo" | "dims"
     detailFrom: "",
     lightboxOpen: false,
     inquiryOpen: false,
@@ -159,6 +152,12 @@
     return state.lang === "sk" ? `${formatted}\u00A0€` : `€${formatted}`;
   }
 
+  function renderPriceHtml(knife) {
+    const price = formatPrice(knife);
+    if (!price) return "";
+    return `<span class="price-label">${escapeHtml(t("available.priceLabel"))}</span>${escapeHtml(price)}`;
+  }
+
   function buildInquiryHref(knife, customMessage = "") {
     if (!knife) {
       const subject = encodeURIComponent(t("inquiry.generalSubject"));
@@ -226,6 +225,58 @@
     });
   }
 
+  /* ---------- Blueprint Dimensions Renderer (podklady/koty.js) ---------- */
+
+  function renderDims(d, { hideLabels = false } = {}) {
+    const [w, h] = d.size;
+    const [bx, by] = d.butt;
+    const [tx, ty] = d.tip;
+    const deg = d.angle ?? (Math.atan2(ty - by, tx - bx) * 180) / Math.PI;
+    const a = (deg * Math.PI) / 180;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const rot = (x, y) => [x * c + y * s, -x * s + y * c];
+    const [u0, v0] = rot(bx, by);
+    const [u1, v1] = rot(tx, ty);
+    const ub = u1 - ((u1 - u0) * d.blade) / d.total;
+    const cm = (n) => `${String(n).replace(".", state.lang === "en" ? "." : ",")} cm`;
+    const line = (x1, y1, x2, y2, k = "") =>
+      `<line${k ? ` class="${k}"` : ""} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    const dim = (from, to, v, text, tyPos) =>
+      line(from, v, to, v) +
+      `<path d="M${from + 14} ${v - 7}l-14 7 14 7M${to - 14} ${v - 7}l14 7-14 7"/>` +
+      `<text x="${(from + to) / 2}" y="${tyPos}">${escapeHtml(text)}</text>`;
+
+    const T = d.topLine;
+    const B = d.bottomLine;
+    const altText = localized(d.alt);
+    const labelsHtml = hideLabels
+      ? ""
+      : (d.labels || [])
+          .map(
+            (l) =>
+              `<g class="label"><circle cx="${l.at[0]}" cy="${l.at[1]}" r="5"/><path d="${l.path}"/><text x="${l.text[0]}" y="${l.text[1]}">${escapeHtml(localized(l.label))}</text></g>`
+          )
+          .join("");
+
+    return `
+      <div class="dims${hideLabels ? " dims--compact" : ""}">
+        <img src="${escapeHtml(d.src)}" width="${w}" height="${h}" alt="${escapeHtml(altText)}">
+        <svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
+          <g transform="rotate(${deg})">
+            ${dim(ub, u1, T, cm(d.blade), T - 18)}
+            ${line(ub, T - 18, ub, T + 75, "ext")}
+            ${line(u1, T - 18, u1, v1 - 11, "ext")}
+            ${dim(u0, u1, B, cm(d.total), B + 44)}
+            ${line(u0, v0 + 58, u0, B + 18, "ext")}
+            ${line(u1, v1 + 11, u1, B + 18, "ext")}
+          </g>
+          ${labelsHtml}
+        </svg>
+      </div>
+    `;
+  }
+
   /* ---------- Language Handling (SK/CZ -> SK, others -> EN) ---------- */
 
   function detectLocalLangEstimate() {
@@ -238,9 +289,10 @@
       // ignore Intl restrictions
     }
 
-    const langs = Array.isArray(navigator.languages) && navigator.languages.length
-      ? navigator.languages
-      : [navigator.language || ""];
+    const langs =
+      Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ""];
     for (const entry of langs) {
       const parts = String(entry || "").toLowerCase().split(/[-_]/);
       const langCode = parts[0];
@@ -381,11 +433,13 @@
       if (typeof val === "string") el.setAttribute("alt", val);
     });
 
+    updateHeroCaption();
+
     if (state.knives.length > 0) {
       renderStats();
       renderAvailable();
       renderFilterOptions();
-      applyFiltersAndRender(false, false);
+      applyFiltersAndRender(false);
       if (PAGE_TYPE === "knife") {
         renderKnifeDetailPage();
       }
@@ -397,11 +451,31 @@
 
   /* ---------- Hero Carousel ---------- */
 
+  function getHeroCaptionForIndex(idx) {
+    const meta = HERO_SLIDES_META[idx];
+    if (!meta) return "";
+    const knife = state.knivesById.get(meta.id);
+    if (!knife) return meta.fallbackCaption;
+    const title = getGalleryCardTitle(knife);
+    const steel = knife.specs && knife.specs.steel;
+    return steel ? `${title} · ${steel}` : title;
+  }
+
+  function updateHeroCaption() {
+    const capEl = $("#hero-caption");
+    if (capEl) {
+      capEl.textContent = getHeroCaptionForIndex(state.heroIndex);
+    }
+    $$("#hero-dots .hero-thumb").forEach((btn, i) => {
+      btn.setAttribute("aria-label", getHeroCaptionForIndex(i));
+    });
+  }
+
   function initHeroCarousel() {
     const carousel = $("#hero-carousel");
     if (!carousel) return;
     const slides = $$("#hero-slides .hero-slide");
-    const dots = $$("#hero-dots .hero-dot");
+    const thumbs = $$("#hero-dots .hero-thumb");
     if (slides.length <= 1) return;
 
     const prefersReduced =
@@ -414,11 +488,12 @@
       slides.forEach((img, i) => {
         img.classList.toggle("is-active", i === state.heroIndex);
       });
-      dots.forEach((dot, i) => {
+      thumbs.forEach((btn, i) => {
         const active = i === state.heroIndex;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
       });
+      updateHeroCaption();
     };
 
     const stopTimer = () => {
@@ -436,9 +511,9 @@
       }, HERO_INTERVAL_MS);
     };
 
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const targetIdx = parseInt(dot.dataset.heroIndex, 10);
+    thumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetIdx = parseInt(btn.dataset.heroIndex, 10);
         if (!Number.isNaN(targetIdx)) {
           showSlide(targetIdx);
           startTimer();
@@ -480,7 +555,6 @@
       }
     );
 
-    // Jemne prednačítať zvyšné slidy po načítaní stránky pre plynulý crossfade
     window.addEventListener(
       "load",
       () => {
@@ -505,28 +579,93 @@
     const soldCount = getGalleryKnives().length;
     const availableCount = state.knives.filter((k) => k.status === "available").length;
 
-    const fullGalleryCount = $("#open-full-gallery-count");
-    if (fullGalleryCount) fullGalleryCount.textContent = String(soldCount);
+    const fullGalleryLabel = $("#open-full-gallery-label");
+    if (fullGalleryLabel) {
+      fullGalleryLabel.textContent = t("gallery.showAllKnives")(soldCount);
+    }
 
-    ["#nav-available-count", "#mobile-available-count", "#hero-available-count"].forEach(
-      (sel) => {
-        const el = $(sel);
-        if (!el) return;
-        if (availableCount > 0) {
-          el.textContent = String(availableCount);
-          el.hidden = false;
-        } else {
-          el.hidden = true;
-        }
+    ["#nav-available-count", "#mobile-available-count", "#hero-available-count"].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      if (availableCount > 0) {
+        el.textContent = String(availableCount);
+        el.hidden = false;
+      } else {
+        el.hidden = true;
       }
-    );
+    });
   }
 
-  /* ---------- Available Section ---------- */
+  /* ---------- Shared Knife Card ---------- */
+
+  function renderKnifeCard(knife, fromContext) {
+    const cardTitle = getGalleryCardTitle(knife);
+    const thumb = knife.cover || (knife.images[0] ? knife.images[0].thumb : "");
+    const year = String(knife.date || "").slice(0, 4);
+    const handle = formatSpecValue("handle", knife.specs && knife.specs.handle);
+    const steel = knife.specs && knife.specs.steel;
+    const length = formatSpecValue("overall_length_cm", knife.specs && knife.specs.overall_length_cm);
+    const photoCount = knife.images ? knife.images.length : 0;
+    const detailHref = buildKnifeUrl(knife.id, fromContext);
+    const hasSwatch = Boolean(knife.swatch);
+    const isLight = Boolean(knife.light_bg);
+    const sizeAttrs =
+      Array.isArray(knife.cover_size) && knife.cover_size.length === 2
+        ? ` width="${knife.cover_size[0]}" height="${knife.cover_size[1]}"`
+        : "";
+
+    let metaHtml = "";
+    if (steel && handle) {
+      metaHtml = `<span class="card-steel">${escapeHtml(steel)}</span>, ${escapeHtml(handle)}`;
+    } else if (steel) {
+      metaHtml = `<span class="card-steel">${escapeHtml(steel)}</span>`;
+    } else if (handle) {
+      metaHtml = escapeHtml(handle);
+    }
+
+    return `
+      <a href="${escapeHtml(detailHref)}" class="knife-card">
+        <span class="shot${isLight ? " is-light" : ""}">
+          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(cardTitle)}"${sizeAttrs} loading="lazy" decoding="async">
+          ${
+            photoCount > 1
+              ? `<span class="card-photos" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                  ${photoCount}
+                </span>`
+              : ""
+          }
+        </span>
+        <div class="card-info${hasSwatch ? "" : " no-swatch"}">
+          ${hasSwatch ? `<img src="${escapeHtml(knife.swatch)}" alt="" class="swatch" width="44" height="44" loading="lazy" decoding="async">` : ""}
+          <h3 class="card-title">${escapeHtml(cardTitle)}</h3>
+          <span class="card-year">${escapeHtml(year)}</span>
+          <span class="card-meta">${metaHtml}</span>
+          <span class="card-length">${escapeHtml(length)}</span>
+        </div>
+      </a>
+    `;
+  }
+
+  /* ---------- Section 01: Available Knives ---------- */
+
+  function buildMaterialsSummary(knife) {
+    const parts = [];
+    const steel = knife.specs && knife.specs.steel;
+    const thick = formatSpecValue("blade_thickness_mm", knife.specs && knife.specs.blade_thickness_mm);
+    if (steel && thick) parts.push(`${steel} ${thick}`);
+    else if (steel) parts.push(steel);
+    const handle = formatSpecValue("handle", knife.specs && knife.specs.handle);
+    if (handle) parts.push(handle.charAt(0).toLowerCase() + handle.slice(1));
+    const sheath = formatSpecValue("sheath", knife.specs && knife.specs.sheath);
+    if (sheath) parts.push(sheath.charAt(0).toLowerCase() + sheath.slice(1));
+    return parts.join(" · ");
+  }
 
   function renderAvailable() {
     const container = $("#available-container");
     if (!container) return;
+
     const available = state.knives
       .filter((k) => k.status === "available")
       .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
@@ -537,75 +676,77 @@
           <h3>${escapeHtml(t("available.emptyTitle"))}</h3>
           <p>${escapeHtml(t("available.emptyText"))}</p>
           <div class="available-empty-links">
-            <button type="button" class="btn btn-primary btn-sm" data-inquire-knife="">${escapeHtml(t("available.emptyEmail"))}</button>
-            <a href="${CONTACT_FB}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Facebook</a>
-            <a href="${CONTACT_IG}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Instagram</a>
+            <a href="${escapeHtml(withOptionalLang("galeria.html"))}" class="btn btn-primary" data-gallery-link>${escapeHtml(t("available.emptyGallery"))}</a>
+            <button type="button" class="btn btn-secondary" data-inquire-knife="">${escapeHtml(t("available.emptyEmail"))}</button>
           </div>
         </div>
       `;
       return;
     }
 
-    const renderCard = (knife, featured) => {
-      const label = formatNumberLabel(knife);
-      const title = getKnifeTitle(knife);
-      const price = formatPrice(knife);
-      const desc = localized(knife.description);
-      const photo = knife.images[0] ? (featured ? knife.images[0].full : knife.images[0].thumb) : "";
-      const photoCount = knife.images.length;
-      const specKeys = ["steel", "overall_length_cm", "blade_length_cm", "blade_thickness_mm", "handle", "sheath"];
-      const specsHtml = specKeys
-        .map((key) => {
-          const formatted = formatSpecValue(key, knife.specs && knife.specs[key]);
-          if (!formatted) return "";
-          return `
-            <div class="available-spec">
-              <dt>${escapeHtml(t(`modal.specs.${key}`))}</dt>
-              <dd>${escapeHtml(formatted)}</dd>
-            </div>
+    const itemsHtml = available
+      .map((knife) => {
+        const label = formatNumberLabel(knife);
+        const title = getKnifeTitle(knife);
+        const desc = localized(knife.description);
+        const priceHtml = renderPriceHtml(knife);
+        const photoCount = knife.images ? knife.images.length : 0;
+        const detailHref = buildKnifeUrl(knife.id, "available");
+        const hasDims = Boolean(knife.dims);
+
+        let visualHtml = "";
+        if (hasDims) {
+          const matLine = buildMaterialsSummary(knife);
+          visualHtml = `
+            <a href="${escapeHtml(detailHref)}" class="available-media-link" aria-label="${escapeHtml(`${label} — ${title}`)}">
+              ${renderDims(knife.dims)}
+            </a>
+            ${matLine ? `<p class="available-materials-mobile">${escapeHtml(matLine)}</p>` : ""}
           `;
-        })
-        .filter(Boolean)
-        .slice(0, featured ? 6 : 4)
-        .join("");
+        } else {
+          const photo = knife.images[0] ? knife.images[0].full : "";
+          const dimParts = [
+            knife.specs && knife.specs.overall_length_cm
+              ? `${t("detail.dimOverall")} ${formatSpecValue("overall_length_cm", knife.specs.overall_length_cm)}`
+              : "",
+            knife.specs && knife.specs.blade_length_cm
+              ? `${t("detail.dimBlade")} ${formatSpecValue("blade_length_cm", knife.specs.blade_length_cm)}`
+              : "",
+            knife.specs && knife.specs.blade_thickness_mm
+              ? `${t("detail.dimThickness")} ${formatSpecValue("blade_thickness_mm", knife.specs.blade_thickness_mm)}`
+              : ""
+          ].filter(Boolean);
+          visualHtml = `
+            <a href="${escapeHtml(detailHref)}" class="available-media-link available-plain-photo" aria-label="${escapeHtml(`${label} — ${title}`)}">
+              <img src="${escapeHtml(photo)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy">
+            </a>
+            ${dimParts.length ? `<p class="available-dims-fallback">${escapeHtml(dimParts.join(" · "))}</p>` : ""}
+          `;
+        }
 
-      const cardClass = featured ? "available-featured" : "available-card";
-      const detailHref = buildKnifeUrl(knife.id, "available");
-
-      return `
-        <article class="${cardClass}">
-          <a href="${escapeHtml(detailHref)}" class="available-media-btn" aria-label="${escapeHtml(title)}">
-            ${featured ? '<span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span><span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span>' : ""}
-            <img src="${escapeHtml(photo)}" alt="${escapeHtml(`${label} — ${title}`)}" loading="lazy">
-            <span class="available-photo-badge">${escapeHtml(t("available.photosCount")(photoCount))}</span>
-          </a>
-          <div class="available-content">
-            <div>
-              <div class="available-top">
-                <span class="status-pill">${escapeHtml(t("available.badge"))}</span>
-                <span class="available-num mono">${escapeHtml(label)} · ${escapeHtml(getCategoryLabel(knife.category))}</span>
-              </div>
-              <div class="available-heading-row">
+        return `
+          <article class="available-item">
+            ${visualHtml}
+            <div class="available-info">
+              <div>
+                <span class="status-line">${escapeHtml(`${t("available.badge")} · ${label} · ${getCategoryLabel(knife.category)}`)}</span>
                 <h3 class="available-title">${escapeHtml(title)}</h3>
-                ${price ? `<span class="available-price mono" aria-label="${escapeHtml(`${t("available.priceLabel")}: ${price}`)}">${escapeHtml(price)}</span>` : ""}
+                ${desc ? `<p class="available-desc">${escapeHtml(desc)}</p>` : ""}
               </div>
-              ${desc ? `<p class="available-desc">${escapeHtml(desc)}</p>` : ""}
-              ${specsHtml ? `<dl class="available-specs">${specsHtml}</dl>` : ""}
+              <div class="available-buy">
+                ${priceHtml ? `<div class="price-display">${priceHtml}</div>` : ""}
+                <div class="available-actions">
+                  <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
+                  <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
+                </div>
+              </div>
             </div>
-            <div class="available-actions">
-              <button type="button" class="btn btn-primary" data-inquire-knife="${escapeHtml(knife.id)}">${escapeHtml(t("available.inquire"))}</button>
-              <a href="${escapeHtml(detailHref)}" class="btn btn-secondary">${escapeHtml(t("available.detailsBtn"))} (${photoCount})</a>
-            </div>
-          </div>
-        </article>
-      `;
-    };
+          </article>
+        `;
+      })
+      .join("");
 
-    if (available.length === 1) {
-      container.innerHTML = renderCard(available[0], true);
-    } else {
-      container.innerHTML = `<div class="available-grid">${available.map((k) => renderCard(k, false)).join("")}</div>`;
-    }
+    container.innerHTML = `<div class="available-list">${itemsHtml}</div>`;
   }
 
   /* ---------- Filters & Gallery ---------- */
@@ -617,7 +758,6 @@
 
     const galleryKnives = getGalleryKnives();
 
-    // Category counts
     const catCounts = new Map();
     galleryKnives.forEach((k) => {
       catCounts.set(k.category, (catCounts.get(k.category) || 0) + 1);
@@ -651,7 +791,6 @@
       )
       .join("");
 
-    // Steel options
     const steelCounts = new Map();
     galleryKnives.forEach((k) => {
       const s = k.specs && k.specs.steel;
@@ -758,11 +897,7 @@
     }
   }
 
-  function applyFiltersAndRender(resetPagination = true, syncUrl = true) {
-    if (resetPagination) {
-      state.visibleCount = PAGE_SIZE;
-    }
-
+  function applyFiltersAndRender(syncUrl = true) {
     computeFilteredKnives();
 
     if (syncUrl) {
@@ -790,15 +925,12 @@
     const counter = $("#gallery-counter");
     const isHome = PAGE_TYPE === "home";
 
+    const allGalleryTotal = getGalleryKnives().length;
     const total = state.filteredKnives.length;
-    const shownList = isHome
-      ? state.filteredKnives.slice(0, HOME_GALLERY_LIMIT)
-      : state.filteredKnives;
-    const shown = shownList.length;
 
     if (counter) {
       if (!isHome && total > 0) {
-        counter.textContent = t("gallery.counter")(shown, total);
+        counter.textContent = t("gallery.counter")(total, allGalleryTotal);
       } else {
         counter.textContent = "";
       }
@@ -813,81 +945,63 @@
 
     if (emptyEl) emptyEl.hidden = true;
 
-    if (!isHome) {
-      try {
-        sessionStorage.setItem(
-          "mj_gallery_pool",
-          JSON.stringify(state.filteredKnives.map((k) => k.id))
-        );
-        sessionStorage.setItem(
-          "mj_gallery_return_url",
-          window.location.pathname + window.location.search
-        );
-      } catch (_) {
-        // ignore
-      }
-    }
-
-    grid.innerHTML = shownList
-      .map((knife) => {
-        const cardTitle = getGalleryCardTitle(knife);
-        const thumb = knife.cover || (knife.images[0] ? knife.images[0].thumb : "");
-        const year = String(knife.date || "").slice(0, 4);
-        const handle = formatSpecValue("handle", knife.specs && knife.specs.handle);
-        const steel = knife.specs && knife.specs.steel;
-        const length = formatSpecValue("overall_length_cm", knife.specs && knife.specs.overall_length_cm);
-        const isAvailable = knife.status === "available";
-        const price = formatPrice(knife);
-        const badgeText = price ? `${t("available.badge")} · ${price}` : t("available.badge");
-        const photoCount = knife.images.length;
-        const detailHref = buildKnifeUrl(knife.id, isHome ? "home" : "gallery");
-
-        let subtitleHtml = "";
-        if (steel && handle) {
-          subtitleHtml = `<span class="meta-steel">${escapeHtml(steel)}</span>, ${escapeHtml(handle)}`;
-        } else if (steel) {
-          subtitleHtml = `<span class="meta-steel">${escapeHtml(steel)}</span>`;
-        } else if (handle) {
-          subtitleHtml = escapeHtml(handle);
-        }
-
-        return `
-          <a href="${escapeHtml(detailHref)}" class="knife-card">
-            <div class="knife-card-media">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(cardTitle)}" class="knife-card-img" loading="lazy" decoding="async">
-              ${isAvailable ? `<span class="status-pill knife-card-status">${escapeHtml(badgeText)}</span>` : ""}
-              ${
-                photoCount > 1
-                  ? `<span class="knife-card-photos" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-                      ${photoCount}
-                    </span>`
-                  : ""
-              }
-            </div>
-            <div class="knife-card-body">
-              <div class="knife-card-top">
-                <h3 class="knife-card-title">${escapeHtml(cardTitle)}</h3>
-                ${year ? `<span class="knife-card-year">${escapeHtml(year)}</span>` : ""}
-              </div>
-              ${subtitleHtml ? `<p class="knife-card-meta">${subtitleHtml}</p>` : ""}
-              <div class="knife-card-tags">
-                ${length ? `<span class="tag tag-muted">${escapeHtml(length)}</span>` : ""}
-                <span class="tag tag-muted">${escapeHtml(getCategoryLabel(knife.category))}</span>
-              </div>
-            </div>
-          </a>
-        `;
-      })
-      .join("");
-
-    if (moreWrap) {
-      if (isHome) {
+    if (isHome) {
+      const shownList = state.filteredKnives.slice(0, HOME_GALLERY_LIMIT);
+      grid.innerHTML = shownList.map((k) => renderKnifeCard(k, "home")).join("");
+      if (moreWrap) {
         moreWrap.hidden = total <= HOME_GALLERY_LIMIT;
-      } else {
-        moreWrap.hidden = true;
       }
+      return;
     }
+
+    // Full gallery page: persist navigation pool + return URL
+    try {
+      sessionStorage.setItem(
+        "mj_gallery_pool",
+        JSON.stringify(state.filteredKnives.map((k) => k.id))
+      );
+      sessionStorage.setItem(
+        "mj_gallery_return_url",
+        window.location.pathname + window.location.search
+      );
+    } catch (_) {
+      // ignore
+    }
+
+    const groupByYear = state.sort === "newest" || state.sort === "oldest";
+    if (!groupByYear) {
+      grid.innerHTML = `<div class="gallery-grid">${state.filteredKnives.map((k) => renderKnifeCard(k, "gallery")).join("")}</div>`;
+      return;
+    }
+
+    // Group dynamically by year in current sorted order
+    const yearGroups = [];
+    const seenYears = new Map();
+    state.filteredKnives.forEach((knife) => {
+      const year = String(knife.date || "").slice(0, 4) || "—";
+      if (!seenYears.has(year)) {
+        const group = { year, items: [] };
+        seenYears.set(year, group);
+        yearGroups.push(group);
+      }
+      seenYears.get(year).items.push(knife);
+    });
+
+    grid.innerHTML = yearGroups
+      .map(
+        (grp) => `
+          <div class="year-group">
+            <h2 class="year-heading">
+              <span>${escapeHtml(grp.year)}</span>
+              <span class="section-divider" aria-hidden="true"></span>
+            </h2>
+            <div class="gallery-grid">
+              ${grp.items.map((k) => renderKnifeCard(k, "gallery")).join("")}
+            </div>
+          </div>
+        `
+      )
+      .join("");
   }
 
   /* ---------- Knife Detail Page (noz.html) & Lightbox ---------- */
@@ -927,9 +1041,7 @@
         // ignore
       }
     }
-    return getGalleryKnives().sort(
-      (a, b) => b.number - a.number || b.id.localeCompare(a.id)
-    );
+    return getGalleryKnives().sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
   }
 
   function resolveDetailBackTarget(knife) {
@@ -980,6 +1092,91 @@
     return hashMatch ? hashMatch[1] : "";
   }
 
+  function pickRelatedKnives(currentKnife) {
+    const candidates = state.knives
+      .filter((k) => k.id !== currentKnife.id)
+      .sort((a, b) => b.number - a.number || b.id.localeCompare(a.id));
+
+    const sameCat = candidates.filter((k) => k.category === currentKnife.category);
+    const otherCat = candidates.filter((k) => k.category !== currentKnife.category);
+    return [...sameCat, ...otherCat].slice(0, 3);
+  }
+
+  function renderDetailMaterials(knife) {
+    const specs = knife.specs || {};
+    const rows = [];
+
+    // 1. Steel + grind + hardness + finish + construction
+    const steel = specs.steel || "";
+    const steelSubParts = [
+      formatSpecValue("hardness_hrc", specs.hardness_hrc),
+      formatSpecValue("construction", specs.construction),
+      formatSpecValue("grind", specs.grind),
+      formatSpecValue("blade_finish", specs.blade_finish)
+    ].filter(Boolean);
+
+    if (steel || steelSubParts.length) {
+      rows.push(`
+        <div class="detail-mat-row">
+          <span class="swatch swatch--steel" aria-hidden="true"></span>
+          <div>
+            <dt>${escapeHtml(t("modal.specs.steel"))}</dt>
+            ${steel ? `<dd>${escapeHtml(steel)}</dd>` : ""}
+            ${steelSubParts.length ? `<dd class="detail-mat-sub">${escapeHtml(steelSubParts.join(" · "))}</dd>` : ""}
+          </div>
+        </div>
+      `);
+    }
+
+    // 2. Handle (with actual handle swatch)
+    const handle = formatSpecValue("handle", specs.handle);
+    if (handle) {
+      const hardware = formatSpecValue("hardware", specs.hardware);
+      const swatchEl = knife.swatch
+        ? `<img src="${escapeHtml(knife.swatch)}" alt="" class="swatch" width="44" height="44" loading="lazy">`
+        : "";
+      rows.push(`
+        <div class="detail-mat-row${swatchEl ? "" : " no-swatch"}">
+          ${swatchEl}
+          <div>
+            <dt>${escapeHtml(t("modal.specs.handle"))}</dt>
+            <dd>${escapeHtml(handle)}</dd>
+            ${hardware ? `<dd class="detail-mat-sub">${escapeHtml(hardware)}</dd>` : ""}
+          </div>
+        </div>
+      `);
+    }
+
+    // 3. Sheath
+    const sheath = formatSpecValue("sheath", specs.sheath);
+    if (sheath) {
+      rows.push(`
+        <div class="detail-mat-row">
+          <span class="swatch swatch--sheath" aria-hidden="true"></span>
+          <div>
+            <dt>${escapeHtml(t("modal.specs.sheath"))}</dt>
+            <dd>${escapeHtml(sheath)}</dd>
+          </div>
+        </div>
+      `);
+    }
+
+    // 4. Optional weight (if present)
+    const weight = formatSpecValue("weight_g", specs.weight_g);
+    if (weight) {
+      rows.push(`
+        <div class="detail-mat-row no-swatch">
+          <div>
+            <dt>${escapeHtml(t("modal.specs.weight_g"))}</dt>
+            <dd>${escapeHtml(weight)}</dd>
+          </div>
+        </div>
+      `);
+    }
+
+    return rows.join("");
+  }
+
   function renderKnifeDetailPage() {
     if (PAGE_TYPE !== "knife") return;
 
@@ -996,7 +1193,7 @@
     const layoutEl = $("#detail-layout");
     const notFoundEl = $("#detail-not-found");
     const knifeNavEl = $("#detail-knife-nav");
-    const bottomNavEl = $("#detail-bottom-nav");
+    const relatedSection = $("#detail-related");
     const backLinkEl = $("#detail-back-link");
 
     const backTarget = resolveDetailBackTarget(knife);
@@ -1009,7 +1206,7 @@
       state.activeKnifeId = null;
       if (layoutEl) layoutEl.hidden = true;
       if (knifeNavEl) knifeNavEl.hidden = true;
-      if (bottomNavEl) bottomNavEl.hidden = true;
+      if (relatedSection) relatedSection.hidden = true;
       if (notFoundEl) notFoundEl.hidden = false;
       document.title = t("meta.knifeTitle");
       return;
@@ -1018,6 +1215,7 @@
     if (state.activeKnifeId !== knife.id) {
       state.activeKnifeId = knife.id;
       state.activePhotoIndex = 0;
+      state.activeStageMode = "photo";
     }
 
     if (notFoundEl) notFoundEl.hidden = true;
@@ -1037,17 +1235,92 @@
     if (navAvail) navAvail.classList.toggle("is-active", isAvailable);
     if (navGallery) navGallery.classList.toggle("is-active", !isAvailable);
 
-    $("#detail-number").textContent = label;
-    const statusPill = $("#detail-status-pill");
-    if (isAvailable) {
-      statusPill.textContent = t("modal.available");
-      statusPill.className = "status-pill";
-      statusPill.hidden = false;
-    } else {
-      statusPill.hidden = true;
+    // Status + number
+    const statusLine = $("#detail-status-line");
+    if (statusLine) {
+      statusLine.classList.toggle("is-available", isAvailable);
+      statusLine.textContent = isAvailable ? `${t("modal.available")} · ${label}` : label;
     }
 
-    // Prev / Next knife links (top + bottom)
+    // Category & month/year
+    const dateStr = formatDate(knife.date);
+    $("#detail-meta").textContent = [getCategoryLabel(knife.category), dateStr]
+      .filter(Boolean)
+      .join(" · ");
+    $("#detail-title").textContent = title;
+
+    // Price (with "Cena" / "Price" prefix, no duplicate aria-label)
+    const priceEl = $("#detail-price");
+    const priceHtml = renderPriceHtml(knife);
+    if (priceHtml) {
+      priceEl.className = "detail-price price-display";
+      priceEl.innerHTML = priceHtml;
+      priceEl.hidden = false;
+    } else {
+      priceEl.innerHTML = "";
+      priceEl.hidden = true;
+    }
+
+    // Full description
+    const desc = localized(knife.description);
+    const descEl = $("#detail-description");
+    descEl.textContent = desc;
+    descEl.hidden = !desc;
+
+    // Actions
+    const inquireBtn = $("#detail-inquire-btn");
+    if (isAvailable) {
+      inquireBtn.dataset.inquireKnife = knife.id;
+      inquireBtn.textContent = t("modal.inquire");
+      inquireBtn.hidden = false;
+    } else {
+      delete inquireBtn.dataset.inquireKnife;
+      inquireBtn.hidden = true;
+    }
+
+    const copyBtn = $("#detail-copy-link");
+    copyBtn.textContent = t("modal.copyLink");
+
+    // 3 main dimensions between two 1px lines
+    const dimItems = [
+      {
+        val: formatSpecValue("overall_length_cm", knife.specs && knife.specs.overall_length_cm),
+        lbl: t("detail.dimOverall")
+      },
+      {
+        val: formatSpecValue("blade_length_cm", knife.specs && knife.specs.blade_length_cm),
+        lbl: t("detail.dimBlade")
+      },
+      {
+        val: formatSpecValue("blade_thickness_mm", knife.specs && knife.specs.blade_thickness_mm),
+        lbl: t("detail.dimThickness")
+      }
+    ].filter((d) => Boolean(d.val));
+
+    const dimsBlock = $("#detail-dims-block");
+    const dimsRow = $("#detail-dims-row");
+    if (dimItems.length > 0 && dimsBlock && dimsRow) {
+      dimsRow.innerHTML = dimItems
+        .map(
+          (d) => `<div class="detail-dim-item"><b>${escapeHtml(d.val)}</b><span>${escapeHtml(d.lbl)}</span></div>`
+        )
+        .join("");
+      dimsBlock.hidden = false;
+    } else if (dimsBlock) {
+      dimsBlock.hidden = true;
+    }
+
+    // Materials & remaining specs with swatches
+    const matsHtml = renderDetailMaterials(knife);
+    const specsWrap = $("#detail-specs-wrap");
+    if (matsHtml) {
+      $("#detail-specs").innerHTML = matsHtml;
+      specsWrap.hidden = false;
+    } else {
+      specsWrap.hidden = true;
+    }
+
+    // Top Prev / Next knife links
     const pool = getDetailNavigationPool(knife);
     const poolIdx = pool.findIndex((k) => k.id === knife.id);
     const prevKnife = poolIdx > 0 ? pool[poolIdx - 1] : null;
@@ -1097,141 +1370,111 @@
         }
         nextTop.setAttribute("aria-label", t("a11y.nextKnife"));
       }
-
-      if (bottomNavEl) {
-        bottomNavEl.hidden = false;
-        const bottomPrev = $("#detail-bottom-prev");
-        const bottomNext = $("#detail-bottom-next");
-        const bottomPrevName = $("#detail-bottom-prev-name");
-        const bottomNextName = $("#detail-bottom-next-name");
-
-        if (prevKnife) {
-          bottomPrev.href = buildKnifeUrl(prevKnife.id, state.detailFrom);
-          bottomPrev.classList.remove("is-empty");
-          bottomPrevName.textContent = getGalleryCardTitle(prevKnife);
-        } else {
-          bottomPrev.href = "#";
-          bottomPrev.classList.add("is-empty");
-          bottomPrevName.textContent = "";
-        }
-
-        if (nextKnife) {
-          bottomNext.href = buildKnifeUrl(nextKnife.id, state.detailFrom);
-          bottomNext.classList.remove("is-empty");
-          bottomNextName.textContent = getGalleryCardTitle(nextKnife);
-        } else {
-          bottomNext.href = "#";
-          bottomNext.classList.add("is-empty");
-          bottomNextName.textContent = "";
-        }
-      }
-    } else {
-      if (knifeNavEl) knifeNavEl.hidden = true;
-      if (bottomNavEl) bottomNavEl.hidden = true;
+    } else if (knifeNavEl) {
+      knifeNavEl.hidden = true;
     }
 
-    // Metadata, price & description
-    const dateStr = formatDate(knife.date);
-    $("#detail-meta").textContent = [getCategoryLabel(knife.category), dateStr]
-      .filter(Boolean)
-      .join(" · ");
-    $("#detail-title").textContent = title;
-
-    const price = formatPrice(knife);
-    const priceEl = $("#detail-price");
-    if (price) {
-      priceEl.textContent = price;
-      priceEl.setAttribute("aria-label", `${t("available.priceLabel")}: ${price}`);
-      priceEl.hidden = false;
-    } else {
-      priceEl.textContent = "";
-      priceEl.hidden = true;
-    }
-
-    const desc = localized(knife.description);
-    const descEl = $("#detail-description");
-    descEl.textContent = desc;
-    descEl.hidden = !desc;
-
-    // Specs (omit null/empty cleanly)
-    const specRows = SPEC_ORDER.map((key) => {
-      const val = formatSpecValue(key, knife.specs && knife.specs[key]);
-      if (!val) return "";
-      return `
-        <div class="spec-row">
-          <dt>${escapeHtml(t(`modal.specs.${key}`))}</dt>
-          <dd>${escapeHtml(val)}</dd>
-        </div>
-      `;
-    }).filter(Boolean);
-
-    const specsWrap = $("#detail-specs-wrap");
-    if (specRows.length > 0) {
-      $("#detail-specs").innerHTML = specRows.join("");
-      specsWrap.hidden = false;
-    } else {
-      specsWrap.hidden = true;
-    }
-
-    // Actions
-    const inquireBtn = $("#detail-inquire-btn");
-    if (isAvailable) {
-      inquireBtn.dataset.inquireKnife = knife.id;
-      inquireBtn.textContent = t("modal.inquire");
-      inquireBtn.hidden = false;
-    } else {
-      delete inquireBtn.dataset.inquireKnife;
-      inquireBtn.hidden = true;
-    }
-
-    const copyBtn = $("#detail-copy-link");
-    copyBtn.textContent = t("modal.copyLink");
-
-    // Photos & thumbnails
-    renderDetailPhoto();
+    // Thumbnails (4-column grid, plus "Rozmery" / "Dimensions" thumb if dims exist)
     const thumbsWrap = $("#viewer-thumbs");
-    if (knife.images.length > 1) {
+    const hasDims = Boolean(knife.dims);
+    if (knife.images.length > 1 || hasDims) {
       thumbsWrap.hidden = false;
-      thumbsWrap.innerHTML = knife.images
-        .map(
-          (img, idx) => `
-            <button type="button" class="thumb-btn ${idx === state.activePhotoIndex ? "is-active" : ""}" data-photo-index="${idx}" aria-label="${escapeHtml(`${label} (${idx + 1}/${knife.images.length})`)}" role="listitem">
-              <img src="${escapeHtml(img.thumb)}" alt="" loading="lazy">
-            </button>
-          `
-        )
-        .join("");
+      const photoBtns = knife.images.map(
+        (img, idx) => `
+          <button
+            type="button"
+            class="thumb-btn ${state.activeStageMode === "photo" && idx === state.activePhotoIndex ? "is-active" : ""}"
+            data-photo-index="${idx}"
+            aria-label="${escapeHtml(`${label} (${idx + 1}/${knife.images.length})`)}"
+            aria-pressed="${state.activeStageMode === "photo" && idx === state.activePhotoIndex}"
+            role="listitem"
+          >
+            <img src="${escapeHtml(img.thumb)}" alt="" loading="lazy">
+          </button>
+        `
+      );
+      if (hasDims) {
+        const dimsBtn = `
+          <button
+            type="button"
+            class="thumb-btn thumb-btn--dims ${state.activeStageMode === "dims" ? "is-active" : ""}"
+            data-dims-tab="true"
+            aria-pressed="${state.activeStageMode === "dims"}"
+            role="listitem"
+          >${escapeHtml(t("detail.dimensionsTab"))}</button>
+        `;
+        // Insert after 3rd photo (or at end if fewer than 3 photos) so grid aligns nicely like reference
+        const insertAt = Math.min(3, photoBtns.length);
+        photoBtns.splice(insertAt, 0, dimsBtn);
+      }
+      thumbsWrap.innerHTML = photoBtns.join("");
     } else {
       thumbsWrap.hidden = true;
       thumbsWrap.innerHTML = "";
     }
+
+    renderDetailStage();
+
+    // More knives from the workshop (3 cards)
+    const related = pickRelatedKnives(knife);
+    const relatedGrid = $("#detail-related-grid");
+    if (relatedSection && relatedGrid && related.length > 0) {
+      relatedGrid.innerHTML = related.map((k) => renderKnifeCard(k, state.detailFrom || "gallery")).join("");
+      relatedSection.hidden = false;
+    } else if (relatedSection) {
+      relatedSection.hidden = true;
+    }
   }
 
-  function renderDetailPhoto() {
+  function renderDetailStage() {
     const knife = state.knivesById.get(state.activeKnifeId);
     if (!knife || !knife.images.length) return;
 
     const total = knife.images.length;
-    state.activePhotoIndex = ((state.activePhotoIndex % total) + total) % total;
-    const imgObj = knife.images[state.activePhotoIndex];
-    const label = formatNumberLabel(knife);
-    const title = getKnifeTitle(knife);
-
     const viewerImg = $("#viewer-img");
-    if (!viewerImg) return;
-    viewerImg.src = imgObj.full;
-    viewerImg.alt = `${label} — ${title} (${state.activePhotoIndex + 1}/${total})`;
+    const dimsLayer = $("#viewer-dims");
+    const prevBtn = $("#viewer-prev");
+    const nextBtn = $("#viewer-next");
+    const hud = $("#viewer-hud");
 
-    $("#viewer-counter").textContent = `${state.activePhotoIndex + 1} / ${total}`;
-    $("#viewer-prev").hidden = total <= 1;
-    $("#viewer-next").hidden = total <= 1;
-
-    $$("#viewer-thumbs .thumb-btn").forEach((btn, idx) => {
-      const active = idx === state.activePhotoIndex;
-      btn.classList.toggle("is-active", active);
-      if (active) {
-        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    if (state.activeStageMode === "dims" && knife.dims) {
+      if (viewerImg) viewerImg.hidden = true;
+      if (dimsLayer) {
+        dimsLayer.innerHTML = renderDims(knife.dims, { hideLabels: true });
+        dimsLayer.hidden = false;
       }
+      if (prevBtn) prevBtn.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+      if (hud) hud.hidden = true;
+    } else {
+      state.activeStageMode = "photo";
+      state.activePhotoIndex = ((state.activePhotoIndex % total) + total) % total;
+      const imgObj = knife.images[state.activePhotoIndex];
+      const label = formatNumberLabel(knife);
+      const title = getKnifeTitle(knife);
+
+      if (dimsLayer) {
+        dimsLayer.hidden = true;
+        dimsLayer.innerHTML = "";
+      }
+      if (viewerImg) {
+        viewerImg.hidden = false;
+        viewerImg.src = imgObj.full;
+        viewerImg.alt = `${label} — ${title} (${state.activePhotoIndex + 1}/${total})`;
+      }
+      if (hud) hud.hidden = false;
+      $("#viewer-counter").textContent = `${state.activePhotoIndex + 1} / ${total}`;
+      if (prevBtn) prevBtn.hidden = total <= 1;
+      if (nextBtn) nextBtn.hidden = total <= 1;
+    }
+
+    $$("#viewer-thumbs .thumb-btn").forEach((btn) => {
+      const isDimsBtn = btn.dataset.dimsTab === "true";
+      const active = isDimsBtn
+        ? state.activeStageMode === "dims"
+        : state.activeStageMode === "photo" && parseInt(btn.dataset.photoIndex, 10) === state.activePhotoIndex;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     if (state.lightboxOpen) {
@@ -1241,7 +1484,7 @@
 
   function openLightbox() {
     const lb = $("#lightbox");
-    if (!lb || !state.activeKnifeId || state.lightboxOpen) return;
+    if (!lb || !state.activeKnifeId || state.lightboxOpen || state.activeStageMode === "dims") return;
     state.lightboxOpen = true;
     renderLightboxPhoto();
     lb.hidden = false;
@@ -1283,8 +1526,9 @@
   function stepPhoto(delta) {
     const knife = state.knivesById.get(state.activeKnifeId);
     if (!knife || knife.images.length <= 1) return;
+    state.activeStageMode = "photo";
     state.activePhotoIndex += delta;
-    renderDetailPhoto();
+    renderDetailStage();
   }
 
   /* ---------- Inquiry Contact Form Modal ---------- */
@@ -1313,7 +1557,7 @@
       const label = formatNumberLabel(knife);
       const name = getKnifeTitle(knife);
       const price = formatPrice(knife);
-      const thumb = knife.images && knife.images[0] ? knife.images[0].thumb : "";
+      const thumb = knife.cover || (knife.images && knife.images[0] ? knife.images[0].thumb : "");
 
       titleEl.textContent = t("inquiry.title");
       $("#inquiry-knife-img").src = thumb;
@@ -1323,7 +1567,7 @@
 
       const priceEl = $("#inquiry-knife-price");
       if (price) {
-        priceEl.textContent = price;
+        priceEl.textContent = `${t("available.priceLabel")} ${price}`;
         priceEl.hidden = false;
       } else {
         priceEl.textContent = "";
@@ -1395,7 +1639,6 @@
 
     setInquiryAlert("");
 
-    // Anti-spam honeypot: ticho predstierame úspech
     if ($("#inq-botcheck").checked) {
       $("#inquiry-form").hidden = true;
       $("#inquiry-success").hidden = false;
@@ -1496,7 +1739,7 @@
     }
   }
 
-  /* ---------- Clipboard Utility ---------- */
+  /* ---------- Clipboard & Touch Swipe Utilities ---------- */
 
   async function copyToClipboard(text, btn, copiedLabel, defaultLabel) {
     try {
@@ -1516,8 +1759,6 @@
       btn.textContent = defaultLabel;
     }, 2000);
   }
-
-  /* ---------- Touch Swipe Helper ---------- */
 
   function bindSwipe(el, onLeft, onRight) {
     let startX = 0;
@@ -1546,15 +1787,28 @@
     );
   }
 
+  /* ---------- Anchor Scroll Fix (after dynamic content renders) ---------- */
+
+  function scrollToHashTarget() {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2 || /^#knife-/.test(hash)) return;
+    const id = hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    });
+  }
+
   /* ---------- Event Wiring ---------- */
 
   function bindEvents() {
-    // Language switcher (manual choice persisted to localStorage)
     $$(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.dataset.lang, { persist: true }));
     });
 
-    // Mobile menu
     const menuToggle = $("#menu-toggle");
     const mobileNav = $("#mobile-nav");
     menuToggle.addEventListener("click", () => {
@@ -1569,7 +1823,6 @@
       });
     });
 
-    // Delegated inquire-knife clicks (Available + Detail page)
     document.addEventListener("click", (e) => {
       const inquireTrigger = e.target.closest("[data-inquire-knife]");
       if (inquireTrigger) {
@@ -1577,13 +1830,11 @@
       }
     });
 
-    // Contact section general inquiry form button
     const contactFormBtn = $("#contact-open-form-btn");
     if (contactFormBtn) {
       contactFormBtn.addEventListener("click", () => openInquiryModal(null));
     }
 
-    // Inquiry modal controls (present on index.html & noz.html)
     const inquiryModal = $("#inquiry-modal");
     if (inquiryModal) {
       $("#inquiry-close").addEventListener("click", () => closeInquiryModal());
@@ -1595,7 +1846,6 @@
       $("#inquiry-form").addEventListener("submit", handleInquirySubmit);
     }
 
-    // Category pills (len na stránke galérie)
     const pillsWrap = $("#category-pills");
     if (pillsWrap) {
       pillsWrap.addEventListener("click", (e) => {
@@ -1611,7 +1861,6 @@
       });
     }
 
-    // Steel select & sort select
     const steelSelect = $("#steel-select");
     if (steelSelect) {
       steelSelect.addEventListener("change", (e) => {
@@ -1628,7 +1877,6 @@
       });
     }
 
-    // Search input
     const searchInput = $("#search-input");
     if (searchInput) {
       searchInput.addEventListener("input", () => {
@@ -1647,7 +1895,6 @@
       });
     }
 
-    // Reset filters
     const doReset = () => {
       state.category = "all";
       state.steel = "all";
@@ -1664,7 +1911,6 @@
     if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", doReset);
     if (emptyResetBtn) emptyResetBtn.addEventListener("click", doReset);
 
-    // Copy email
     const copyEmailBtn = $("#copy-email-btn");
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener("click", (e) => {
@@ -1677,7 +1923,6 @@
       });
     }
 
-    // Knife detail viewer & lightbox controls (present on noz.html)
     const viewerStage = $("#viewer-stage");
     if (viewerStage) {
       $("#viewer-prev").addEventListener("click", () => stepPhoto(-1));
@@ -1688,14 +1933,23 @@
       $("#viewer-thumbs").addEventListener("click", (e) => {
         const btn = e.target.closest(".thumb-btn");
         if (!btn) return;
-        state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
-        renderDetailPhoto();
+        if (btn.dataset.dimsTab === "true") {
+          state.activeStageMode = "dims";
+        } else {
+          state.activeStageMode = "photo";
+          state.activePhotoIndex = parseInt(btn.dataset.photoIndex, 10) || 0;
+        }
+        renderDetailStage();
       });
 
       bindSwipe(
         viewerStage,
-        () => stepPhoto(1),
-        () => stepPhoto(-1)
+        () => {
+          if (state.activeStageMode === "photo") stepPhoto(1);
+        },
+        () => {
+          if (state.activeStageMode === "photo") stepPhoto(-1);
+        }
       );
     }
 
@@ -1726,7 +1980,6 @@
       );
     }
 
-    // Keyboard navigation
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (state.lightboxOpen) {
@@ -1747,7 +2000,6 @@
       }
     });
 
-    // Browser Back button closes open mobile overlays (lightbox / inquiry modal)
     window.addEventListener("popstate", () => {
       const overlay = history.state && history.state.mjOverlay;
       if (state.lightboxOpen && overlay !== "lightbox") {
@@ -1758,7 +2010,6 @@
       }
     });
 
-    // Backward-compatible redirect for old #knife-XXX deep links
     window.addEventListener("hashchange", checkHashForKnife);
   }
 
@@ -1793,15 +2044,17 @@
       state.knives = Array.isArray(data.knives) ? data.knives : [];
       state.knivesById = new Map(state.knives.map((k) => [k.id, k]));
 
+      updateHeroCaption();
       renderStats();
       renderAvailable();
 
       if (PAGE_TYPE === "gallery") {
         readGalleryFiltersFromUrl();
         renderFilterOptions();
-        applyFiltersAndRender(true, false);
+        applyFiltersAndRender(false);
       } else if (PAGE_TYPE === "home") {
-        applyFiltersAndRender(true, false);
+        applyFiltersAndRender(false);
+        scrollToHashTarget();
       } else if (PAGE_TYPE === "knife") {
         renderKnifeDetailPage();
       }

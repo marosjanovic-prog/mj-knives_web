@@ -83,7 +83,13 @@
         }
       ],
       "source_post_id": 722023,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=722023#722023"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=722023#722023",
+      "swatch": "images/swatches/001.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "002",
@@ -131,7 +137,13 @@
         }
       ],
       "source_post_id": 722025,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=722025#722025"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=722025#722025",
+      "swatch": "images/swatches/002.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "003",
@@ -197,7 +209,12 @@
         }
       ],
       "source_post_id": 758490,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=758490#758490"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=758490#758490",
+      "swatch": "images/swatches/003.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "004",
@@ -263,7 +280,12 @@
         }
       ],
       "source_post_id": 758490,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=758490#758490"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=758490#758490",
+      "swatch": "images/swatches/004.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "007a",
@@ -335,7 +357,12 @@
         }
       ],
       "source_post_id": 786788,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=786788#786788"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=786788#786788",
+      "swatch": "images/swatches/007a.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "007b",
@@ -398,7 +425,12 @@
         }
       ],
       "source_post_id": 808044,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808044#808044"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808044#808044",
+      "swatch": "images/swatches/007b.jpg",
+      "cover_size": [
+        600,
+        397
+      ]
     },
     {
       "id": "008",
@@ -461,7 +493,12 @@
         }
       ],
       "source_post_id": 808045,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808045#808045"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808045#808045",
+      "swatch": "images/swatches/008.jpg",
+      "cover_size": [
+        600,
+        397
+      ]
     },
     {
       "id": "009",
@@ -531,7 +568,12 @@
         }
       ],
       "source_post_id": 808047,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808047#808047"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=808047#808047",
+      "swatch": "images/swatches/009.jpg",
+      "cover_size": [
+        600,
+        397
+      ]
     },
     {
       "id": "010",
@@ -601,7 +643,12 @@
         }
       ],
       "source_post_id": 827575,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=827575#827575"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=827575#827575",
+      "swatch": "images/swatches/010.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "011",
@@ -670,7 +717,13 @@
         }
       ],
       "source_post_id": 828055,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=828055#828055"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=828055#828055",
+      "swatch": "images/swatches/011.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "012",
@@ -736,7 +789,13 @@
         }
       ],
       "source_post_id": 833506,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=833506#833506"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=833506#833506",
+      "swatch": "images/swatches/012.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "013",
@@ -809,7 +868,12 @@
         }
       ],
       "source_post_id": 857342,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=857342#857342"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=857342#857342",
+      "swatch": "images/swatches/013.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "014",
@@ -875,7 +939,12 @@
         }
       ],
       "source_post_id": 870824,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870824#870824"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870824#870824",
+      "swatch": "images/swatches/014.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "015",
@@ -941,7 +1010,12 @@
         }
       ],
       "source_post_id": 870825,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870825#870825"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870825#870825",
+      "swatch": "images/swatches/015.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "016",
@@ -1007,7 +1081,12 @@
         }
       ],
       "source_post_id": 870828,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870828#870828"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=870828#870828",
+      "swatch": "images/swatches/016.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "017",
@@ -1073,7 +1152,12 @@
         }
       ],
       "source_post_id": 872707,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=872707#872707"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=872707#872707",
+      "swatch": "images/swatches/017.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "018",
@@ -1147,7 +1231,12 @@
         }
       ],
       "source_post_id": 875298,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=875298#875298"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=875298#875298",
+      "swatch": "images/swatches/018.jpg",
+      "cover_size": [
+        600,
+        398
+      ]
     },
     {
       "id": "019",
@@ -1220,7 +1309,12 @@
         }
       ],
       "source_post_id": 915580,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=915580#915580"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=915580#915580",
+      "swatch": "images/swatches/019.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "020",
@@ -1293,7 +1387,12 @@
         }
       ],
       "source_post_id": 917273,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=917273#917273"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=917273#917273",
+      "swatch": "images/swatches/020.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "021",
@@ -1366,7 +1465,12 @@
         }
       ],
       "source_post_id": 918921,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=918921#918921"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=918921#918921",
+      "swatch": "images/swatches/021.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "022",
@@ -1446,7 +1550,12 @@
         }
       ],
       "source_post_id": 932078,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=932078#932078"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=932078#932078",
+      "swatch": "images/swatches/022.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "023",
@@ -1520,7 +1629,12 @@
         }
       ],
       "source_post_id": 935379,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=935379#935379"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=935379#935379",
+      "swatch": "images/swatches/023.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "024",
@@ -1585,7 +1699,12 @@
         }
       ],
       "source_post_id": 940001,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=940001#940001"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=940001#940001",
+      "swatch": "images/swatches/024.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "025",
@@ -1672,7 +1791,12 @@
         }
       ],
       "source_post_id": 943278,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=943278#943278"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=943278#943278",
+      "swatch": "images/swatches/025.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "026",
@@ -1741,7 +1865,13 @@
         }
       ],
       "source_post_id": 947928,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=947928#947928"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=947928#947928",
+      "swatch": "images/swatches/026.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "027",
@@ -1806,7 +1936,12 @@
         }
       ],
       "source_post_id": 960243,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=960243#960243"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=960243#960243",
+      "swatch": "images/swatches/027.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "028",
@@ -1871,7 +2006,12 @@
         }
       ],
       "source_post_id": 960244,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=960244#960244"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=960244#960244",
+      "swatch": "images/swatches/028.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "029",
@@ -1940,7 +2080,12 @@
         }
       ],
       "source_post_id": 975431,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975431#975431"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975431#975431",
+      "swatch": "images/swatches/029.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "030",
@@ -2013,7 +2158,12 @@
         }
       ],
       "source_post_id": 975577,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975577#975577"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975577#975577",
+      "swatch": "images/swatches/030.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "031",
@@ -2094,7 +2244,12 @@
         }
       ],
       "source_post_id": 975747,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975747#975747"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=975747#975747",
+      "swatch": "images/swatches/031.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "032",
@@ -2178,7 +2333,12 @@
         }
       ],
       "source_post_id": 976308,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=976308#976308"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=976308#976308",
+      "swatch": "images/swatches/032.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "033",
@@ -2242,7 +2402,12 @@
         }
       ],
       "source_post_id": 985246,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=985246#985246"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=985246#985246",
+      "swatch": "images/swatches/033.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "034",
@@ -2305,7 +2470,12 @@
         }
       ],
       "source_post_id": 985480,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=985480#985480"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=985480#985480",
+      "swatch": "images/swatches/034.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "035",
@@ -2381,7 +2551,12 @@
         }
       ],
       "source_post_id": 988042,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=988042#988042"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=988042#988042",
+      "swatch": "images/swatches/035.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "036",
@@ -2432,7 +2607,12 @@
         }
       ],
       "source_post_id": 991533,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=991533#991533"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=991533#991533",
+      "swatch": "images/swatches/036.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "037",
@@ -2498,7 +2678,12 @@
         }
       ],
       "source_post_id": 992464,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=992464#992464"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=992464#992464",
+      "swatch": "images/swatches/037.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "038",
@@ -2565,7 +2750,13 @@
         }
       ],
       "source_post_id": 998298,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=998298#998298"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=998298#998298",
+      "swatch": "images/swatches/038.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "039",
@@ -2632,7 +2823,13 @@
         }
       ],
       "source_post_id": 998298,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=998298#998298"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=998298#998298",
+      "swatch": "images/swatches/039.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "040",
@@ -2714,7 +2911,13 @@
         }
       ],
       "source_post_id": 1013842,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1013842#1013842"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1013842#1013842",
+      "swatch": "images/swatches/040.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "041",
@@ -2778,7 +2981,13 @@
         }
       ],
       "source_post_id": 1016513,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1016513#1016513"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1016513#1016513",
+      "swatch": "images/swatches/041.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "042",
@@ -2838,7 +3047,13 @@
         }
       ],
       "source_post_id": 1016515,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1016515#1016515"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1016515#1016515",
+      "swatch": "images/swatches/042.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "043",
@@ -2900,7 +3115,13 @@
         }
       ],
       "source_post_id": 1020366,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1020366#1020366"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1020366#1020366",
+      "swatch": "images/swatches/043.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "044",
@@ -2978,7 +3199,13 @@
         }
       ],
       "source_post_id": 1021528,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1021528#1021528"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1021528#1021528",
+      "swatch": "images/swatches/044.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        206
+      ]
     },
     {
       "id": "045",
@@ -3048,7 +3275,13 @@
         }
       ],
       "source_post_id": 1030007,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1030007#1030007"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1030007#1030007",
+      "swatch": "images/swatches/045.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        270
+      ]
     },
     {
       "id": "046",
@@ -3122,7 +3355,13 @@
         }
       ],
       "source_post_id": 1035478,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1035478#1035478"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1035478#1035478",
+      "swatch": "images/swatches/046.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        247
+      ]
     },
     {
       "id": "047",
@@ -3181,7 +3420,13 @@
         }
       ],
       "source_post_id": 1035564,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1035564#1035564"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1035564#1035564",
+      "swatch": "images/swatches/047.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        247
+      ]
     },
     {
       "id": "048",
@@ -3256,7 +3501,13 @@
         }
       ],
       "source_post_id": 1042831,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1042831#1042831"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1042831#1042831",
+      "swatch": "images/swatches/048.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        126
+      ]
     },
     {
       "id": "049",
@@ -3312,7 +3563,13 @@
         }
       ],
       "source_post_id": 1045446,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1045446#1045446"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1045446#1045446",
+      "swatch": "images/swatches/049.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "050",
@@ -3375,7 +3632,13 @@
         }
       ],
       "source_post_id": 1047880,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1047880#1047880"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1047880#1047880",
+      "swatch": "images/swatches/050.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "051",
@@ -3463,7 +3726,13 @@
         }
       ],
       "source_post_id": 1050375,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1050375#1050375"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1050375#1050375",
+      "swatch": "images/swatches/051.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "052",
@@ -3533,7 +3802,13 @@
         }
       ],
       "source_post_id": 1053694,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1053694#1053694"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1053694#1053694",
+      "swatch": "images/swatches/052.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "053",
@@ -3595,7 +3870,13 @@
         }
       ],
       "source_post_id": 1060150,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1060150#1060150"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1060150#1060150",
+      "swatch": "images/swatches/053.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "054",
@@ -3664,7 +3945,13 @@
         }
       ],
       "source_post_id": 1071558,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1071558#1071558"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1071558#1071558",
+      "swatch": "images/swatches/054.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "055",
@@ -3730,7 +4017,12 @@
         }
       ],
       "source_post_id": 1074414,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1074414#1074414"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1074414#1074414",
+      "swatch": "images/swatches/055.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "056",
@@ -3799,7 +4091,12 @@
         }
       ],
       "source_post_id": 1075549,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1075549#1075549"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1075549#1075549",
+      "swatch": "images/swatches/056.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "057",
@@ -3869,7 +4166,13 @@
         }
       ],
       "source_post_id": 1078258,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1078258#1078258"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1078258#1078258",
+      "swatch": "images/swatches/057.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "058",
@@ -3942,7 +4245,13 @@
         }
       ],
       "source_post_id": 1086032,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1086032#1086032"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1086032#1086032",
+      "swatch": "images/swatches/058.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "059",
@@ -4001,7 +4310,13 @@
         }
       ],
       "source_post_id": 1089033,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1089033#1089033"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1089033#1089033",
+      "swatch": "images/swatches/059.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "060",
@@ -4071,7 +4386,13 @@
         }
       ],
       "source_post_id": 1089140,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1089140#1089140"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1089140#1089140",
+      "swatch": "images/swatches/060.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "061",
@@ -4160,7 +4481,12 @@
         }
       ],
       "source_post_id": 1102931,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1102931#1102931"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1102931#1102931",
+      "swatch": "images/swatches/061.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "062",
@@ -4229,7 +4555,12 @@
         }
       ],
       "source_post_id": 1105279,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1105279#1105279"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1105279#1105279",
+      "swatch": "images/swatches/062.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "063",
@@ -4307,7 +4638,12 @@
         }
       ],
       "source_post_id": 1110185,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1110185#1110185"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1110185#1110185",
+      "swatch": "images/swatches/063.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "064",
@@ -4366,7 +4702,12 @@
         }
       ],
       "source_post_id": 1122904,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1122904#1122904"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1122904#1122904",
+      "swatch": "images/swatches/064.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "065",
@@ -4425,7 +4766,12 @@
         }
       ],
       "source_post_id": 1122904,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1122904#1122904"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1122904#1122904",
+      "swatch": "images/swatches/065.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "066",
@@ -4494,7 +4840,12 @@
         }
       ],
       "source_post_id": 1126265,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1126265#1126265"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1126265#1126265",
+      "swatch": "images/swatches/066.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "067",
@@ -4563,7 +4914,12 @@
         }
       ],
       "source_post_id": 1126265,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1126265#1126265"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1126265#1126265",
+      "swatch": "images/swatches/067.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "068",
@@ -4630,7 +4986,12 @@
         }
       ],
       "source_post_id": 1127937,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1127937#1127937"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1127937#1127937",
+      "swatch": "images/swatches/068.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "069",
@@ -4696,7 +5057,12 @@
         }
       ],
       "source_post_id": 1136039,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1136039#1136039"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1136039#1136039",
+      "swatch": "images/swatches/069.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "070",
@@ -4762,7 +5128,12 @@
         }
       ],
       "source_post_id": 1136040,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1136040#1136040"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1136040#1136040",
+      "swatch": "images/swatches/070.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "071",
@@ -4828,7 +5199,12 @@
         }
       ],
       "source_post_id": 1146171,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1146171#1146171"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1146171#1146171",
+      "swatch": "images/swatches/071.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "072",
@@ -4894,7 +5270,12 @@
         }
       ],
       "source_post_id": 1146171,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1146171#1146171"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1146171#1146171",
+      "swatch": "images/swatches/072.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "073",
@@ -4947,7 +5328,12 @@
         }
       ],
       "source_post_id": 1151417,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1151417#1151417"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1151417#1151417",
+      "swatch": "images/swatches/073.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "074",
@@ -5021,7 +5407,12 @@
         }
       ],
       "source_post_id": 1156330,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1156330#1156330"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1156330#1156330",
+      "swatch": "images/swatches/074.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "075",
@@ -5095,7 +5486,12 @@
         }
       ],
       "source_post_id": 1161002,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1161002#1161002"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1161002#1161002",
+      "swatch": "images/swatches/075.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "076",
@@ -5151,7 +5547,12 @@
         }
       ],
       "source_post_id": 1182188,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1182188#1182188"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1182188#1182188",
+      "swatch": "images/swatches/076.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "077",
@@ -5207,7 +5608,12 @@
         }
       ],
       "source_post_id": 1182188,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1182188#1182188"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1182188#1182188",
+      "swatch": "images/swatches/077.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "078",
@@ -5277,7 +5683,12 @@
         }
       ],
       "source_post_id": 1186961,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1186961#1186961"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1186961#1186961",
+      "swatch": "images/swatches/078.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "079",
@@ -5333,7 +5744,12 @@
         }
       ],
       "source_post_id": 1197421,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1197421#1197421"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1197421#1197421",
+      "swatch": "images/swatches/079.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "080",
@@ -5358,12 +5774,12 @@
         },
         "hardware": null,
         "sheath": {
-          "sk": "Klasické tulcové púzdro z hovädzej kože",
+          "sk": "Klasické tulcové puzdro z hovädzej kože",
           "en": "Traditional Nordic cowhide leather pouch sheath"
         }
       },
       "description": {
-        "sk": "Nôž #80 v severskom duchu s čepeľou z ocele Elmax a rukoväťou zo stabilizovanej brezy, preloženou kúskom sobieho parohu a červeným fíbrom. Dopĺňa ho klasické tulcové púzdro z hovädzej kože.",
+        "sk": "Nôž #80 v severskom duchu s čepeľou z ocele Elmax a rukoväťou zo stabilizovanej brezy, preloženou kúskom sobieho parohu a červeným fíbrom. Dopĺňa ho klasické tulcové puzdro z hovädzej kože.",
         "en": "Nordic-inspired knife #80 featuring an Elmax steel blade paired with a stabilized birch handle accented by a reindeer antler spacer and red fiber. Completed with a traditional cowhide leather pouch sheath."
       },
       "images": [
@@ -5393,7 +5809,13 @@
         }
       ],
       "source_post_id": 1199624,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1199624#1199624"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1199624#1199624",
+      "swatch": "images/swatches/080.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "081",
@@ -5426,7 +5848,7 @@
         }
       },
       "description": {
-        "sk": "Ručne vyrobený outdoorový nôž #81 s čepeľou z ocele Elmax a rukoväťou zo stabilizovaného tureckého orecha, podlepenej červeným fíbrom a doplnenej mozaikovými pinmi. Súčasťou je kožené púzdro z hovädzej kože.",
+        "sk": "Ručne vyrobený outdoorový nôž #81 s čepeľou z ocele Elmax a rukoväťou zo stabilizovaného tureckého orecha, podlepenej červeným fíbrom a doplnenej mozaikovými pinmi. Súčasťou je kožené puzdro z hovädzej kože.",
         "en": "Handmade outdoor knife #81 featuring an Elmax blade and a stabilized Turkish walnut handle backed with red fiber liners and finished with mosaic pins. Comes with a cowhide leather sheath."
       },
       "images": [
@@ -5460,7 +5882,13 @@
         }
       ],
       "source_post_id": 1211558,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1211558#1211558"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1211558#1211558",
+      "swatch": "images/swatches/081.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "082",
@@ -5491,12 +5919,12 @@
           "en": "Carbon pins"
         },
         "sheath": {
-          "sk": "Tulcové púzdro z hovädzej kože",
+          "sk": "Tulcové puzdro z hovädzej kože",
           "en": "Cowhide leather pouch sheath"
         }
       },
       "description": {
-        "sk": "Univerzálny nôž #82 z ocele Elmax s vysokým plochým výbrusom vybrúseným takmer do nuly pre mimoriadnu rezivosť. Rukoväť zo stabilizovanej jelše podlepenej červeným fíbrom dopĺňajú karbónové piny a tulcové púzdro z hovädzej kože.",
+        "sk": "Univerzálny nôž #82 z ocele Elmax s vysokým plochým výbrusom vybrúseným takmer do nuly pre mimoriadnu rezivosť. Rukoväť zo stabilizovanej jelše podlepenej červeným fíbrom dopĺňajú karbónové piny a tulcové puzdro z hovädzej kože.",
         "en": "Versatile knife #82 in Elmax steel with a high flat grind taken nearly to zero for razor-sharp cutting performance. The stabilized alder handle with red fiber liners and carbon pins is paired with a cowhide leather pouch sheath."
       },
       "images": [
@@ -5534,7 +5962,13 @@
         }
       ],
       "source_post_id": 1211683,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1211683#1211683"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1211683#1211683",
+      "swatch": "images/swatches/082.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "084",
@@ -5570,7 +6004,7 @@
         }
       },
       "description": {
-        "sk": "Nôž #84 s čepeľou z ocele Elmax a elegantnou tŕňovou rukoväťou z dreva Arizona desert ironwood doplnenou kovovou záštitou. Súčasťou je poctivé čierne púzdro zo 4 mm hovädzej kože.",
+        "sk": "Nôž #84 s čepeľou z ocele Elmax a elegantnou tŕňovou rukoväťou z dreva Arizona desert ironwood doplnenou kovovou záštitou. Súčasťou je poctivé čierne puzdro zo 4 mm hovädzej kože.",
         "en": "Knife #84 featuring an Elmax steel blade and an elegant hidden-tang Arizona desert ironwood handle with a metal bolster. Paired with a sturdy black 4 mm cowhide leather sheath."
       },
       "images": [
@@ -5596,7 +6030,13 @@
         }
       ],
       "source_post_id": 1230366,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366",
+      "swatch": "images/swatches/084.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "085",
@@ -5629,7 +6069,7 @@
         }
       },
       "description": {
-        "sk": "Outdoorový nôž #85 v štýle nessmuk s fulltang konštrukciou z ocele Elmax. Rukoväť z tmavej stabilizovanej brezy s červeným podložením dopĺňa poctivé čierne púzdro zo 4 mm hovädzej kože.",
+        "sk": "Outdoorový nôž #85 v štýle nessmuk s fulltang konštrukciou z ocele Elmax. Rukoväť z tmavej stabilizovanej brezy s červeným podložením dopĺňa poctivé čierne puzdro zo 4 mm hovädzej kože.",
         "en": "Full-tang Nessmuk-style outdoor knife #85 crafted from Elmax steel. Fitted with dark stabilized birch scales over red liners and a sturdy black 4 mm cowhide leather sheath."
       },
       "images": [
@@ -5655,7 +6095,13 @@
         }
       ],
       "source_post_id": 1230366,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366",
+      "swatch": "images/swatches/085.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "086",
@@ -5688,7 +6134,7 @@
         }
       },
       "description": {
-        "sk": "Nôž #86 v tradičnom štýle puukko s čepeľou z ocele Elmax a tŕňovou rukoväťou zo svetlej stabilizovanej brezy. Dopĺňa ho svetlohnedé púzdro z poctivej 4 mm hovädzej kože.",
+        "sk": "Nôž #86 v tradičnom štýle puukko s čepeľou z ocele Elmax a tŕňovou rukoväťou zo svetlej stabilizovanej brezy. Dopĺňa ho svetlohnedé puzdro z poctivej 4 mm hovädzej kože.",
         "en": "Puukko-style knife #86 with an Elmax steel blade and a hidden-tang handle in light stabilized birch. Completed with a tan 4 mm cowhide leather sheath."
       },
       "images": [
@@ -5714,7 +6160,13 @@
         }
       ],
       "source_post_id": 1230366,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1230366#1230366",
+      "swatch": "images/swatches/086.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "087",
@@ -5745,12 +6197,12 @@
           "en": "Paracord lanyard"
         },
         "sheath": {
-          "sk": "Obojstranné púzdro z hovädzej kože (pre pravákov aj ľavákov)",
+          "sk": "Obojstranné puzdro z hovädzej kože (pre pravákov aj ľavákov)",
           "en": "Ambidextrous cowhide leather sheath"
         }
       },
       "description": {
-        "sk": "Osvedčený a obľúbený model v poradí už v deviatej variácii, vyrobený z ocele Elmax s plochým výbrusom a ostrou fazetkou. Rukoväť z dreva Arizona desert ironwood s čiernym fíbrom dopĺňa krátky paracordový chvostík a obojstranné púzdro z hovädzej kože pre pravákov aj ľavákov.",
+        "sk": "Osvedčený a obľúbený model v poradí už v deviatej variácii, vyrobený z ocele Elmax s plochým výbrusom a ostrou fazetkou. Rukoväť z dreva Arizona desert ironwood s čiernym fíbrom dopĺňa krátky paracordový chvostík a obojstranné puzdro z hovädzej kože pre pravákov aj ľavákov.",
         "en": "The ninth variation of one of the maker's favorite knife patterns, crafted from Elmax steel with a keen flat grind and micro-bevel. The Arizona desert ironwood handle with black fiber liners is finished with a short paracord lanyard and an ambidextrous cowhide leather sheath."
       },
       "images": [
@@ -5792,7 +6244,13 @@
         }
       ],
       "source_post_id": 1231446,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1231446#1231446"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1231446#1231446",
+      "swatch": "images/swatches/087.jpg",
+      "light_bg": true,
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "088",
@@ -5820,12 +6278,12 @@
         },
         "hardware": null,
         "sheath": {
-          "sk": "Tulcové púzdro z hovädzej kože",
+          "sk": "Tulcové puzdro z hovädzej kože",
           "en": "Nordic cowhide leather pouch sheath"
         }
       },
       "description": {
-        "sk": "Tradičná finka #88 s čepeľou z ocele Elmax a plochým výbrusom zakončeným tenkou fazetkou. Prirodzený charakter noža podčiarkuje buková rukoväť s krúžkom zo sobieho parohu a klasické tulcové púzdro z hovädzej kože.",
+        "sk": "Tradičná finka #88 s čepeľou z ocele Elmax a plochým výbrusom zakončeným tenkou fazetkou. Prirodzený charakter noža podčiarkuje buková rukoväť s krúžkom zo sobieho parohu a klasické tulcové puzdro z hovädzej kože.",
         "en": "Traditional puukko #88 featuring an Elmax steel blade with a flat grind and fine micro-bevel. Its classic Nordic character is rounded out by a beech handle accented with a reindeer antler spacer and a cowhide leather pouch sheath."
       },
       "images": [
@@ -5859,7 +6317,12 @@
         }
       ],
       "source_post_id": 1234063,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1234063#1234063"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1234063#1234063",
+      "swatch": "images/swatches/088.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "089",
@@ -5895,7 +6358,7 @@
         }
       },
       "description": {
-        "sk": "Outdoorový nôž #89 z nástrojovej ocele D2 s plochým výbrusom a fazetkou. Rukoväť zo stabilizovaného gaštanu podlepenej čiernym fíbrom dopĺňa pletený paracordový chvostík s korálkou z rovnakého dreva a púzdro z hovädzej kože.",
+        "sk": "Outdoorový nôž #89 z nástrojovej ocele D2 s plochým výbrusom a fazetkou. Rukoväť zo stabilizovaného gaštanu podlepenej čiernym fíbrom dopĺňa pletený paracordový chvostík s korálkou z rovnakého dreva a puzdro z hovädzej kože.",
         "en": "Outdoor knife #89 made from D2 tool steel with a flat grind and micro-bevel. The stabilized chestnut handle with black fiber liners is finished with a braided paracord lanyard featuring a matching wooden bead and a cowhide leather sheath."
       },
       "images": [
@@ -5929,7 +6392,12 @@
         }
       ],
       "source_post_id": 1234065,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1234065#1234065"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1234065#1234065",
+      "swatch": "images/swatches/089.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "090",
@@ -5960,12 +6428,12 @@
           "en": "Carbon pins"
         },
         "sheath": {
-          "sk": "Jednoduché obojstranné kožené púzdro",
+          "sk": "Jednoduché obojstranné kožené puzdro",
           "en": "Simple ambidextrous leather sheath"
         }
       },
       "description": {
-        "sk": "Kompaktný EDC nôž #90, na ktorom bol prvýkrát odskúšaný nový tvar aj moderný materiál rukoväte z karbónového vlákna s karbónovými pinmi. Tenšia 3 mm čepeľ z ocele D2 má plochý výbrus s ostrou fazetkou a dopĺňa ju jednoduché obojstranné kožené púzdro.",
+        "sk": "Kompaktný EDC nôž #90, na ktorom bol prvýkrát odskúšaný nový tvar aj moderný materiál rukoväte z karbónového vlákna s karbónovými pinmi. Tenšia 3 mm čepeľ z ocele D2 má plochý výbrus s ostrou fazetkou a dopĺňa ju jednoduché obojstranné kožené puzdro.",
         "en": "Compact EDC knife #90 exploring a new handle silhouette and modern carbon fiber scales secured with carbon pins. Its slim 3 mm D2 steel blade features a flat grind with a keen micro-bevel and comes with a simple ambidextrous leather sheath."
       },
       "images": [
@@ -6003,7 +6471,12 @@
         }
       ],
       "source_post_id": 1236541,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1236541#1236541"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1236541#1236541",
+      "swatch": "images/swatches/090.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "091",
@@ -6031,12 +6504,12 @@
         },
         "hardware": null,
         "sheath": {
-          "sk": "Jednoduché tulcové púzdro",
+          "sk": "Jednoduché tulcové puzdro",
           "en": "Simple leather pouch sheath"
         }
       },
       "description": {
-        "sk": "Čistý a praktický outdoorový nôž #91 vyrobený zo 4 mm ocele D2 s plochým výbrusom a fazetkou. Výraznú kresbu rukoväte zo stabilizovanej karelskej brezy dopĺňa jednoduché tulcové púzdro.",
+        "sk": "Čistý a praktický outdoorový nôž #91 vyrobený zo 4 mm ocele D2 s plochým výbrusom a fazetkou. Výraznú kresbu rukoväte zo stabilizovanej karelskej brezy dopĺňa jednoduché tulcové puzdro.",
         "en": "Clean, practical outdoor knife #91 made from 4 mm D2 steel with a flat grind and micro-bevel. The figured stabilized Karelian birch handle is paired with a simple leather pouch sheath."
       },
       "images": [
@@ -6066,7 +6539,12 @@
         }
       ],
       "source_post_id": 1256574,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1256574#1256574"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1256574#1256574",
+      "swatch": "images/swatches/091.jpg",
+      "cover_size": [
+        600,
+        450
+      ]
     },
     {
       "id": "092",
@@ -6094,12 +6572,12 @@
         },
         "hardware": null,
         "sheath": {
-          "sk": "Jednoduché tulcové púzdro",
+          "sk": "Jednoduché tulcové puzdro",
           "en": "Simple leather pouch sheath"
         }
       },
       "description": {
-        "sk": "Outdoorový nôž #92 so 4 mm čepeľou z ocele D2 a plochým výbrusom s fazetkou. Exotické drevo bocote na rukoväti dodáva nožu výrazný kontrast a dopĺňa ho jednoduché tulcové púzdro.",
+        "sk": "Outdoorový nôž #92 so 4 mm čepeľou z ocele D2 a plochým výbrusom s fazetkou. Exotické drevo bocote na rukoväti dodáva nožu výrazný kontrast a dopĺňa ho jednoduché tulcové puzdro.",
         "en": "Outdoor knife #92 featuring a 4 mm D2 steel blade with a flat grind and micro-bevel. Exotic bocote wood gives the handle rich grain contrast, paired with a simple leather pouch sheath."
       },
       "images": [
@@ -6133,7 +6611,12 @@
         }
       ],
       "source_post_id": 1256574,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1256574#1256574"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1256574#1256574",
+      "swatch": "images/swatches/092.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "093",
@@ -6169,7 +6652,7 @@
         }
       },
       "description": {
-        "sk": "Väčší outdoorový nôž #93 z ocele D2, ktorý si svojím tvarom, proporciami a spracovaním získal miesto medzi obľúbenými návrhmi autora. Rukoväť zo stabilizovanej karelskej brezy je uchytená výlučne skrutkami bez lepenia a nôž dopĺňa púzdro z hovädzej kože.",
+        "sk": "Väčší outdoorový nôž #93 z ocele D2, ktorý si svojím tvarom, proporciami a spracovaním získal miesto medzi obľúbenými návrhmi autora. Rukoväť zo stabilizovanej karelskej brezy je uchytená výlučne skrutkami bez lepenia a nôž dopĺňa puzdro z hovädzej kože.",
         "en": "A larger outdoor knife #93 in D2 steel whose proportions, ergonomics, and overall execution made it a pattern worth repeating. The stabilized Karelian birch scales are mounted with bolts without glue, paired with a cowhide leather sheath."
       },
       "images": [
@@ -6207,7 +6690,12 @@
         }
       ],
       "source_post_id": 1260394,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1260394#1260394"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1260394#1260394",
+      "swatch": "images/swatches/093.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "094",
@@ -6237,7 +6725,7 @@
         }
       },
       "description": {
-        "sk": "Jeden z najobľúbenejších modelov autora s čepeľou z ocele Elmax a rukoväťou z exotického dreva camelthorn, ktoré sa svojimi vlastnosťami podobá na Arizona desert ironwood. Dopĺňa ho kožené púzdro z hovädzej kože.",
+        "sk": "Jeden z najobľúbenejších modelov autora s čepeľou z ocele Elmax a rukoväťou z exotického dreva camelthorn, ktoré sa svojimi vlastnosťami podobá na Arizona desert ironwood. Dopĺňa ho kožené puzdro z hovädzej kože.",
         "en": "One of the maker's favorite knife patterns, pairing an Elmax steel blade with a handle crafted from camelthorn wood—comparable in density and character to Arizona desert ironwood. Completed with a cowhide leather sheath."
       },
       "images": [
@@ -6267,7 +6755,12 @@
         }
       ],
       "source_post_id": 1271031,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1271031#1271031"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1271031#1271031",
+      "swatch": "images/swatches/094.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "095",
@@ -6297,7 +6790,7 @@
         }
       },
       "description": {
-        "sk": "Menší z dvojice obľúbených modelov z ocele Elmax, vybavený rukoväťou z nádoru agátu patinovaného sódou bikarbónou pre zvýraznenie kresby dreva. Súčasťou je púzdro z hovädzej kože.",
+        "sk": "Menší z dvojice obľúbených modelov z ocele Elmax, vybavený rukoväťou z nádoru agátu patinovaného sódou bikarbónou pre zvýraznenie kresby dreva. Súčasťou je puzdro z hovädzej kože.",
         "en": "The smaller of a pair of favorite Elmax steel models, fitted with an acacia burl handle patinated with baking soda to deepen the wood grain. Comes with a cowhide leather sheath."
       },
       "images": [
@@ -6331,7 +6824,12 @@
         }
       ],
       "source_post_id": 1271031,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1271031#1271031"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1271031#1271031",
+      "swatch": "images/swatches/095.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "096",
@@ -6367,7 +6865,7 @@
         }
       },
       "description": {
-        "sk": "Netradičný masívny nôž #96 v štýle bowie so 6 mm hrubou čepeľou z ocele Sleipner a plochým výbrusom. Ergonomická rukoväť z makassarského ebenu a potravinárskej nereze pohodlne sadne do menšej aj väčšej ruky a nôž dopĺňa pevné púzdro zo 4,5 mm hovädzej kože.",
+        "sk": "Netradičný masívny nôž #96 v štýle bowie so 6 mm hrubou čepeľou z ocele Sleipner a plochým výbrusom. Ergonomická rukoväť z makassarského ebenu a potravinárskej nereze pohodlne sadne do menšej aj väčšej ruky a nôž dopĺňa pevné puzdro zo 4,5 mm hovädzej kože.",
         "en": "A distinctive, substantial Bowie-style knife #96 built with a 6 mm thick Sleipner steel blade and a flat grind. Its Macassar ebony and food-grade stainless steel handle comfortably fits both smaller and larger hands, paired with a heavy-duty 4.5 mm cowhide leather sheath."
       },
       "images": [
@@ -6413,7 +6911,12 @@
         }
       ],
       "source_post_id": 1273904,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1273904#1273904"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1273904#1273904",
+      "swatch": "images/swatches/096.jpg",
+      "cover_size": [
+        600,
+        317
+      ]
     },
     {
       "id": "097",
@@ -6449,7 +6952,7 @@
         }
       },
       "description": {
-        "sk": "Outdoorový nôž #97 z ocele Elmax s tenkým plochým výbrusom a črienkami z dreva Arizona desert ironwood prilepenými epoxidom a stiahnutými skrutkami. Pôvodný stonewash povrch nakoniec ustúpil čistejšiemu prevedeniu a nôž dopĺňa paracordový chvostík so zladenou drevenou korálkou aj púzdro z hovädzej kože.",
+        "sk": "Outdoorový nôž #97 z ocele Elmax s tenkým plochým výbrusom a črienkami z dreva Arizona desert ironwood prilepenými epoxidom a stiahnutými skrutkami. Pôvodný stonewash povrch nakoniec ustúpil čistejšiemu prevedeniu a nôž dopĺňa paracordový chvostík so zladenou drevenou korálkou aj puzdro z hovädzej kože.",
         "en": "Outdoor knife #97 in Elmax steel with a thin flat grind and epoxy-bonded, bolted Arizona desert ironwood scales. An initial stonewash finish was stripped in favor of a cleaner look, completed with a paracord lanyard featuring a matching ironwood bead and a cowhide leather sheath."
       },
       "images": [
@@ -6483,7 +6986,12 @@
         }
       ],
       "source_post_id": 1278725,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1278725#1278725"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1278725#1278725",
+      "swatch": "images/swatches/097.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "099",
@@ -6519,7 +7027,7 @@
         }
       },
       "description": {
-        "sk": "Outdoorový nôž #99 z ocele Elmax s tenkým plochým výbrusom zakončeným jemnou fazetkou. Črienky z dreva Arizona desert ironwood sú lepené epoxidom a stiahnuté skrutkami, pričom celok dopĺňa paracordový chvostík s korálkou z ironwoodu a púzdro z hovädzej kože.",
+        "sk": "Outdoorový nôž #99 z ocele Elmax s tenkým plochým výbrusom zakončeným jemnou fazetkou. Črienky z dreva Arizona desert ironwood sú lepené epoxidom a stiahnuté skrutkami, pričom celok dopĺňa paracordový chvostík s korálkou z ironwoodu a puzdro z hovädzej kože.",
         "en": "Outdoor knife #99 crafted from Elmax steel with a thin flat grind and fine micro-bevel. Epoxy-bonded and bolted Arizona desert ironwood scales are paired with a matching ironwood-beaded paracord lanyard and a cowhide leather sheath."
       },
       "images": [
@@ -6557,7 +7065,12 @@
         }
       ],
       "source_post_id": 1292715,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1292715#1292715"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1292715#1292715",
+      "swatch": "images/swatches/099.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "100",
@@ -6593,7 +7106,7 @@
         }
       },
       "description": {
-        "sk": "Jubilejný stý nôž z dielne mj knives, ktorý namiesto okázalých experimentov vsadil na osvedčenú klasiku – čepeľ z ocele Elmax s tenkým plochým výbrusom a črienky z dreva Arizona desert ironwood. Črienky sú prilepené epoxidom a stiahnuté skrutkami, doplnené púzdrom z hovädzej kože.",
+        "sk": "Jubilejný stý nôž z dielne mj knives, ktorý namiesto okázalých experimentov vsadil na osvedčenú klasiku – čepeľ z ocele Elmax s tenkým plochým výbrusom a črienky z dreva Arizona desert ironwood. Črienky sú prilepené epoxidom a stiahnuté skrutkami, doplnené puzdrom z hovädzej kože.",
         "en": "Milestone knife #100 from the mj knives workshop—skipping flashy experimentation in favor of a proven classic combining a thinly flat-ground Elmax blade with Arizona desert ironwood scales. The scales are epoxy-bonded and secured with bolts, accompanied by a cowhide leather sheath."
       },
       "images": [
@@ -6627,7 +7140,12 @@
         }
       ],
       "source_post_id": 1296439,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1296439#1296439"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1296439#1296439",
+      "swatch": "images/swatches/100.jpg",
+      "cover_size": [
+        600,
+        400
+      ]
     },
     {
       "id": "101",
@@ -6658,12 +7176,12 @@
         },
         "hardware": null,
         "sheath": {
-          "sk": "Tradičné púzdro saya z javorového dreva",
+          "sk": "Tradičné puzdro saya z javorového dreva",
           "en": "Traditional maple wood saya sheath"
         }
       },
       "description": {
-        "sk": "Kuchynský nôž #101 v štýle tradičného japonského kiritsuke s dlhou a štíhlou čepeľou z ocele Elmax a vysokým výbrusom takmer do nuly. Tradične tvarovaná rukoväť kombinuje netradičnú stabilizovanú fínsku brezu s krúžkom z byvolieho rohu a nôž dopĺňa javorové púzdro saya – ide o výnimočný solitér, ktorého ručné doladenie veľkej čepele bolo mimoriadne náročné.",
+        "sk": "Kuchynský nôž #101 v štýle tradičného japonského kiritsuke s dlhou a štíhlou čepeľou z ocele Elmax a vysokým výbrusom takmer do nuly. Tradične tvarovaná rukoväť kombinuje netradičnú stabilizovanú fínsku brezu s krúžkom z byvolieho rohu a nôž dopĺňa javorové puzdro saya – ide o výnimočný solitér, ktorého ručné doladenie veľkej čepele bolo mimoriadne náročné.",
         "en": "Kitchen knife #101 styled after a traditional Japanese kiritsuke, featuring a long, slender Elmax blade with a high grind taken nearly to zero. Its traditional handle pairs unconventional stabilized curly birch with a buffalo horn ferrule and a maple wood saya sheath—a rare one-off whose expansive blade demanded painstaking hand-finishing."
       },
       "images": [
@@ -6709,7 +7227,12 @@
         }
       ],
       "source_post_id": 1304931,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1304931#1304931"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1304931#1304931",
+      "swatch": "images/swatches/101.jpg",
+      "cover_size": [
+        600,
+        338
+      ]
     },
     {
       "id": "102",
@@ -6745,7 +7268,7 @@
         }
       },
       "description": {
-        "sk": "Väčší outdoorový nôž #102 v osvedčenej kombinácii ocele Elmax a dreva Arizona desert ironwood. Čepeľ má plochý výbrus s fazetkou, rukoväť je lepená a stiahnutá skrutkami a nechýba kožené púzdro z hovädzej kože.",
+        "sk": "Väčší outdoorový nôž #102 v osvedčenej kombinácii ocele Elmax a dreva Arizona desert ironwood. Čepeľ má plochý výbrus s fazetkou, rukoväť je lepená a stiahnutá skrutkami a nechýba kožené puzdro z hovädzej kože.",
         "en": "Larger outdoor knife #102 built in the proven pairing of Elmax steel and Arizona desert ironwood. Features a flat grind with micro-bevel, a glued and bolted handle, and a cowhide leather sheath."
       },
       "images": [
@@ -6779,7 +7302,12 @@
         }
       ],
       "source_post_id": 1309148,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1309148#1309148"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1309148#1309148",
+      "swatch": "images/swatches/102.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "103",
@@ -6815,7 +7343,7 @@
         }
       },
       "description": {
-        "sk": "Robustný outdoorový nôž #103 so 4,2 mm čepeľou z húževnatej ocele Sleipner a plochým výbrusom s fazetkou. Rukoväť zo stabilizovanej fínskej brezy je lepená a stiahnutá skrutkami, doplnená púzdrom z hovädzej kože.",
+        "sk": "Robustný outdoorový nôž #103 so 4,2 mm čepeľou z húževnatej ocele Sleipner a plochým výbrusom s fazetkou. Rukoväť zo stabilizovanej fínskej brezy je lepená a stiahnutá skrutkami, doplnená puzdrom z hovädzej kože.",
         "en": "Sturdy outdoor knife #103 featuring a 4.2 mm Sleipner steel blade with a flat grind and micro-bevel. Its stabilized curly birch handle is glued and secured with bolts, paired with a cowhide leather sheath."
       },
       "images": [
@@ -6853,7 +7381,12 @@
         }
       ],
       "source_post_id": 1327138,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1327138#1327138"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1327138#1327138",
+      "swatch": "images/swatches/103.jpg",
+      "cover_size": [
+        600,
+        263
+      ]
     },
     {
       "id": "104",
@@ -6889,7 +7422,7 @@
         }
       },
       "description": {
-        "sk": "Praktický pracovný a outdoorový nôž #104 z ocele D2 s plochým výbrusom a fazetkou. Výrazná oranžová rukoväť z odolného kompozitu G10 s karbónovými pinmi zaručuje dobrú viditeľnosť v teréne a dopĺňa ju púzdro z hovädzej kože.",
+        "sk": "Praktický pracovný a outdoorový nôž #104 z ocele D2 s plochým výbrusom a fazetkou. Výrazná oranžová rukoväť z odolného kompozitu G10 s karbónovými pinmi zaručuje dobrú viditeľnosť v teréne a dopĺňa ju puzdro z hovädzej kože.",
         "en": "Practical outdoor knife #104 in D2 steel with a flat grind and micro-bevel. Fitted with high-visibility orange G10 scales and carbon pins for durability in the field, paired with a cowhide leather sheath."
       },
       "images": [
@@ -6916,7 +7449,12 @@
       ],
       "source_post_id": 1331413,
       "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1331413#1331413",
-      "cover": "images/covers/104_thumb.webp"
+      "cover": "images/covers/104_thumb.webp",
+      "swatch": "images/swatches/104.jpg",
+      "cover_size": [
+        720,
+        480
+      ]
     },
     {
       "id": "105",
@@ -6952,7 +7490,7 @@
         }
       },
       "description": {
-        "sk": "Praktický outdoorový nôž #105 z ocele D2 s plochým výbrusom a fazetkou. Odolná rukoväť z olivovo zelenej G10 s karbónovými pinmi podčiarkuje jeho úžitkový charakter a dopĺňa ju púzdro z hovädzej kože.",
+        "sk": "Praktický outdoorový nôž #105 z ocele D2 s plochým výbrusom a fazetkou. Odolná rukoväť z olivovo zelenej G10 s karbónovými pinmi podčiarkuje jeho úžitkový charakter a dopĺňa ju puzdro z hovädzej kože.",
         "en": "Practical outdoor knife #105 in D2 steel with a flat grind and micro-bevel. Durable olive green G10 scales paired with carbon pins highlight its utilitarian build, accompanied by a cowhide leather sheath."
       },
       "images": [
@@ -6979,7 +7517,12 @@
       ],
       "source_post_id": 1331413,
       "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1331413#1331413",
-      "cover": "images/covers/105_thumb.webp"
+      "cover": "images/covers/105_thumb.webp",
+      "swatch": "images/swatches/105.jpg",
+      "cover_size": [
+        720,
+        480
+      ]
     },
     {
       "id": "106",
@@ -7016,7 +7559,7 @@
         }
       },
       "description": {
-        "sk": "Lesný kuchyňák #106 navrhnutý tak, aby skvele poslúžil pri varení v prírode a zároveň bez problémov zvládol aj o čosi hrubšiu prácu. Čepeľ z ocele Sleipner má vysoký tenký plochý výbrus s mierne zosilnenou špičkou pre vyššiu odolnosť, rukoväť tvorí stabilizovaný špaltovaný buk s potravinárskou nerezovou oceľou a nôž dopĺňa púzdro z hovädzej kože.",
+        "sk": "Lesný kuchyňák #106 navrhnutý tak, aby skvele poslúžil pri varení v prírode a zároveň bez problémov zvládol aj o čosi hrubšiu prácu. Čepeľ z ocele Sleipner má vysoký tenký plochý výbrus s mierne zosilnenou špičkou pre vyššiu odolnosť, rukoväť tvorí stabilizovaný špaltovaný buk s potravinárskou nerezovou oceľou a nôž dopĺňa puzdro z hovädzej kože.",
         "en": "Camp kitchen knife #106 designed to excel at outdoor food prep while still handling tougher camp chores. Its Sleipner steel blade features a high, thin flat grind with a slightly reinforced tip for durability, paired with a stabilized spalted beech and food-grade stainless steel handle and a cowhide leather sheath."
       },
       "images": [
@@ -7058,7 +7601,83 @@
         }
       ],
       "source_post_id": 1346847,
-      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1346847#1346847"
+      "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&m=1346847#1346847",
+      "swatch": "images/swatches/106.jpg",
+      "cover_size": [
+        600,
+        400
+      ],
+      "dims": {
+        "src": "images/knives/106/03.webp",
+        "size": [
+          1600,
+          700
+        ],
+        "alt": {
+          "sk": "Nôž No. 106 s vyznačenými rozmermi: celková dĺžka 27 cm, čepeľ 14,5 cm",
+          "en": "Knife No. 106 with dimensions: overall length 27 cm, blade 14.5 cm"
+        },
+        "butt": [
+          130,
+          405
+        ],
+        "tip": [
+          1500,
+          266
+        ],
+        "angle": -7,
+        "total": 27,
+        "blade": 14.5,
+        "topLine": 270,
+        "bottomLine": 630,
+        "labels": [
+          {
+            "label": {
+              "sk": "Stabilizovaný špaltovaný buk",
+              "en": "Stabilized spalted beech"
+            },
+            "at": [
+              420,
+              345
+            ],
+            "path": "M420 345L408 156H70",
+            "text": [
+              70,
+              142
+            ]
+          },
+          {
+            "label": {
+              "sk": "Nerezová oceľ",
+              "en": "Stainless steel"
+            },
+            "at": [
+              757,
+              330
+            ],
+            "path": "M757 330L598 96H430",
+            "text": [
+              430,
+              82
+            ]
+          },
+          {
+            "label": {
+              "sk": "Sleipner, hrúbka 4,2 mm",
+              "en": "Sleipner, 4.2 mm thick"
+            },
+            "at": [
+              1130,
+              400
+            ],
+            "path": "M1130 400L1200 560H1230",
+            "text": [
+              1242,
+              568
+            ]
+          }
+        ]
+      }
     }
   ]
 }
