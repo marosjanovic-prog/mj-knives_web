@@ -2,9 +2,9 @@
   "meta": {
     "brand": "mj knives",
     "author": "Maroš Janovič",
-    "generated_at": "2026-12-21T20:11:55",
+    "generated_at": "2026-12-22T18:21:00",
     "source_url": "https://www.knife.cz/Default.aspx?tabid=53&g=posts&t=32582",
-    "total_knives": 104,
+    "total_knives": 105,
     "languages": [
       "sk",
       "en"
@@ -7679,6 +7679,93 @@
       "cover_size": [
         720,
         480
+      ]
+    },
+    {
+      "id": "108",
+      "number": 108,
+      "name": {
+        "sk": "Outdoorový kuchyňák",
+        "en": "Outdoor kitchen"
+      },
+      "category": "outdoor",
+      "date": "2026-12-22",
+      "status": "available",
+      "price_eur": 160,
+      "specs": {
+        "steel": "N690",
+        "hardness_hrc": "61",
+        "construction": {
+          "sk": "fulltang",
+          "en": "Full tang"
+        },
+        "blade_finish": null,
+        "grind": {
+          "sk": "plochý výbrus s fazetkou",
+          "en": "Flat grind with micro-bevel"
+        },
+        "blade_thickness_mm": 2.5,
+        "overall_length_cm": 25.7,
+        "blade_length_cm": 14,
+        "weight_g": null,
+        "handle": {
+          "sk": "verawood/argentínsky guajak",
+          "en": "verawood/Argentine guaiac"
+        },
+        "hardware": {
+          "sk": "mozaikové piny",
+          "en": "Mosaic pins"
+        },
+        "sheath": {
+          "sk": "hovädzia koža",
+          "en": "cowhide leather"
+        }
+      },
+      "description": {
+        "sk": "Nôž #108 spája rezné vlastnosti kuchynského noža s odolnosťou a praktickosťou noža do terénu. Tenká 2,5 mm čepeľ z ocele N690 s dĺžkou 14 cm a plochým výbrusom s fazetkou hladko krája pri varení pri ohni aj na kuchynskej doske. Prirodzene husté a odolné juhoamerické drevo verawood (Bulnesia sarmientoi / argentínsky guajak) s čiernou G10 podložkou, mozaikovými pinmi a nerezovou rúrkou dodáva nožu elegantný vzhľad a istý úchop. O bezpečné nosenie sa stará puzdro z hovädzej kože.",
+        "en": "Knife #108 blends the slicing performance of a kitchen knife with the durability and portability of an outdoor blade. Its thin 2.5 mm, 14 cm N690 steel blade with a flat grind and micro-bevel glides cleanly through ingredients at camp or on the kitchen board. Naturally dense and resilient South American verawood (Bulnesia sarmientoi / Argentine lignum vitae) paired with black G10 liners, mosaic pins, and a stainless steel lanyard tube offers refined character and a confident grip, completed by a cowhide leather sheath."
+      },
+      "images": [
+        {
+          "full": "images/knives/108/01.webp",
+          "thumb": "images/knives/108/01_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/02.webp",
+          "thumb": "images/knives/108/02_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/03.webp",
+          "thumb": "images/knives/108/03_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/04.webp",
+          "thumb": "images/knives/108/04_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/05.webp",
+          "thumb": "images/knives/108/05_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/06.webp",
+          "thumb": "images/knives/108/06_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/07.webp",
+          "thumb": "images/knives/108/07_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/08.webp",
+          "thumb": "images/knives/108/08_thumb.webp"
+        },
+        {
+          "full": "images/knives/108/09.webp",
+          "thumb": "images/knives/108/09_thumb.webp"
+        }
+      ],
+      "cover_size": [
+        600,
+        400
       ]
     }
   ]
